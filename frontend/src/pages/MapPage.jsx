@@ -55,12 +55,45 @@ export default function MapPage() {
             id="div-filter"
             className="input-field"
             value={division}
-            onChange={(e) => setDivision(e.target.value)}
+            onChange={(e) => {
+              const nextDiv = e.target.value;
+              setDivision(nextDiv);
+              if (nextDiv !== "ALL" && selected && selected.division !== nextDiv) {
+                setSelected(null);
+                setDetail(null);
+              }
+            }}
             style={{ width: 180 }}
           >
             {divisions.map((div) => (
               <option key={div} value={div}>
                 {div === "ALL" ? t.mapPage.allDivisions : div}
+              </option>
+            ))}
+          </select>
+
+          <label htmlFor="dist-filter" className="meta-label">
+            {t.mapPage.districtLabel || "District"}
+          </label>
+          <select
+            id="dist-filter"
+            className="input-field"
+            value={selected?.id || ""}
+            onChange={(e) => {
+              const dist = filtered.find((d) => String(d.id) === e.target.value);
+              if (dist) {
+                handleSelect(dist);
+              } else {
+                setSelected(null);
+                setDetail(null);
+              }
+            }}
+            style={{ width: 200 }}
+          >
+            <option value="">{t.mapPage.allDistricts || "Select District..."}</option>
+            {filtered.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name_en}
               </option>
             ))}
           </select>

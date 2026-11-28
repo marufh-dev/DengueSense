@@ -173,6 +173,7 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
                     "longitude": lons,
                     "past_days": 7,
                     "forecast_days": 1,
+                    "current": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
                     "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max",
                     "timezone": "Asia/Dhaka",
                 },
@@ -181,14 +182,29 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
             rows = []
             for dist, item in zip(batch, results):
                 daily = item.get("daily", {})
+                current = item.get("current", {})
                 dates = daily.get("time", [])
                 for idx, dt_str in enumerate(dates):
                     if dt_str > today_dhaka.isoformat():
                         continue
-                    obs_type = "current" if dt_str == today_dhaka.isoformat() else "reanalysis"
-                    t_mean = _safe_float(daily.get("temperature_2m_mean", [None])[idx])
-                    rh = _safe_float(daily.get("relative_humidity_2m_mean", [None])[idx])
-                    rain = _safe_float(daily.get("precipitation_sum", [None])[idx])
+                    is_today = dt_str == today_dhaka.isoformat()
+                    obs_type = "current" if is_today else "reanalysis"
+                    t_mean = _safe_float(
+                        current.get("temperature_2m") if is_today and current.get("temperature_2m") is not None
+                        else daily.get("temperature_2m_mean", [None])[idx]
+                    )
+                    rh = _safe_float(
+                        current.get("relative_humidity_2m") if is_today and current.get("relative_humidity_2m") is not None
+                        else daily.get("relative_humidity_2m_mean", [None])[idx]
+                    )
+                    rain = _safe_float(
+                        current.get("precipitation") if is_today and current.get("precipitation") is not None
+                        else daily.get("precipitation_sum", [None])[idx]
+                    )
+                    wind = _safe_float(
+                        current.get("wind_speed_10m") if is_today and current.get("wind_speed_10m") is not None
+                        else daily.get("wind_speed_10m_max", [None])[idx]
+                    )
                     if t_mean is None and rh is None and rain is None:
                         continue
                     rows.append({
@@ -201,7 +217,7 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
                         "temp_min": _safe_float(daily.get("temperature_2m_min", [None])[idx]),
                         "humidity_mean": rh,
                         "rainfall_mm": rain,
-                        "wind_speed": _safe_float(daily.get("wind_speed_10m_max", [None])[idx]),
+                        "wind_speed": wind,
                         "soil_moisture": None,
                         "data_quality": "valid",
                     })

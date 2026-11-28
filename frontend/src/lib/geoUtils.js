@@ -170,35 +170,45 @@ export async function fetchSubdistrictName(lat, lon) {
 }
 
 /**
- * Request high-accuracy GPS coordinates from hardware device
- * Provides 15s timeout to allow GPS satellite/Wi-Fi lock and user permission click
+ * Request GPS coordinates from hardware device, with automatic low-accuracy
+ * fallback if high-accuracy GPS times out or is unavailable on desktop/Wi-Fi.
  */
 export function requestDeviceGps(options = {}) {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("GEOLOCATION_UNSUPPORTED"));
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        resolve({
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
-          accuracy: pos.coords.accuracy || 10,
-          altitude: pos.coords.altitude,
-          timestamp: pos.timestamp,
-        });
-      },
-      (err) => {
-        reject(err);
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 15000,
-        maximumAge: 0,
-        ...options,
+  const getPos = (opts) =>
+    new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error("GEOLOCATION_UNSUPPORTED"));
+        return;
       }
-    );
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          resolve({
+            latitude: pos.coords.latitude,
+            longitude: pos.coords.longitude,
+            accuracy: pos.coords.accuracy || 10,
+            altitude: pos.coords.altitude,
+            timestamp: pos.timestamp,
+          });
+        },
+        (err) => reject(err),
+        opts
+      );
+    });
+
+  return getPos({
+    enableHighAccuracy: true,
+    timeout: 8000,
+    maximumAge: 0,
+    ...options,
+  }).catch((err) => {
+    // Only fall back if not explicitly denied by the user (code 1)
+    if (err && err.code !== 1) {
+      return getPos({
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 60000,
+      });
+    }
+    throw err;
   });
 }
