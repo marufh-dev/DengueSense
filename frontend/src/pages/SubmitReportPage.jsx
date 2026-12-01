@@ -53,10 +53,17 @@ export default function SubmitReportPage() {
 
   const handlePinChange = (newCoords) => {
     setPin(newCoords);
-    if (districts.length > 0) {
+    if (districts.length > 0 && geojson) {
       const match = matchDistrictByCoordinates(newCoords[0], newCoords[1], geojson, districts);
       if (match?.district) {
         setDistrictId(match.district.id);
+        setError("");
+      } else {
+        // C7: previously the previous district was silently kept when
+        // the pin matched no district, so a report could be filed under
+        // the wrong district. Clear it and warn the user.
+        setDistrictId("");
+        setError("This pin is outside every district. Please place it inside a district in Bangladesh.");
       }
     }
   };
@@ -70,10 +77,13 @@ export default function SubmitReportPage() {
       setPin(newPin);
 
       // Auto-detect and select the exact district
-      if (districts.length > 0) {
+      if (districts.length > 0 && geojson) {
         const match = matchDistrictByCoordinates(pos.latitude, pos.longitude, geojson, districts);
         if (match?.district) {
           setDistrictId(match.district.id);
+        } else {
+          setDistrictId("");
+          setError("Your location is outside every district. Please place the pin inside a district in Bangladesh.");
         }
       }
     } catch (err) {
