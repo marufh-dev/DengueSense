@@ -60,6 +60,18 @@ def upsert_alert():
             alert_email = getattr(getattr(user_obj, "user", None), "email", None)
         except Exception:
             alert_email = None
+    if alert_email and "@" not in alert_email:
+        return jsonify({"error": "Please provide a valid email address for email alerts"}), 400
+    if "email" in channels and not alert_email:
+        # C23: previously the lookup failure was swallowed and the
+        # subscription was created with email=None, so email alerts
+        # could never be delivered to it. Fail loudly instead.
+        return jsonify({
+            "error": (
+                "Could not determine an email address for email alerts. "
+                "Please enter an email address."
+            )
+        }), 400
 
     if "telegram" in channels and not telegram_chat_id:
         return jsonify({"error": "Telegram Chat ID is required when selecting Telegram alerts"}), 400

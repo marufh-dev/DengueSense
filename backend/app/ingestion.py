@@ -95,23 +95,27 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
     start_date = today_dhaka - timedelta(days=days_back)
     archive_end = today_dhaka - timedelta(days=5)
 
-    log_row = (
-        svc.table("ingestion_logs")
-        .insert({
-            "source_id": weather_src_id,
-            "job_name": f"open_meteo_ingest_{days_back}d",
-            "status": "running",
-        })
-        .execute()
-        .data[0]
-    )
-    log_id = log_row["id"]
-
+    # C1: create the "running" log row inside the try block. Previously a
+    # failure before this point (missing env vars, districts/source lookup)
+    # raised before any ingestion_logs row existed, so a scheduled run that
+    # never started was invisible in /api/data-health.
+    log_id = None
     updated_district_ids: set[str] = set()
     total_records = 0
     errors: list[str] = []
 
     try:
+        log_row = (
+            svc.table("ingestion_logs")
+            .insert({
+                "source_id": weather_src_id,
+                "job_name": f"open_meteo_ingest_{days_back}d",
+                "status": "running",
+            })
+            .execute()
+            .data[0]
+        )
+        log_id = log_row["id"]
         # 1. Historical reanalysis (from start_date up to today - 5 days)
         if start_date <= archive_end:
             for batch in _chunk(districts, 16):
@@ -188,30 +192,22 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
                     if dt_str > today_dhaka.isoformat():
                         continue
                     is_today = dt_str == today_dhaka.isoformat()
-                    obs_type = "current" if is_today else "reanalysis"
-                    t_mean = _safe_float(
-                        current.get("temperature_2m") if is_today and current.get("temperature_2m") is not None
-                        else daily.get("temperature_2m_mean", [None])[idx]
-                    )
-                    rh = _safe_float(
-                        current.get("relative_humidity_2m") if is_today and current.get("relative_humidity_2m") is not None
-                        else daily.get("relative_humidity_2m_mean", [None])[idx]
-                    )
-                    rain = _safe_float(
-                        current.get("precipitation") if is_today and current.get("precipitation") is not None
-                        else daily.get("precipitation_sum", [None])[idx]
-                    )
-                    wind = _safe_float(
-                        current.get("wind_speed_10m") if is_today and current.get("wind_speed_10m") is not None
-                        else daily.get("wind_speed_10m_max", [None])[idx]
-                    )
+                    # C10: the daily row always stores the daily aggregate.
+                    # Previously the instantaneous "current" observation
+                    # replaced the daily mean/humidity/rainfall/wind for
+                    # today, so the risk engine treated one moment's
+                    # temperature as the daily mean.
+                    t_mean = _safe_float(daily.get("temperature_2m_mean", [None])[idx])
+                    rh = _safe_float(daily.get("relative_humidity_2m_mean", [None])[idx])
+                    rain = _safe_float(daily.get("precipitation_sum", [None])[idx])
+                    wind = _safe_float(daily.get("wind_speed_10m_max", [None])[idx])
                     if t_mean is None and rh is None and rain is None:
                         continue
                     rows.append({
                         "district_id": dist["id"],
                         "source_id": weather_src_id,
                         "recorded_date": dt_str,
-                        "observation_type": obs_type,
+                        "observation_type": "reanalysis",
                         "temp_mean": t_mean,
                         "temp_max": _safe_float(daily.get("temperature_2m_max", [None])[idx]),
                         "temp_min": _safe_float(daily.get("temperature_2m_min", [None])[idx]),
@@ -222,6 +218,29 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
                         "data_quality": "valid",
                     })
                     updated_district_ids.add(dist["id"])
+                    # The instantaneous observation is kept as a separate
+                    # "current" row for display; recompute_risk_scores
+                    # ignores it so it never feeds the risk calculation.
+                    if is_today and current:
+                        cur_t = _safe_float(current.get("temperature_2m"))
+                        cur_rh = _safe_float(current.get("relative_humidity_2m"))
+                        cur_rain = _safe_float(current.get("precipitation"))
+                        cur_wind = _safe_float(current.get("wind_speed_10m"))
+                        if cur_t is not None or cur_rh is not None or cur_rain is not None:
+                            rows.append({
+                                "district_id": dist["id"],
+                                "source_id": weather_src_id,
+                                "recorded_date": dt_str,
+                                "observation_type": "current",
+                                "temp_mean": cur_t,
+                                "temp_max": _safe_float(daily.get("temperature_2m_max", [None])[idx]),
+                                "temp_min": _safe_float(daily.get("temperature_2m_min", [None])[idx]),
+                                "humidity_mean": cur_rh,
+                                "rainfall_mm": cur_rain,
+                                "wind_speed": cur_wind,
+                                "soil_moisture": None,
+                                "data_quality": "valid",
+                            })
             if rows:
                 for r_chunk in _chunk(rows, 500):
                     svc.table("daily_weather_metrics").upsert(
@@ -310,13 +329,29 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
 
     except Exception as exc:
         logger.exception("Ingestion failed")
-        svc.table("ingestion_logs").update({
-            "status": "failed",
-            "districts_updated": len(updated_district_ids),
-            "records_upserted": total_records,
-            "error_summary": str(exc),
-            "completed_at": datetime.now(DHAKA_TZ).isoformat(),
-        }).eq("id", log_id).execute()
+        if log_id is not None:
+            svc.table("ingestion_logs").update({
+                "status": "failed",
+                "districts_updated": len(updated_district_ids),
+                "records_upserted": total_records,
+                "error_summary": str(exc),
+                "completed_at": datetime.now(DHAKA_TZ).isoformat(),
+            }).eq("id", log_id).execute()
+        else:
+            # Best effort: leave a failed row so a run that died during
+            # setup is visible instead of silently absent.
+            try:
+                svc.table("ingestion_logs").insert({
+                    "source_id": weather_src_id,
+                    "job_name": f"open_meteo_ingest_{days_back}d",
+                    "status": "failed",
+                    "districts_updated": 0,
+                    "records_upserted": 0,
+                    "error_summary": str(exc),
+                    "completed_at": datetime.now(DHAKA_TZ).isoformat(),
+                }).execute()
+            except Exception:
+                logger.exception("Could not record ingestion failure log")
         raise
 
 
@@ -328,15 +363,28 @@ def recompute_risk_scores(target_date: date | None = None) -> int:
     score_date_str = score_date.isoformat()
 
     districts = svc.table("districts").select("id").execute().data
-    weather_rows = (
-        svc.table("daily_weather_metrics")
-        .select("district_id, recorded_date, observation_type, temp_mean, humidity_mean, rainfall_mm")
-        .gte("recorded_date", window_start)
-        .lte("recorded_date", score_date_str)
-        .order("recorded_date", desc=True)
-        .execute()
-        .data
-    )
+    # C2: paginate in 1000-row pages (Supabase's default per-query cap).
+    # The 21-day window needs 64 districts x 22 days = 1408 rows; a
+    # single uncapped query silently returned only the newest 1000, so
+    # rainfall_observation_days came out as 14-15 instead of 21.
+    weather_rows: list[dict[str, Any]] = []
+    _page = 0
+    while True:
+        _batch = (
+            svc.table("daily_weather_metrics")
+            .select("district_id, recorded_date, observation_type, temp_mean, humidity_mean, rainfall_mm")
+            .gte("recorded_date", window_start)
+            .lte("recorded_date", score_date_str)
+            .order("recorded_date", desc=True)
+            .range(_page * 1000, (_page + 1) * 1000 - 1)
+            .execute()
+            .data
+            or []
+        )
+        weather_rows.extend(_batch)
+        if len(_batch) < 1000:
+            break
+        _page += 1
     approved_reports = (
         svc.table("crowd_reports")
         .select("district_id, report_type, status, created_at")
@@ -347,11 +395,13 @@ def recompute_risk_scores(target_date: date | None = None) -> int:
 
     weather_by_dist: dict[str, dict[str, dict[str, Any]]] = {}
     for w in weather_rows:
+        # C10: "current" rows hold one instantaneous observation, not a
+        # daily aggregate; they must not feed the risk calculation.
+        if w.get("observation_type") == "current":
+            continue
         did = w["district_id"]
         dstr = w["recorded_date"]
-        existing = weather_by_dist.setdefault(did, {}).get(dstr)
-        if not existing or w["observation_type"] == "current":
-            weather_by_dist[did][dstr] = w
+        weather_by_dist.setdefault(did, {}).setdefault(dstr, w)
 
     reports_by_dist: dict[str, list[dict[str, Any]]] = {}
     for r in approved_reports:

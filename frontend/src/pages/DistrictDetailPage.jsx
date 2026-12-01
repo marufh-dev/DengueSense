@@ -22,22 +22,28 @@ export default function DistrictDetailPage() {
   const [days, setDays] = useState(30);
   const [detail, setDetail] = useState(null);
   const [history, setHistory] = useState(null);
-  const [error, setError] = useState("");
+  // C17: detail and history previously shared one error state, so a
+  // history failure replaced the whole page even when the detail had
+  // loaded (and vice versa). Keep them separate.
+  const [detailError, setDetailError] = useState("");
+  const [historyError, setHistoryError] = useState("");
 
   useEffect(() => {
-    apiRequest(`/api/districts/${id}`).then(setDetail).catch((e) => setError(e.message));
+    setDetailError("");
+    apiRequest(`/api/districts/${id}`).then(setDetail).catch((e) => setDetailError(e.message));
   }, [id]);
 
   useEffect(() => {
+    setHistoryError("");
     apiRequest(`/api/districts/${id}/history?days=${days}`)
       .then(setHistory)
-      .catch((e) => setError(e.message));
+      .catch((e) => setHistoryError(e.message));
   }, [id, days]);
 
-  if (error) {
+  if (detailError) {
     return (
       <div className="container">
-        <div className="alert-banner alert-error">{error}</div>
+        <div className="alert-banner alert-error">{detailError}</div>
       </div>
     );
   }
@@ -82,6 +88,12 @@ export default function DistrictDetailPage() {
               <option value={90}>{t.detail.last90}</option>
             </select>
           </div>
+        </div>
+      )}
+
+      {historyError && (
+        <div className="alert-banner alert-error" style={{ marginBottom: 16 }}>
+          {historyError}
         </div>
       )}
 

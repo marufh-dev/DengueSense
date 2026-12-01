@@ -158,7 +158,9 @@ export default function AdminPage() {
         token,
         body: {
           target_type: targetScope,
-          district_id: targetScope === "district" ? Number(targetDistrictId) : null,
+          // C6: district ids are UUID strings. Number() on a UUID is
+          // NaN, which serialises to null and drops the district filter.
+          district_id: targetScope === "district" ? targetDistrictId : null,
           risk_level: severity,
           headline,
           custom_message: customMessage,

@@ -5,6 +5,7 @@ from flask import Blueprint, g, jsonify, request
 from app.auth import require_role
 from app.db import get_service_client
 from app.ingestion import ingest_weather
+from app.risk_scores import get_latest_risk_by_district
 from app.notifications import (
     dispatch_high_risk_alerts,
     dispatch_custom_advisory,
@@ -44,10 +45,15 @@ def get_admin_overview():
         .data
     )
 
-    # Latest risk score count
-    risk_res = svc.table("daily_risk_scores").select("district_id, risk_level").order("score_date", desc=True).limit(64).execute()
-    districts_with_risk = len(set(r["district_id"] for r in (risk_res.data or [])))
-    high_critical_count = sum(1 for r in (risk_res.data or []) if r.get("risk_level") in ("HIGH", "CRITICAL"))
+    # Latest risk score count. C14: previously the newest 64 rows were
+    # counted, which double-counts districts with several recent scores
+    # and misses districts whose latest score is older. Use the true
+    # latest row per district.
+    latest_risk = get_latest_risk_by_district(svc)
+    districts_with_risk = len(latest_risk)
+    high_critical_count = sum(
+        1 for r in latest_risk.values() if r.get("risk_level") in ("HIGH", "CRITICAL")
+    )
 
     return jsonify({
         "overview": {
@@ -163,8 +169,10 @@ def trigger_alert_dispatch():
 @require_role("admin")
 def alert_recipients_preview():
     target_type = request.args.get("target_type", "high_risk").strip()
+    # C6: district ids are UUID strings, not ints. int(...) on a UUID
+    # always failed and dropped the district filter entirely.
     district_id_raw = request.args.get("district_id")
-    district_id = int(district_id_raw) if district_id_raw and district_id_raw.isdigit() else None
+    district_id = district_id_raw.strip() if district_id_raw and district_id_raw.strip() else None
     try:
         preview = get_advisory_recipients_preview(target_type=target_type, district_id=district_id)
         return jsonify({"success": True, "preview": preview}), 200
@@ -180,10 +188,9 @@ def trigger_custom_alert_dispatch():
     target_type = str(body.get("target_type", "high_risk")).strip()
     district_id = body.get("district_id")
     if district_id is not None:
-        try:
-            district_id = int(district_id)
-        except (ValueError, TypeError):
-            district_id = None
+        # C6: keep the UUID string untouched (Number()/int() on a UUID
+        # yields NaN/None and silently drops the district filter).
+        district_id = str(district_id).strip() or None
     risk_level = str(body.get("risk_level", "HIGH")).strip().upper()
     headline = str(body.get("headline", "")).strip()
     custom_message = str(body.get("custom_message", "")).strip()

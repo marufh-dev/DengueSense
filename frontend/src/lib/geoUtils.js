@@ -102,7 +102,15 @@ export function matchDistrictByCoordinates(lat, lon, geojson, districtsList = []
     }
   }
 
-  // 2. Proximity Fallback: Closest district centroid
+  // 2. Proximity Fallback: Closest district centroid -- but only for
+  // points inside Bangladesh. C20: previously a point in the sea (or
+  // anywhere outside the country) still returned the nearest district.
+  const BANGLADESH_BBOX = { minLat: 20.5, maxLat: 26.8, minLon: 88.0, maxLon: 92.8 };
+  if (lat < BANGLADESH_BBOX.minLat || lat > BANGLADESH_BBOX.maxLat ||
+      lon < BANGLADESH_BBOX.minLon || lon > BANGLADESH_BBOX.maxLon) {
+    return null;
+  }
+
   let closest = null;
   let minDistance = Infinity;
 
