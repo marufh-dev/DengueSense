@@ -58,7 +58,12 @@ export default function CommunityReportsPage() {
   const handleViewPhoto = async (reportId) => {
     try {
       const res = await apiRequest(`/api/reports/${reportId}/photo`, { token });
-      if (res.signed_url) setPhotoModalUrl(res.signed_url);
+      if (res.signed_url) {
+        setPhotoModalUrl(res.signed_url);
+      } else {
+        // C15: previously a missing signed URL silently did nothing.
+        setError("Photo could not be loaded. Please try again later.");
+      }
     } catch (err) {
       setError(err.message);
     }
