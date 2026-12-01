@@ -1,10 +1,21 @@
 """Districts, environmental suitability risk, and historical weather routes."""
 
+import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from flask import Blueprint, jsonify, request
 from app.config import Config
 from app.db import get_service_client
+from app.risk_scores import get_latest_risk_by_district
+
+
+def _is_valid_uuid(value: str) -> bool:
+    """True if value parses as a UUID (district ids are UUIDs)."""
+    try:
+        uuid.UUID(str(value))
+        return True
+    except (ValueError, TypeError):
+        return False
 
 districts_bp = Blueprint("districts", __name__)
 DHAKA_TZ = ZoneInfo("Asia/Dhaka")
@@ -34,20 +45,11 @@ def list_districts_risk():
         .data
     )
 
-    # Latest risk score per district
-    risk_rows = (
-        svc.table("daily_risk_scores")
-        .select("district_id, score_date, environmental_score, community_signal_score, risk_level, model_version, score_explanation")
-        .eq("model_version", Config.MODEL_VERSION)
-        .order("score_date", desc=True)
-        .limit(200)
-        .execute()
-        .data
-    )
-    latest_risk: dict[str, dict] = {}
-    for r in risk_rows:
-        if r["district_id"] not in latest_risk:
-            latest_risk[r["district_id"]] = r
+    # Latest risk score per district. C13: previously this fetched only
+    # the newest 200 rows and de-duplicated, so any district whose latest
+    # score was older than the newest 200 rows showed as "NO DATA".
+    # get_latest_risk_by_district paginates until every district has a row.
+    latest_risk = get_latest_risk_by_district(svc)
 
     # Count active approved reports per district
     reports = (
@@ -88,6 +90,10 @@ def list_districts_risk():
 
 @districts_bp.route("/api/districts/<district_id>", methods=["GET"])
 def get_district_detail(district_id: str):
+    # C4: a non-UUID id (e.g. "dhaka") made PostgREST raise on the UUID
+    # column and Flask returned 500. Unknown/non-UUID ids are 404.
+    if not _is_valid_uuid(district_id):
+        return jsonify({"error": "District not found"}), 404
     svc = get_service_client()
     d_res = (
         svc.table("districts")
@@ -144,6 +150,8 @@ def get_district_detail(district_id: str):
 
 @districts_bp.route("/api/districts/<district_id>/history", methods=["GET"])
 def get_district_history(district_id: str):
+    if not _is_valid_uuid(district_id):
+        return jsonify({"error": "District not found"}), 404
     svc = get_service_client()
     d_res = svc.table("districts").select("id, name_en").eq("id", district_id).maybe_single().execute()
     if not d_res or not d_res.data:
