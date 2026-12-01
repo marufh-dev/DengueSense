@@ -1,5 +1,6 @@
 """Community reporting, voting, and private photo signed-URL routes."""
 
+import math
 import uuid
 from datetime import datetime, timedelta, timezone
 from flask import Blueprint, g, jsonify, request
@@ -17,6 +18,41 @@ VALID_REPORT_TYPES = {
 }
 ALLOWED_MIME_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 MAX_PHOTO_BYTES = 5 * 1024 * 1024  # 5 MB
+# C7: a report pin must lie (roughly) inside its selected district. District
+# boundaries are irregular, so the check is centroid distance vs the
+# district's equivalent radius from its area, plus a 30 km buffer for
+# border pins and rounded (generalized) coordinates.
+_PIN_BUFFER_KM = 30.0
+_PIN_MAX_DISTANCE_KM = 75.0  # fallback when the district has no area
+
+
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = (
+        math.sin(dlat / 2) ** 2
+        + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    )
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def _pin_within_district(
+    lat: float,
+    lon: float,
+    centroid_lat: float | None,
+    centroid_lon: float | None,
+    area_sq_km: float | None,
+) -> bool:
+    if centroid_lat is None or centroid_lon is None:
+        return True  # cannot validate without a centroid; do not block
+    allowed = _PIN_MAX_DISTANCE_KM
+    if area_sq_km:
+        try:
+            allowed = math.sqrt(float(area_sq_km) / math.pi) + _PIN_BUFFER_KM
+        except (TypeError, ValueError):
+            pass
+    return _haversine_km(lat, lon, centroid_lat, centroid_lon) <= allowed
 
 
 @reports_bp.route("/api/reports", methods=["GET"])
@@ -84,6 +120,7 @@ def list_reports():
             "is_rain_event": bool(r.get("is_rain_event", False)),
             "congestion_level": r.get("congestion_level") or "NONE",
             "priority": r.get("priority") or "STANDARD",
+            "is_high_waterlogging_alert": (r.get("priority") or "STANDARD") == "HIGH_WATERLOGGING_ALERT",
             "votes": vote_totals.get(r["id"], 0),
             "expires_at": r["expires_at"],
             "created_at": r["created_at"],
@@ -131,9 +168,33 @@ def create_report():
         return jsonify({"error": "Coordinates must be within Bangladesh"}), 400
 
     # Verify district exists
-    dist = svc.table("districts").select("id").eq("id", district_id).maybe_single().execute()
+    dist = (
+        svc.table("districts")
+        .select("id, name_en, centroid_lat, centroid_lon, area_sq_km")
+        .eq("id", district_id)
+        .maybe_single()
+        .execute()
+    )
     if not dist or not dist.data:
         return jsonify({"error": "Invalid district_id"}), 400
+
+    # C7: the pin must lie inside the selected district. Previously only
+    # "inside Bangladesh" was checked, so a Bagerhat-area pin could be
+    # filed under Dhaka (~150 km away) and feed Dhaka's community signal.
+    if not _pin_within_district(
+        lat,
+        lon,
+        dist.data.get("centroid_lat"),
+        dist.data.get("centroid_lon"),
+        dist.data.get("area_sq_km"),
+    ):
+        return jsonify({
+            "error": (
+                "The pin is outside the selected district "
+                f"({dist.data.get('name_en')}). Please place the pin inside "
+                "that district, or select the district the pin falls in."
+            )
+        }), 400
 
     # Duplicate prevention: same user + district + type within 24 hours
     since_24h = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
@@ -258,6 +319,10 @@ def vote_report(report_id: str):
     if vote_val not in (1, -1):
         return jsonify({"error": "vote must be 1 or -1"}), 400
 
+    try:
+        uuid.UUID(str(report_id))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Report not found"}), 404
     rep = svc.table("crowd_reports").select("id, status").eq("id", report_id).maybe_single().execute()
     if not rep or not rep.data or rep.data["status"] != "APPROVED":
         return jsonify({"error": "Report not found"}), 404
@@ -287,6 +352,10 @@ def vote_report(report_id: str):
 @reports_bp.route("/api/reports/<report_id>/photo", methods=["GET"])
 def get_report_photo(report_id: str):
     """Return a short-lived signed URL only if report is APPROVED or requester is owner/moderator."""
+    try:
+        uuid.UUID(str(report_id))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Photo not found"}), 404
     svc = get_service_client()
     user = get_optional_user()
     rep = (
@@ -305,6 +374,13 @@ def get_report_photo(report_id: str):
     if row["status"] != "APPROVED" and not is_owner and not is_mod:
         return jsonify({"error": "Photo not found"}), 404
 
-    signed = svc.storage.from_("report-photos").create_signed_url(row["photo_path"], 120)
-    url = signed.get("signedURL") or signed.get("signedUrl")
+    try:
+        signed = svc.storage.from_("report-photos").create_signed_url(row["photo_path"], 120)
+    except Exception as exc:
+        return jsonify({"error": f"Photo could not be loaded: {exc}"}), 502
+    url = (signed or {}).get("signedURL") or (signed or {}).get("signedUrl")
+    if not url:
+        # C15: previously signed_url: null was returned with HTTP 200 and
+        # the frontend silently did nothing. Surface the failure.
+        return jsonify({"error": "Photo could not be loaded. Please try again later."}), 502
     return jsonify({"signed_url": url, "expires_in": 120}), 200
