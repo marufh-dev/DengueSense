@@ -14,14 +14,30 @@ export default function MapPage() {
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([apiRequest("/api/districts/risk"), apiRequest("/api/reports?limit=50")])
-      .then(([rk, rep]) => {
-        setDistricts(rk.districts || []);
-        setReports(rep.reports || []);
-      })
-      .catch(() => {});
+    // C16: previously a single empty .catch(() => {}) swallowed every
+    // load failure and the map rendered empty with no explanation.
+    Promise.allSettled([
+      apiRequest("/api/districts/risk"),
+      apiRequest("/api/reports?limit=50"),
+    ]).then(([rk, rep]) => {
+      const failed = [];
+      if (rk.status === "fulfilled") {
+        setDistricts(rk.value.districts || []);
+      } else {
+        failed.push("district risk data");
+      }
+      if (rep.status === "fulfilled") {
+        setReports(rep.value.reports || []);
+      } else {
+        failed.push("community reports");
+      }
+      if (failed.length > 0) {
+        setError(`Could not load ${failed.join(" and ")}. Please try again later.`);
+      }
+    });
   }, []);
 
   const divisions = useMemo(() => {
@@ -44,6 +60,7 @@ export default function MapPage() {
 
   return (
     <div className="container">
+      {error && <div className="alert-banner alert-error">{error}</div>}
       <div className="page-header">
         <div>
           <h1>{t.mapPage.title}</h1>
