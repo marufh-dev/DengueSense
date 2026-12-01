@@ -1,11 +1,13 @@
 """Moderator and administrator report review routes."""
 
+import logging
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_role
 from app.db import get_service_client
 from app.ingestion import recompute_risk_scores
 
 moderation_bp = Blueprint("moderation", __name__)
+logger = logging.getLogger("denguesense.moderation")
 
 
 @moderation_bp.route("/api/moderation/reports", methods=["GET"])
@@ -58,13 +60,25 @@ def moderate_report(report_id: str):
     }).execute()
 
     # Update community signal scores
+    risk_warning = None
     try:
         recompute_risk_scores()
-    except Exception:
-        pass
+    except Exception as exc:
+        # C21: previously a bare `except: pass` hid recompute failures,
+        # so the moderator saw success even though the community signal
+        # had not updated. Log it and surface a warning in the response.
+        logger.exception("Risk recompute failed after moderating report %s", report_id)
+        risk_warning = (
+            "Report status was updated, but risk scores could not be "
+            "refreshed. Please retry the moderation action or trigger "
+            "ingestion again."
+        )
 
-    return jsonify({
+    response = {
         "report_id": report_id,
         "previous_status": prev_status,
         "new_status": new_status,
-    }), 200
+    }
+    if risk_warning:
+        response["risk_recompute_warning"] = risk_warning
+    return jsonify(response), 200

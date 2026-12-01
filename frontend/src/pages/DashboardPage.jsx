@@ -199,29 +199,50 @@ export default function DashboardPage() {
     localStorage.setItem("denguesense_tour_dismissed", "true");
   };
 
+  const [loadErrors, setLoadErrors] = useState([]);
+
   useEffect(() => {
-    Promise.all([
+    // C11: previously Promise.all with a single .catch replaced the whole
+    // dashboard with an error if any one of the three requests failed.
+    // Load each section independently and only report the failed ones.
+    Promise.allSettled([
       apiRequest("/api/districts/risk"),
       apiRequest("/api/data-health"),
       apiRequest("/api/reports?limit=10"),
-    ])
-      .then(([rk, dh, rep]) => {
-        setRiskData(rk);
-        setDataHealth(dh);
-        setReports(rep.reports || []);
+    ]).then(([rk, dh, rep]) => {
+      const failed = [];
+      if (rk.status === "fulfilled") {
+        setRiskData(rk.value);
+      } else {
+        failed.push("district risk data");
+      }
+      if (dh.status === "fulfilled") {
+        setDataHealth(dh.value);
+      } else {
+        failed.push("data health");
+      }
+      if (rep.status === "fulfilled") {
+        setReports(rep.value.reports || []);
+      } else {
+        failed.push("community reports");
+      }
+      if (failed.length === 3) {
+        setError("Could not load dashboard data. Please try again later.");
+      } else if (failed.length > 0) {
+        setLoadErrors(failed);
+      }
 
-        const list = rk.districts || [];
-        // If user already has a valid saved location, select it; otherwise detect via GPS
-        if (userLocation && userLocation.districtId) {
-          const match = list.find((d) => d.id === userLocation.districtId);
-          if (match) {
-            handleSelectDistrict(match);
-            return;
-          }
+      const list = rk.status === "fulfilled" ? rk.value.districts || [] : [];
+      // If user already has a valid saved location, select it; otherwise detect via GPS
+      if (userLocation && userLocation.districtId) {
+        const match = list.find((d) => d.id === userLocation.districtId);
+        if (match) {
+          handleSelectDistrict(match);
+          return;
         }
-        detectDeviceLocation(list);
-      })
-      .catch((err) => setError(err.message));
+      }
+      detectDeviceLocation(list);
+    });
   }, []);
 
   const handleSelectDistrict = (district) => {
@@ -278,6 +299,11 @@ export default function DashboardPage() {
       </div>
 
       {error && <div className="alert-banner alert-error">{error}</div>}
+      {loadErrors.length > 0 && (
+        <div className="alert-banner alert-error">
+          Could not load {loadErrors.join(", ")}. Showing the sections that loaded successfully.
+        </div>
+      )}
 
       {/* High-Precision GPS / District Location Status Box */}
       {userLocation ? (

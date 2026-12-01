@@ -58,7 +58,20 @@ export default function RegisterPage() {
           navigate("/", { replace: true });
           return;
         }
-        setSuccess(t.auth.regSuccess);
+        // C19: previously ANY sign-in failure still showed the generic
+        // success message, including the email-confirmation case where
+        // the account exists but cannot sign in yet. Tell the user what
+        // actually happened instead.
+        const loginMsg = (loginErr.message || "").toLowerCase();
+        if (loginMsg.includes("confirm")) {
+          setSuccess(
+            "Account created. Please confirm your email using the link sent to your inbox, then sign in."
+          );
+        } else {
+          setError(
+            `Account created, but automatic sign-in failed (${loginErr.message}). Please sign in manually.`
+          );
+        }
       }
     } catch (err) {
       setError(err.message || "Registration failed");

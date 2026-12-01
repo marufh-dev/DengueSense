@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 
 import requests
 from app.db import get_service_client
+from app.risk_scores import get_latest_score_date
 
 # Force load .env from project root and backend dir
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -112,18 +113,22 @@ def send_email_message(to_email: str, subject: str, body: str) -> bool:
 
 def dispatch_high_risk_alerts(force: bool = False) -> dict[str, int]:
     """Send alerts to opted-in active subscribers for HIGH/CRITICAL districts.
-    
-    If live gateways (SMTP / Telegram API) are unconfigured, delivery is safely
-    simulated, logged, and committed to notification_history so subscribers
-    see their alerts in their dashboard inbox.
+
+    C5: risk scores are read for the latest available score_date, not
+    today's date, so alerts still fire when ingestion is a day (or more)
+    behind. C8: deliveries that could not actually be sent are counted
+    as "simulated" only -- they are NOT written to notification_history
+    and do NOT count in "sent", so subscribers never see alerts that
+    were never delivered.
     """
     svc = get_service_client()
     today_str = datetime.now(DHAKA_TZ).date().isoformat()
+    score_date = get_latest_score_date(svc) or today_str
 
     risk_rows = (
         svc.table("daily_risk_scores")
         .select("district_id, risk_level, environmental_score, districts(name_en)")
-        .eq("score_date", today_str)
+        .eq("score_date", score_date)
         .in_("risk_level", list(ALERT_LEVELS))
         .execute()
         .data
@@ -153,7 +158,7 @@ def dispatch_high_risk_alerts(force: bool = False) -> dict[str, int]:
         level = rk["risk_level"]
         score = rk["environmental_score"]
         msg_text = (
-            f"DengueSense Alert ({today_str}): {dist_name} is at {level} "
+            f"DengueSense Alert ({score_date}): {dist_name} is at {level} "
             f"environmental dengue suitability (EDSI: {score}/100). "
             "Check local stagnant water conditions."
         )
@@ -203,27 +208,26 @@ def dispatch_high_risk_alerts(force: bool = False) -> dict[str, int]:
                 logger.warning("Failed to send %s alert for sub %s: %s", channel, sub["id"], exc)
 
             if live_delivered:
-                status_val = "sent"
                 live_sent += 1
+                try:
+                    svc.table("notification_history").insert({
+                        "subscription_id": sub["id"],
+                        "user_id": sub["user_id"],
+                        "district_id": sub["district_id"],
+                        "alert_date": today_str,
+                        "risk_level": level,
+                        "channel": channel,
+                        "status": "sent",
+                        "message": msg_text,
+                    }).execute()
+                    sent += 1
+                except Exception as insert_err:
+                    logger.warning("Failed to record notification history: %s", insert_err)
             else:
-                status_val = "simulated"
+                # C8: not delivered -- count it as simulated, log it, and
+                # do NOT write it to user-facing notification_history.
                 simulated += 1
                 logger.info("Simulated %s alert for subscription %s (%s)", channel, sub["id"], dist_name)
-
-            try:
-                svc.table("notification_history").insert({
-                    "subscription_id": sub["id"],
-                    "user_id": sub["user_id"],
-                    "district_id": sub["district_id"],
-                    "alert_date": today_str,
-                    "risk_level": level,
-                    "channel": channel,
-                    "status": status_val,
-                    "message": msg_text,
-                }).execute()
-                sent += 1
-            except Exception as insert_err:
-                logger.warning("Failed to record notification history: %s", insert_err)
 
     return {
         "sent": sent,
@@ -236,11 +240,12 @@ def dispatch_high_risk_alerts(force: bool = False) -> dict[str, int]:
 
 def get_advisory_recipients_preview(
     target_type: str = "high_risk",
-    district_id: int | None = None,
+    district_id: str | None = None,
 ) -> dict[str, Any]:
     """Preview count of subscribers and reached districts before dispatching."""
     svc = get_service_client()
     today_str = datetime.now(DHAKA_TZ).date().isoformat()
+    score_date = get_latest_score_date(svc) or today_str
 
     query = (
         svc.table("alert_subscriptions")
@@ -248,12 +253,12 @@ def get_advisory_recipients_preview(
         .eq("is_active", True)
     )
 
-    high_risk_dist_ids: list[int] = []
+    high_risk_dist_ids: list[str] = []
     if target_type == "high_risk":
         risk_rows = (
             svc.table("daily_risk_scores")
             .select("district_id")
-            .eq("score_date", today_str)
+            .eq("score_date", score_date)
             .in_("risk_level", list(ALERT_LEVELS))
             .execute()
             .data
@@ -299,7 +304,7 @@ def get_advisory_recipients_preview(
 
 def dispatch_custom_advisory(
     target_type: str = "high_risk",
-    district_id: int | None = None,
+    district_id: str | None = None,
     risk_level: str = "HIGH",
     headline: str = "",
     custom_message: str = "",
@@ -308,6 +313,7 @@ def dispatch_custom_advisory(
     """Dispatch an admin-crafted custom public health advisory to subscribers."""
     svc = get_service_client()
     today_str = datetime.now(DHAKA_TZ).date().isoformat()
+    score_date = get_latest_score_date(svc) or today_str
 
     query = (
         svc.table("alert_subscriptions")
@@ -319,7 +325,7 @@ def dispatch_custom_advisory(
         risk_rows = (
             svc.table("daily_risk_scores")
             .select("district_id")
-            .eq("score_date", today_str)
+            .eq("score_date", score_date)
             .in_("risk_level", list(ALERT_LEVELS))
             .execute()
             .data
@@ -396,26 +402,26 @@ def dispatch_custom_advisory(
             except Exception as exc:
                 logger.warning("Failed sending custom %s alert for sub %s: %s", channel, sub["id"], exc)
 
-            status_val = "sent" if live_delivered else "simulated"
+            # C8: only genuinely delivered advisories are recorded and
+            # counted in "sent"; simulated ones are counted separately.
             if live_delivered:
                 live_sent += 1
+                try:
+                    svc.table("notification_history").insert({
+                        "subscription_id": sub["id"],
+                        "user_id": sub["user_id"],
+                        "district_id": sub["district_id"],
+                        "alert_date": today_str,
+                        "risk_level": risk_level,
+                        "channel": channel,
+                        "status": "sent",
+                        "message": msg_text,
+                    }).execute()
+                    sent += 1
+                except Exception as insert_err:
+                    logger.warning("Failed to record custom notification history: %s", insert_err)
             else:
                 simulated += 1
-
-            try:
-                svc.table("notification_history").insert({
-                    "subscription_id": sub["id"],
-                    "user_id": sub["user_id"],
-                    "district_id": sub["district_id"],
-                    "alert_date": today_str,
-                    "risk_level": risk_level,
-                    "channel": channel,
-                    "status": status_val,
-                    "message": msg_text,
-                }).execute()
-                sent += 1
-            except Exception as insert_err:
-                logger.warning("Failed to record custom notification history: %s", insert_err)
 
     return {
         "sent": sent,
