@@ -62,7 +62,11 @@ def me():
 @require_auth
 def update_profile():
     user = g.current_user
-    data = request.get_json() or {}
+    # C18: request.get_json() raises on a non-JSON body and Flask returned
+    # 500. Use silent parsing and return 400 for a missing/invalid body.
+    data = request.get_json(silent=True)
+    if data is None or not isinstance(data, dict):
+        return jsonify({"error": "Request body must be valid JSON"}), 400
     svc = get_service_client()
 
     display_name = str(data.get("display_name", "")).strip()
@@ -105,11 +109,11 @@ def update_profile():
                 "notification_channels": channels,
             }).eq("id", s["id"]).execute()
     else:
-        # Create a default district subscription so user is immediately connected
+        # Create a subscription for the user's chosen district only.
+        # C22: previously every new user without a preferred district was
+        # silently subscribed to Pirojpur (hardcoded by name). No district
+        # is assigned unless the user chose one.
         default_dist_id = preferred_district_id
-        if not default_dist_id:
-            d_res = svc.table("districts").select("id").eq("name_en", "Pirojpur").maybe_single().execute()
-            default_dist_id = d_res.data["id"] if d_res and d_res.data else None
 
         if default_dist_id:
             svc.table("alert_subscriptions").insert({
