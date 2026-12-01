@@ -78,6 +78,12 @@ export default function TriagePage() {
 
   const isCriticalPhase = feverDays >= 3 && feverDays <= 7;
 
+  // C12: isProbable was computed but never used, so a user with no fever
+  // and no symptoms still got a Group A dengue action plan. When the
+  // WHO probable-dengue criteria (fever + >= 2 symptoms) are not met and
+  // there are no warning/severe signs, show that instead of a dengue plan.
+  const notProbable = !isProbable && group === "A";
+
   return (
     <div className="container" style={{ paddingBottom: 60 }}>
       <div className="page-header">
@@ -245,29 +251,48 @@ export default function TriagePage() {
         <div style={{ flex: 0.9, position: "sticky", top: 80 }} className="form-stack">
           <div className="card" style={{ background: groupBg, border: `1px solid ${groupBorder}` }}>
             <span className="meta-label">{t.triage.classificationResult}</span>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
-              <span style={{ fontSize: "1.75rem", fontWeight: 800, color: groupColor }}>
-                Group {group}
-              </span>
-              <span style={{ fontSize: "1rem", fontWeight: 700, color: groupColor }}>
-                — {t.triage.groups[group].title}
-              </span>
-            </div>
+            {notProbable ? (
+              <>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+                  <span style={{ fontSize: "1.5rem", fontWeight: 800, color: groupColor }}>
+                    Does not meet probable-dengue criteria
+                  </span>
+                </div>
+                <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
+                  Probable dengue requires fever plus at least two of the listed symptoms
+                  (headache, eye pain, muscle/joint pain, rash, nausea). Based on the
+                  answers above, this assessment does not meet those criteria, so no
+                  dengue action plan applies. Monitor for fever or new symptoms and
+                  seek medical advice if they develop.
+                </p>
+              </>
+            ) : (
+              <>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+                  <span style={{ fontSize: "1.75rem", fontWeight: 800, color: groupColor }}>
+                    Group {group}
+                  </span>
+                  <span style={{ fontSize: "1rem", fontWeight: 700, color: groupColor }}>
+                    — {t.triage.groups[group].title}
+                  </span>
+                </div>
 
-            <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
-              {t.triage.groups[group].action}
-            </p>
+                <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
+                  {t.triage.groups[group].action}
+                </p>
 
-            <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-              <strong style={{ fontSize: "0.85rem", display: "block", marginBottom: 6 }}>
-                {t.triage.clinicalActionPlan}:
-              </strong>
-              <ul style={{ margin: 0, paddingLeft: 18, fontSize: "0.84rem", lineHeight: 1.6 }}>
-                {t.triage.groups[group].steps.map((s, idx) => (
-                  <li key={idx}>{s}</li>
-                ))}
-              </ul>
-            </div>
+                <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+                  <strong style={{ fontSize: "0.85rem", display: "block", marginBottom: 6 }}>
+                    {t.triage.clinicalActionPlan}:
+                  </strong>
+                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: "0.84rem", lineHeight: 1.6 }}>
+                    {t.triage.groups[group].steps.map((s, idx) => (
+                      <li key={idx}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
 
             {/* Crucial medication warning */}
             <div style={{
