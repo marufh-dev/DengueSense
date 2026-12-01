@@ -171,17 +171,17 @@ export default function BangladeshMap({
           <CircleMarker
             key={r.id}
             center={[r.latitude, r.longitude]}
-            radius={r.is_high_waterlogging_alert ? 7 : 5}
+            radius={r.priority === "HIGH_WATERLOGGING_ALERT" ? 7 : 5}
             pathOptions={{
-              color: r.is_high_waterlogging_alert ? "#0369a1" : "#0284c7",
-              fillColor: r.is_high_waterlogging_alert ? "#bae6fd" : "#38bdf8",
+              color: r.priority === "HIGH_WATERLOGGING_ALERT" ? "#0369a1" : "#0284c7",
+              fillColor: r.priority === "HIGH_WATERLOGGING_ALERT" ? "#bae6fd" : "#38bdf8",
               fillOpacity: 0.85,
-              weight: r.is_high_waterlogging_alert ? 2.5 : 1.5,
+              weight: r.priority === "HIGH_WATERLOGGING_ALERT" ? 2.5 : 1.5,
             }}
           >
             <Popup>
               <strong>{r.report_type}</strong>
-              {r.is_high_waterlogging_alert && (
+              {r.priority === "HIGH_WATERLOGGING_ALERT" && (
                 <div style={{ color: "#0369a1", fontWeight: 600, fontSize: 11, marginTop: 2 }}>
                   HIGH WATERLOGGING ALERT
                 </div>
