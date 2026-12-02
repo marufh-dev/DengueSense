@@ -688,6 +688,10 @@ p {
   gap: 8px;
 }
 
+html[lang="bn"] {
+  --font-sans: "Anek Bangla", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
 .modal-backdrop {
   position: fixed;
   top: 0;

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const TRANSLATIONS = {
   en: {
@@ -1028,10 +1028,16 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => localStorage.getItem("denguesense_lang") || "en");
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("denguesense_lang", lang);
+    } catch {}
+  }, [lang]);
+
   const toggleLang = () => {
     const next = lang === "en" ? "bn" : "en";
     setLang(next);
-    localStorage.setItem("denguesense_lang", next);
   };
 
   return (

@@ -42,9 +42,9 @@
   --risk-nodata-bg: #ffffff;
   --risk-nodata-border: #e3e2e8;
 
-  /* Typography: Technical Monospace + Clean Sans */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Typography: Technical Monospace + Clean Sans + Anek Bangla */
+  --font-sans: "Inter", "Anek Bangla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Anek Bangla", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Radius: Strictly Sharp Zero-Radius Corners */
   --space-1: 4px;
