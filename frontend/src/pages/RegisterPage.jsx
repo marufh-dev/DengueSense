@@ -127,7 +127,7 @@ export default function RegisterPage() {
                   type={showPw ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  minLength={8}
+                  minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
