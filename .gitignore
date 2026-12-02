@@ -30,5 +30,6 @@ supabase/
 supabase/.temp/
 
 # Local audit & private guides
+DENGUESENSE_AUDIT_REPORT.md
 DENGUESENSE_PLATFORM_AUDIT_AND_METRICS_GUIDE.txt
 
