@@ -1,8 +1,10 @@
 """Admin dashboard and system management routes."""
 
+import hmac
 import logging
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_role
+from app.config import Config
 from app.db import get_service_client
 from app.ingestion import ingest_weather
 from app.risk_scores import get_latest_risk_by_district
@@ -212,4 +214,41 @@ def trigger_custom_alert_dispatch():
     except Exception as exc:
         logger.exception("Manual custom alert dispatch failed: %s", exc)
         return jsonify({"error": "Custom alert dispatch failed. Check server logs for details."}), 500
+
+
+@admin_bp.route("/api/cron/daily-ingest", methods=["POST"])
+def cron_daily_ingest():
+    """Secret-protected endpoint for external cron schedulers (e.g. cron-job.org)."""
+    expected = Config.CRON_SECRET
+    if not expected:
+        return jsonify({"error": "Cron endpoint is not configured"}), 503
+
+    provided = request.headers.get("X-Cron-Secret", "").strip()
+    if not provided:
+        auth_header = request.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            provided = auth_header[7:].strip()
+
+    if not provided or not hmac.compare_digest(provided, expected):
+        return jsonify({"error": "Unauthorized"}), 401
+
+    body = request.get_json(silent=True) or {}
+    try:
+        days_back = int(body.get("days_back", 3))
+    except (TypeError, ValueError):
+        days_back = 3
+    days_back = max(1, min(14, days_back))
+    notify = bool(body.get("notify", True))
+
+    try:
+        summary = ingest_weather(days_back=days_back, include_air_quality=True)
+        notifications = dispatch_high_risk_alerts(force=False) if notify else None
+        return jsonify({
+            "success": summary.get("status") != "failed",
+            "summary": summary,
+            "notifications": notifications,
+        }), 200
+    except Exception as exc:
+        logger.exception("Scheduled cron ingestion failed: %s", exc)
+        return jsonify({"error": "Scheduled ingestion failed"}), 500
 

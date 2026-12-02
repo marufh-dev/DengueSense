@@ -21,6 +21,7 @@ class Config:
     PORT: int = int(os.getenv("PORT", "5001"))
     MAX_CONTENT_LENGTH: int = 6 * 1024 * 1024
     TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    CRON_SECRET: str = os.getenv("CRON_SECRET", "").strip()
 
     # V1 Environmental Dengue Suitability Engine (normalized weights summing to 1.0)
     ENV_WEIGHT_RAINFALL: float = 0.4375
