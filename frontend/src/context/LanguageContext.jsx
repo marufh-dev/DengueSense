@@ -291,7 +291,7 @@ const TRANSLATIONS = {
       regTitle: "Create a DengueSense Account",
       regSub: "Join citizen environmental monitoring across all 64 districts.",
       displayName: "Display Name",
-      passMin: "Password (min 6 chars)",
+      passMin: "Password (min 8 chars)",
       creating: "Creating account…",
       regBtn: "Register",
       regSuccess:
@@ -801,7 +801,7 @@ const TRANSLATIONS = {
       regTitle: "ডেঙ্গুসেন্স অ্যাকাউন্ট তৈরি করুন",
       regSub: "৬৪টি জেলায় নাগরিক পরিবেশ পর্যবেক্ষণে যোগ দিন।",
       displayName: "প্রদর্শিত নাম",
-      passMin: "পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",
+      passMin: "পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",
       creating: "অ্যাকাউন্ট তৈরি হচ্ছে…",
       regBtn: "নিবন্ধন করুন",
       regSuccess:
