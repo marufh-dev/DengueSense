@@ -1,1 +1,296 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VNZW1vLCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgQ2lyY2xlTWFya2VyLCBHZW9KU09OLCBNYXBDb250YWluZXIsIFBvcHVwLCBUaWxlTGF5ZXIsIHVzZU1hcCB9IGZyb20gInJlYWN0LWxlYWZsZXQiOwppbXBvcnQgeyB1c2VMYW5ndWFnZSB9IGZyb20gIi4uL2NvbnRleHQvTGFuZ3VhZ2VDb250ZXh0IjsKCmZ1bmN0aW9uIE1hcFVwZGF0ZXIoeyBjZW50ZXIsIHpvb20gfSkgewogIGNvbnN0IG1hcCA9IHVzZU1hcCgpOwogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAoY2VudGVyICYmIEFycmF5LmlzQXJyYXkoY2VudGVyKSAmJiBjZW50ZXJbMF0gJiYgY2VudGVyWzFdKSB7CiAgICAgIG1hcC5mbHlUbyhjZW50ZXIsIHpvb20gfHwgOCwgeyBkdXJhdGlvbjogMS4yIH0pOwogICAgfQogIH0sIFtjZW50ZXIsIHpvb20sIG1hcF0pOwogIHJldHVybiBudWxsOwp9CgovLyAyLUNvbG9yIFBhbGV0dGUgKCMxNDA4MGUgJiAjNDk0NzViKSBpbiBEYXkgTW9kZSAoQm9sdC5uZXcgQWVzdGhldGljKQovLyBSZXRlc3QgZml4IChidWcgMTApOiBMT1cgYW5kIE5PIERBVEEgd2VyZSBuZWFyLWlkZW50aWNhbCBuZWFyLXdoaXRlcwovLyAoI2RlZGRlNSB2cyAjZmZmZmZmKSBhbmQgTU9ERVJBVEUgc2F0IHRvbyBjbG9zZSB0byBISUdILCBzbyByaXNrCi8vIGxldmVscyB3ZXJlIGhhcmQgdG8gdGVsbCBhcGFydC4gU2FtZSBwYWxldHRlIGZhbWlseSwgbW9yZSBzZXBhcmF0aW9uLgpjb25zdCBSSVNLX0ZJTEwgPSB7CiAgTE9XOiAiI2I3YjVjNiIsICAgICAgICAvLyBNdXRlZCBsYXZlbmRlci1ncmV5CiAgTU9ERVJBVEU6ICIjODU3ZjljIiwgICAvLyBNaWQgdmlvbGV0LWdyZXkKICBISUdIOiAiIzQ5NDc1YiIsICAgICAgIC8vIFNsYXRlIENoYXJjb2FsIFZpb2xldAogIENSSVRJQ0FMOiAiIzE0MDgwZSIsICAgLy8gRGVlcCBSYWlzaW4gQmxhY2sKICAiTk8gREFUQSI6ICIjZmZmZmZmIiwgIC8vIFB1cmUgV2hpdGUKfTsKCi8vIE5vcm1hbGlzZSBhIGRpc3RyaWN0IG5hbWUgZm9yIGZhbGxiYWNrIG1hdGNoaW5nIChjYXNlLCBwdW5jdHVhdGlvbiwKLy8gYXBvc3Ryb3BoZXMgYW5kIHdoaXRlc3BhY2UtaW5zZW5zaXRpdmUsIGUuZy4gIkNveCdzIEJhemFyIikuCmNvbnN0IG5vcm1hbGl6ZU5hbWUgPSAobmFtZSkgPT4KICBTdHJpbmcobmFtZSB8fCAiIikKICAgIC50b0xvd2VyQ2FzZSgpCiAgICAucmVwbGFjZSgvWyfigJlgXS9nLCAiIikKICAgIC5yZXBsYWNlKC9bXmEtejAtOVx1MDk4MC1cdTA5ZmZdL2csICIiKTsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEJhbmdsYWRlc2hNYXAoewogIGRpc3RyaWN0cyA9IFtdLAogIHJlcG9ydHMgPSBbXSwKICBzZWxlY3RlZERpc3RyaWN0SWQsCiAgb25TZWxlY3REaXN0cmljdCwKICB1c2VyTG9jYXRpb24gPSBudWxsLAogIGhlaWdodCA9ICI1NjBweCIsCn0pIHsKICBjb25zdCB7IGxhbmcsIHQgfSA9IHVzZUxhbmd1YWdlKCk7CiAgY29uc3QgW2dlb2pzb24sIHNldEdlb2pzb25dID0gdXNlU3RhdGUobnVsbCk7CiAgY29uc3QgW2dlb0Vycm9yLCBzZXRHZW9FcnJvcl0gPSB1c2VTdGF0ZShmYWxzZSk7CgogIGNvbnN0IGxlZ2VuZEl0ZW1zID0gWwogICAgeyBsYWJlbDogdC5yaXNrLmNyaXRpY2FsUmFuZ2UsIGNvbG9yOiBSSVNLX0ZJTEwuQ1JJVElDQUwgfSwKICAgIHsgbGFiZWw6IHQucmlzay5oaWdoUmFuZ2UsIGNvbG9yOiBSSVNLX0ZJTEwuSElHSCB9LAogICAgeyBsYWJlbDogdC5yaXNrLm1vZGVyYXRlUmFuZ2UsIGNvbG9yOiBSSVNLX0ZJTEwuTU9ERVJBVEUgfSwKICAgIHsgbGFiZWw6IHQucmlzay5sb3dSYW5nZSwgY29sb3I6IFJJU0tfRklMTC5MT1cgfSwKICAgIHsgbGFiZWw6IHQucmlzay5ub0RhdGFSYW5nZSwgY29sb3I6IFJJU0tfRklMTFsiTk8gREFUQSJdIH0sCiAgXTsKCiAgLy8gUmV0ZXN0IGZpeCAoYnVnIDEyKTogYSBzaW5nbGUgZmFpbGVkIEdlb0pTT04gZmV0Y2ggbGVmdCB0aGUgcG9seWdvbnMKICAvLyBibGFuayB3aXRoIG5vIGV4cGxhbmF0aW9uLiBSZXRyeSBvbmNlIGFmdGVyIGEgc2hvcnQgZGVsYXkuCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGxldCBjYW5jZWxsZWQgPSBmYWxzZTsKICAgIGxldCByZXRyeVRpbWVyID0gbnVsbDsKICAgIGNvbnN0IGxvYWQgPSAoYXR0ZW1wdCkgPT4gewogICAgICBmZXRjaCgiL2RhdGEvYmFuZ2xhZGVzaF9kaXN0cmljdHMuZ2VvanNvbiIpCiAgICAgICAgLnRoZW4oKHIpID0+IHsKICAgICAgICAgIGlmICghci5vaykgdGhyb3cgbmV3IEVycm9yKGBIVFRQICR7ci5zdGF0dXN9YCk7CiAgICAgICAgICByZXR1cm4gci5qc29uKCk7CiAgICAgICAgfSkKICAgICAgICAudGhlbigoZGF0YSkgPT4gewogICAgICAgICAgaWYgKCFjYW5jZWxsZWQpIHsKICAgICAgICAgICAgc2V0R2VvanNvbihkYXRhKTsKICAgICAgICAgICAgc2V0R2VvRXJyb3IoZmFsc2UpOwogICAgICAgICAgfQogICAgICAgIH0pCiAgICAgICAgLmNhdGNoKCgpID0+IHsKICAgICAgICAgIGlmIChjYW5jZWxsZWQpIHJldHVybjsKICAgICAgICAgIGlmIChhdHRlbXB0ID09PSAwKSB7CiAgICAgICAgICAgIHJldHJ5VGltZXIgPSBzZXRUaW1lb3V0KCgpID0+IGxvYWQoMSksIDIwMDApOwogICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgc2V0R2VvRXJyb3IodHJ1ZSk7CiAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICB9OwogICAgbG9hZCgwKTsKICAgIHJldHVybiAoKSA9PiB7CiAgICAgIGNhbmNlbGxlZCA9IHRydWU7CiAgICAgIGlmIChyZXRyeVRpbWVyKSBjbGVhclRpbWVvdXQocmV0cnlUaW1lcik7CiAgICB9OwogIH0sIFtdKTsKCiAgLy8gUmV0ZXN0IGZpeCAoYnVnIDIpOiByZWFjdC1sZWFmbGV0IGJpbmRzIG9uRWFjaEZlYXR1cmUgb25seSB3aGVuIHRoZQogIC8vIEdlb0pTT04gbGF5ZXIgaXMgY3JlYXRlZCwgc28gYSBsYXllciBtb3VudGVkIHdoaWxlIHRoZSBkaXN0cmljdCBsaXN0CiAgLy8gd2FzIHN0aWxsIGVtcHR5IGtlcHQgYW4gZW1wdHkgbG9va3VwIGZvcmV2ZXIg4oCUIGV2ZXJ5IHBvbHlnb24gY2xpY2sKICAvLyBzaG93ZWQgIkVEU0k6IE5PIERBVEEiIGFuZCBkaWQgbm90aGluZyB1bnRpbCBhIGRyb3Bkb3duIHNlbGVjdGlvbgogIC8vIGZvcmNlZCBhIHJlbW91bnQuIFJlbW91bnQgdGhlIGxheWVyIHdoZW5ldmVyIHRoZSBkaXN0cmljdCBkYXRhCiAgLy8gYXJyaXZlcyBvciBjaGFuZ2VzLCBub3Qgb25seSB3aGVuIHRoZSBzZWxlY3Rpb24gY2hhbmdlcy4KICBjb25zdCBkaXN0cmljdHNWZXJzaW9uID0gdXNlTWVtbygKICAgICgpID0+IGAke2Rpc3RyaWN0cy5sZW5ndGh9fCR7ZGlzdHJpY3RzWzBdPy5zY29yZV9kYXRlIHx8ICIifWAsCiAgICBbZGlzdHJpY3RzXQogICk7CgogIGNvbnN0IGJ5Q29kZSA9IHVzZU1lbW8oKCkgPT4gewogICAgY29uc3QgbWFwID0ge307CiAgICBmb3IgKGNvbnN0IGQgb2YgZGlzdHJpY3RzKSB7CiAgICAgIG1hcFtkLmRpc3RyaWN0X2NvZGVdID0gZDsKICAgIH0KICAgIHJldHVybiBtYXA7CiAgfSwgW2Rpc3RyaWN0c10pOwoKICAvLyBOYW1lLWJhc2VkIGZhbGxiYWNrIHNvIGEgZGlzdHJpY3RfY29kZSBtaXNtYXRjaCBiZXR3ZWVuIHRoZSBHZW9KU09OCiAgLy8gYW5kIHRoZSBBUEkgY2FuIG5ldmVyIHNpbGVudGx5IHN3YWxsb3cgYSBjbGljayBlaXRoZXIuCiAgY29uc3QgYnlOYW1lID0gdXNlTWVtbygoKSA9PiB7CiAgICBjb25zdCBtYXAgPSB7fTsKICAgIGZvciAoY29uc3QgZCBvZiBkaXN0cmljdHMpIHsKICAgICAgaWYgKGQubmFtZV9lbikgbWFwW25vcm1hbGl6ZU5hbWUoZC5uYW1lX2VuKV0gPSBkOwogICAgICBpZiAoZC5uYW1lX2JuKSBtYXBbbm9ybWFsaXplTmFtZShkLm5hbWVfYm4pXSA9IGQ7CiAgICB9CiAgICByZXR1cm4gbWFwOwogIH0sIFtkaXN0cmljdHNdKTsKCiAgY29uc3QgcmVzb2x2ZURpc3RyaWN0ID0gKGZlYXR1cmUpID0+IHsKICAgIGNvbnN0IHByb3BzID0gZmVhdHVyZS5wcm9wZXJ0aWVzIHx8IHt9OwogICAgcmV0dXJuICgKICAgICAgYnlDb2RlW3Byb3BzLmRpc3RyaWN0X2NvZGVdIHx8CiAgICAgIGJ5TmFtZVtub3JtYWxpemVOYW1lKHByb3BzLm5hbWVfZW4pXSB8fAogICAgICBieU5hbWVbbm9ybWFsaXplTmFtZShwcm9wcy5uYW1lX2JuKV0gfHwKICAgICAgbnVsbAogICAgKTsKICB9OwoKICBjb25zdCBzdHlsZUZlYXR1cmUgPSAoZmVhdHVyZSkgPT4gewogICAgY29uc3QgZCA9IHJlc29sdmVEaXN0cmljdChmZWF0dXJlKTsKICAgIGNvbnN0IGxldmVsID0gZD8ucmlza19sZXZlbCB8fCAiTk8gREFUQSI7CiAgICBjb25zdCBpc1NlbGVjdGVkID0gZCAmJiBkLmlkID09PSBzZWxlY3RlZERpc3RyaWN0SWQ7CgogICAgcmV0dXJuIHsKICAgICAgZmlsbENvbG9yOiBSSVNLX0ZJTExbbGV2ZWxdIHx8IFJJU0tfRklMTFsiTk8gREFUQSJdLAogICAgICBmaWxsT3BhY2l0eTogbGV2ZWwgPT09ICJOTyBEQVRBIiA/IDAuMzUgOiBpc1NlbGVjdGVkID8gMC45IDogMC42NSwKICAgICAgY29sb3I6IGlzU2VsZWN0ZWQgPyAiIzAwMDAwMCIgOiAiIzI3MjcyYSIsCiAgICAgIHdlaWdodDogaXNTZWxlY3RlZCA/IDMgOiAxLjIsCiAgICAgIGRhc2hBcnJheTogbGV2ZWwgPT09ICJOTyBEQVRBIiA/ICI0IDMiIDogdW5kZWZpbmVkLAogICAgfTsKICB9OwoKICBjb25zdCBvbkVhY2hGZWF0dXJlID0gKGZlYXR1cmUsIGxheWVyKSA9PiB7CiAgICBjb25zdCBwcm9wcyA9IGZlYXR1cmUucHJvcGVydGllcyB8fCB7fTsKICAgIGNvbnN0IGQgPSByZXNvbHZlRGlzdHJpY3QoZmVhdHVyZSk7CiAgICBjb25zdCBuYW1lID0KICAgICAgbGFuZyA9PT0gImJuIgogICAgICAgID8gZD8ubmFtZV9ibiB8fCBwcm9wcy5uYW1lX2JuIHx8IGQ/Lm5hbWVfZW4KICAgICAgICA6IGQ/Lm5hbWVfZW4gfHwgcHJvcHMubmFtZV9lbjsKICAgIGNvbnN0IGxldmVsID0gZD8ucmlza19sZXZlbCB8fCAiTk8gREFUQSI7CiAgICBjb25zdCBsZXZlbExhYmVsID0gdC5yaXNrW2xldmVsXSB8fCBsZXZlbDsKICAgIGNvbnN0IHNjb3JlVGV4dCA9CiAgICAgIGQ/LmVudmlyb25tZW50YWxfc2NvcmUgIT09IG51bGwgJiYgZD8uZW52aXJvbm1lbnRhbF9zY29yZSAhPT0gdW5kZWZpbmVkCiAgICAgICAgPyBgJHtOdW1iZXIoZC5lbnZpcm9ubWVudGFsX3Njb3JlKS50b0ZpeGVkKDEpfSAvIDEwMGAKICAgICAgICA6IHQucmlza1siTk8gREFUQSJdOwoKICAgIGxheWVyLmJpbmRUb29sdGlwKAogICAgICBgPHN0cm9uZz4ke25hbWV9PC9zdHJvbmc+PGJyLz5FRFNJOiAke2xldmVsTGFiZWx9ICgke3Njb3JlVGV4dH0pYCwKICAgICAgeyBzdGlja3k6IHRydWUgfQogICAgKTsKICAgIGxheWVyLm9uKCJjbGljayIsICgpID0+IHsKICAgICAgaWYgKCFvblNlbGVjdERpc3RyaWN0KSByZXR1cm47CiAgICAgIC8vIFJldGVzdCBmaXggKGJ1ZyAyKTogbmV2ZXIgc2lsZW50bHkgc3dhbGxvdyBhIHBvbHlnb24gY2xpY2suIElmCiAgICAgIC8vIHRoZSBkaXN0cmljdCBzdGlsbCBjYW5ub3QgYmUgcmVzb2x2ZWQgKGRhdGEgbm90IGxvYWRlZCB5ZXQpLCBwYXNzCiAgICAgIC8vIGEgc3R1YiB3aXRoIHRoZSBHZW9KU09OIGNvZGUvbmFtZSBzbyB0aGUgcGFyZW50IGNhbiByZXNvbHZlIGl0CiAgICAgIC8vIGZyb20gaXRzIG93biBsaXN0IG9yIHNob3cgYSBsb2FkaW5nIGVycm9yIGluc3RlYWQgb2Ygbm90aGluZy4KICAgICAgb25TZWxlY3REaXN0cmljdCgKICAgICAgICBkIHx8IHsgZGlzdHJpY3RfY29kZTogcHJvcHMuZGlzdHJpY3RfY29kZSwgbmFtZV9lbjogcHJvcHMubmFtZV9lbiwgbmFtZV9ibjogcHJvcHMubmFtZV9ibiB9CiAgICAgICk7CiAgICB9KTsKICB9OwoKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9Im1hcC13cmFwcGVyIiBzdHlsZT17eyBoZWlnaHQgfX0+CiAgICAgIDxNYXBDb250YWluZXIKICAgICAgICBjZW50ZXI9e1syMy43NSwgOTAuMzVdfQogICAgICAgIHpvb209ezd9CiAgICAgICAgbWluWm9vbT17Nn0KICAgICAgICBtYXhab29tPXsxNH0KICAgICAgICBzdHlsZT17eyBoZWlnaHQ6ICIxMDAlIiwgd2lkdGg6ICIxMDAlIiwgYmFja2dyb3VuZDogIiNmOGZhZmMiIH19CiAgICAgID4KICAgICAgICB7LyogU3RhbmRhcmQgT3BlblN0cmVldE1hcCB0aWxlcyAtIEZyZWUsIHJlbGlhYmxlLCBOTyBBUEkga2V5IHJlcXVpcmVkICovfQogICAgICAgIDxUaWxlTGF5ZXIKICAgICAgICAgIGF0dHJpYnV0aW9uPScmY29weTsgPGEgaHJlZj0iaHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvY29weXJpZ2h0Ij5PcGVuU3RyZWV0TWFwPC9hPiBjb250cmlidXRvcnMnCiAgICAgICAgICB1cmw9Imh0dHBzOi8ve3N9LnRpbGUub3BlbnN0cmVldG1hcC5vcmcve3p9L3t4fS97eX0ucG5nIgogICAgICAgIC8+CiAgICAgICAgey8qIE9ubHkgY2VudGVyIG9uIHVzZXJMb2NhdGlvbiBpZiBpdCBpcyBzdHJpY3RseSB3aXRoaW4gQmFuZ2xhZGVzaCAqL30KICAgICAgICB7dXNlckxvY2F0aW9uICYmCiAgICAgICAgICB1c2VyTG9jYXRpb24ubGF0ID49IDIwLjUgJiYKICAgICAgICAgIHVzZXJMb2NhdGlvbi5sYXQgPD0gMjYuOCAmJgogICAgICAgICAgdXNlckxvY2F0aW9uLmxvbiA+PSA4OC4wICYmCiAgICAgICAgICB1c2VyTG9jYXRpb24ubG9uIDw9IDkyLjggJiYgKAogICAgICAgICAgICA8TWFwVXBkYXRlciBjZW50ZXI9e1t1c2VyTG9jYXRpb24ubGF0LCB1c2VyTG9jYXRpb24ubG9uXX0gem9vbT17OX0gLz4KICAgICAgICAgICl9CiAgICAgICAge2dlb2pzb24gJiYgKAogICAgICAgICAgPEdlb0pTT04KICAgICAgICAgICAga2V5PXtgJHtzZWxlY3RlZERpc3RyaWN0SWQgfHwgImJhc2UifXwke2Rpc3RyaWN0c1ZlcnNpb259YH0KICAgICAgICAgICAgZGF0YT17Z2VvanNvbn0KICAgICAgICAgICAgc3R5bGU9e3N0eWxlRmVhdHVyZX0KICAgICAgICAgICAgb25FYWNoRmVhdHVyZT17b25FYWNoRmVhdHVyZX0KICAgICAgICAgIC8+CiAgICAgICAgKX0KICAgICAgICB7Z2VvRXJyb3IgJiYgKAogICAgICAgICAgPGRpdgogICAgICAgICAgICBjbGFzc05hbWU9ImFsZXJ0LWJhbm5lciBhbGVydC1lcnJvciIKICAgICAgICAgICAgc3R5bGU9e3sgcG9zaXRpb246ICJhYnNvbHV0ZSIsIHRvcDogMTIsIGxlZnQ6IDEyLCByaWdodDogMTIsIHpJbmRleDogNTAwLCBtYXJnaW5Cb3R0b206IDAgfX0KICAgICAgICAgID4KICAgICAgICAgICAgRGlzdHJpY3QgYm91bmRhcmllcyBjb3VsZCBub3QgYmUgbG9hZGVkLiBQbGVhc2UgcmVmcmVzaCB0aGUgcGFnZS4KICAgICAgICAgIDwvZGl2PgogICAgICAgICl9CiAgICAgICAgey8qIERldmljZSBHUFMgTG9jYXRpb24gTWFya2VyIC0gT25seSBkaXNwbGF5ZWQgd2l0aGluIEJhbmdsYWRlc2ggKi99CiAgICAgICAge3VzZXJMb2NhdGlvbiAmJgogICAgICAgICAgdXNlckxvY2F0aW9uLmxhdCA+PSAyMC41ICYmCiAgICAgICAgICB1c2VyTG9jYXRpb24ubGF0IDw9IDI2LjggJiYKICAgICAgICAgIHVzZXJMb2NhdGlvbi5sb24gPj0gODguMCAmJgogICAgICAgICAgdXNlckxvY2F0aW9uLmxvbiA8PSA5Mi44ICYmICgKICAgICAgICAgICAgPD4KICAgICAgICAgICAgICA8Q2lyY2xlTWFya2VyCiAgICAgICAgICAgICAgICBjZW50ZXI9e1t1c2VyTG9jYXRpb24ubGF0LCB1c2VyTG9jYXRpb24ubG9uXX0KICAgICAgICAgICAgICAgIHJhZGl1cz17MTh9CiAgICAgICAgICAgICAgICBwYXRoT3B0aW9ucz17ewogICAgICAgICAgICAgICAgICBjb2xvcjogIiMxNDA4MGUiLAogICAgICAgICAgICAgICAgICBmaWxsQ29sb3I6ICIjMTQwODBlIiwKICAgICAgICAgICAgICAgICAgZmlsbE9wYWNpdHk6IDAuMTIsCiAgICAgICAgICAgICAgICAgIHdlaWdodDogMS41LAogICAgICAgICAgICAgICAgICBkYXNoQXJyYXk6ICIzIDMiLAogICAgICAgICAgICAgICAgfX0KICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgIDxDaXJjbGVNYXJrZXIKICAgICAgICAgICAgICAgIGNlbnRlcj17W3VzZXJMb2NhdGlvbi5sYXQsIHVzZXJMb2NhdGlvbi5sb25dfQogICAgICAgICAgICAgICAgcmFkaXVzPXs4fQogICAgICAgICAgICAgICAgcGF0aE9wdGlvbnM9e3sKICAgICAgICAgICAgICAgICAgY29sb3I6ICIjZmZmZmZmIiwKICAgICAgICAgICAgICAgICAgZmlsbENvbG9yOiAiIzE0MDgwZSIsCiAgICAgICAgICAgICAgICAgIGZpbGxPcGFjaXR5OiAxLAogICAgICAgICAgICAgICAgICB3ZWlnaHQ6IDIuNSwKICAgICAgICAgICAgICAgIH19CiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgPFBvcHVwIGF1dG9QYW5QYWRkaW5nPXtbNDAsIDQwXX0gbWF4V2lkdGg9ezI2MH0+CiAgICAgICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZm9udEZhbWlseTogIm1vbm9zcGFjZSIsIGZvbnRTaXplOiAxMiB9fT4KICAgICAgICAgICAgICAgICAgICA8c3Ryb25nPltERVZJQ0UgR1BTIExPQ0FUSU9OXTwvc3Ryb25nPgogICAgICAgICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgbWFyZ2luVG9wOiA0IH19PgogICAgICAgICAgICAgICAgICAgICAgRGlzdHJpY3Q6IDxzdHJvbmc+e3VzZXJMb2NhdGlvbi5kaXN0cmljdE5hbWV9PC9zdHJvbmc+CiAgICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBjb2xvcjogIiM3MTcxN2EiLCBmb250U2l6ZTogMTEsIG1hcmdpblRvcDogMiB9fT4KICAgICAgICAgICAgICAgICAgICAgIHt1c2VyTG9jYXRpb24ubGF0LnRvRml4ZWQoNCl9wrAgTiwge3VzZXJMb2NhdGlvbi5sb24udG9GaXhlZCg0KX3CsCBFCiAgICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPC9Qb3B1cD4KICAgICAgICAgICAgICA8L0NpcmNsZU1hcmtlcj4KICAgICAgICAgICAgPC8+CiAgICAgICAgICApfQogICAgICAgIHtyZXBvcnRzLm1hcCgocikgPT4gKAogICAgICAgICAgPENpcmNsZU1hcmtlcgogICAgICAgICAgICBrZXk9e3IuaWR9CiAgICAgICAgICAgIGNlbnRlcj17W3IubGF0aXR1ZGUsIHIubG9uZ2l0dWRlXX0KICAgICAgICAgICAgcmFkaXVzPXtyLnByaW9yaXR5ID09PSAiSElHSF9XQVRFUkxPR0dJTkdfQUxFUlQiID8gNyA6IDV9CiAgICAgICAgICAgIHBhdGhPcHRpb25zPXt7CiAgICAgICAgICAgICAgY29sb3I6IHIucHJpb3JpdHkgPT09ICJISUdIX1dBVEVSTE9HR0lOR19BTEVSVCIgPyAiIzAzNjlhMSIgOiAiIzAyODRjNyIsCiAgICAgICAgICAgICAgZmlsbENvbG9yOiByLnByaW9yaXR5ID09PSAiSElHSF9XQVRFUkxPR0dJTkdfQUxFUlQiID8gIiNiYWU2ZmQiIDogIiMzOGJkZjgiLAogICAgICAgICAgICAgIGZpbGxPcGFjaXR5OiAwLjg1LAogICAgICAgICAgICAgIHdlaWdodDogci5wcmlvcml0eSA9PT0gIkhJR0hfV0FURVJMT0dHSU5HX0FMRVJUIiA/IDIuNSA6IDEuNSwKICAgICAgICAgICAgfX0KICAgICAgICAgID4KICAgICAgICAgICAgey8qIFJldGVzdCBmaXggKGJ1ZyA5KTogcG9wdXBzIG9wZW5lZCBuZWFyIHRoZSBtYXAgZWRnZSB3ZXJlCiAgICAgICAgICAgICAgICBjbGlwcGVkLiBhdXRvUGFuUGFkZGluZyBmb3JjZXMgdGhlIG1hcCB0byBwYW4gZW5vdWdoIHRvCiAgICAgICAgICAgICAgICBrZWVwIHRoZSB3aG9sZSBwb3B1cCBpbiB2aWV3LCBhbmQgYSBtYXhXaWR0aCBrZWVwcyBsb25nCiAgICAgICAgICAgICAgICBkZXNjcmlwdGlvbnMgZnJvbSBydW5uaW5nIHBhc3QgdGhlIGVkZ2UuIFJlcG9ydCB0eXBlIGFuZAogICAgICAgICAgICAgICAgZGlzdHJpY3QgbmFtZSBhbHNvIGZvbGxvdyB0aGUgbGFuZ3VhZ2UgdG9nZ2xlIChidWcgMTEpLiAqL30KICAgICAgICAgICAgPFBvcHVwIGF1dG9QYW5QYWRkaW5nPXtbNDAsIDQwXX0gbWF4V2lkdGg9ezI2MH0+CiAgICAgICAgICAgICAgPHN0cm9uZz57dC5zdWJtaXQudHlwZXNbci5yZXBvcnRfdHlwZV0gfHwgci5yZXBvcnRfdHlwZX08L3N0cm9uZz4KICAgICAgICAgICAgICB7ci5wcmlvcml0eSA9PT0gIkhJR0hfV0FURVJMT0dHSU5HX0FMRVJUIiAmJiAoCiAgICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGNvbG9yOiAiIzAzNjlhMSIsIGZvbnRXZWlnaHQ6IDYwMCwgZm9udFNpemU6IDExLCBtYXJnaW5Ub3A6IDIgfX0+CiAgICAgICAgICAgICAgICAgIEhJR0ggV0FURVJMT0dHSU5HIEFMRVJUCiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICApfQogICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZm9udFNpemU6IDEyLCBtYXJnaW5Ub3A6IDQgfX0+e3IuZGVzY3JpcHRpb259PC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1ldGEtbGFiZWwiIHN0eWxlPXt7IG1hcmdpblRvcDogNCB9fT4KICAgICAgICAgICAgICAgIHtsYW5nID09PSAiYm4iID8gci5kaXN0cmljdF9uYW1lX2JuIHx8IHIuZGlzdHJpY3RfbmFtZSB8fCAiRGlzdHJpY3QiIDogci5kaXN0cmljdF9uYW1lIHx8ICJEaXN0cmljdCJ9IMK3IHtuZXcgRGF0ZShyLmNyZWF0ZWRfYXQpLnRvTG9jYWxlRGF0ZVN0cmluZygpfQogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8L1BvcHVwPgogICAgICAgICAgPC9DaXJjbGVNYXJrZXI+CiAgICAgICAgKSl9CiAgICAgIDwvTWFwQ29udGFpbmVyPgoKICAgICAgPGRpdiBjbGFzc05hbWU9Im1hcC1sZWdlbmQiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJsZWdlbmQtdGl0bGUiPnt0LnJpc2suc3VpdGFiaWxpdHlTY2FsZX08L2Rpdj4KICAgICAgICB7bGVnZW5kSXRlbXMubWFwKChpdGVtKSA9PiAoCiAgICAgICAgICA8ZGl2IGtleT17aXRlbS5sYWJlbH0gY2xhc3NOYW1lPSJsZWdlbmQtcm93Ij4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJsZWdlbmQtc3dhdGNoIiBzdHlsZT17eyBiYWNrZ3JvdW5kOiBpdGVtLmNvbG9yIH19IC8+CiAgICAgICAgICAgIDxzcGFuPntpdGVtLmxhYmVsfTwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICkpfQogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogICk7Cn0K
+import { useEffect, useMemo, useState } from "react";
+import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
+import { useLanguage } from "../context/LanguageContext";
+
+function MapUpdater({ center, zoom }) {
+  const map = useMap();
+  useEffect(() => {
+    if (center && Array.isArray(center) && center[0] && center[1]) {
+      map.flyTo(center, zoom || 8, { duration: 1.2 });
+    }
+  }, [center, zoom, map]);
+  return null;
+}
+
+// 2-Color Palette (#14080e & #49475b) in Day Mode (Bolt.new Aesthetic)
+// Retest fix (bug 10): LOW and NO DATA were near-identical near-whites
+// (#dedde5 vs #ffffff) and MODERATE sat too close to HIGH, so risk
+// levels were hard to tell apart. Same palette family, more separation.
+const RISK_FILL = {
+  LOW: "#b7b5c6",        // Muted lavender-grey
+  MODERATE: "#857f9c",   // Mid violet-grey
+  HIGH: "#49475b",       // Slate Charcoal Violet
+  CRITICAL: "#14080e",   // Deep Raisin Black
+  "NO DATA": "#ffffff",  // Pure White
+};
+
+// Normalise a district name for fallback matching (case, punctuation,
+// apostrophes and whitespace-insensitive, e.g. "Cox's Bazar").
+const normalizeName = (name) =>
+  String(name || "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9\u0980-\u09ff]/g, "");
+
+export default function BangladeshMap({
+  districts = [],
+  reports = [],
+  selectedDistrictId,
+  onSelectDistrict,
+  userLocation = null,
+  height = "560px",
+}) {
+  const { lang, t } = useLanguage();
+  const [geojson, setGeojson] = useState(null);
+  const [geoError, setGeoError] = useState(false);
+
+  const legendItems = [
+    { label: t.risk.criticalRange, color: RISK_FILL.CRITICAL },
+    { label: t.risk.highRange, color: RISK_FILL.HIGH },
+    { label: t.risk.moderateRange, color: RISK_FILL.MODERATE },
+    { label: t.risk.lowRange, color: RISK_FILL.LOW },
+    { label: t.risk.noDataRange, color: RISK_FILL["NO DATA"] },
+  ];
+
+  // Retest fix (bug 12): a single failed GeoJSON fetch left the polygons
+  // blank with no explanation. Retry once after a short delay.
+  useEffect(() => {
+    let cancelled = false;
+    let retryTimer = null;
+    const load = (attempt) => {
+      fetch("/data/bangladesh_districts.geojson")
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then((data) => {
+          if (!cancelled) {
+            setGeojson(data);
+            setGeoError(false);
+          }
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (attempt === 0) {
+            retryTimer = setTimeout(() => load(1), 2000);
+          } else {
+            setGeoError(true);
+          }
+        });
+    };
+    load(0);
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
+  }, []);
+
+  // Retest fix (bug 2): react-leaflet binds onEachFeature only when the
+  // GeoJSON layer is created, so a layer mounted while the district list
+  // was still empty kept an empty lookup forever — every polygon click
+  // showed "EDSI: NO DATA" and did nothing until a dropdown selection
+  // forced a remount. Remount the layer whenever the district data
+  // arrives or changes, not only when the selection changes.
+  const districtsVersion = useMemo(
+    () => `${districts.length}|${districts[0]?.score_date || ""}`,
+    [districts]
+  );
+
+  const byCode = useMemo(() => {
+    const map = {};
+    for (const d of districts) {
+      map[d.district_code] = d;
+    }
+    return map;
+  }, [districts]);
+
+  // Name-based fallback so a district_code mismatch between the GeoJSON
+  // and the API can never silently swallow a click either.
+  const byName = useMemo(() => {
+    const map = {};
+    for (const d of districts) {
+      if (d.name_en) map[normalizeName(d.name_en)] = d;
+      if (d.name_bn) map[normalizeName(d.name_bn)] = d;
+    }
+    return map;
+  }, [districts]);
+
+  const resolveDistrict = (feature) => {
+    const props = feature.properties || {};
+    return (
+      byCode[props.district_code] ||
+      byName[normalizeName(props.name_en)] ||
+      byName[normalizeName(props.name_bn)] ||
+      null
+    );
+  };
+
+  const styleFeature = (feature) => {
+    const d = resolveDistrict(feature);
+    const level = d?.risk_level || "NO DATA";
+    const isSelected = d && d.id === selectedDistrictId;
+
+    return {
+      fillColor: RISK_FILL[level] || RISK_FILL["NO DATA"],
+      fillOpacity: level === "NO DATA" ? 0.35 : isSelected ? 0.9 : 0.65,
+      color: isSelected ? "#000000" : "#27272a",
+      weight: isSelected ? 3 : 1.2,
+      dashArray: level === "NO DATA" ? "4 3" : undefined,
+    };
+  };
+
+  const onEachFeature = (feature, layer) => {
+    const props = feature.properties || {};
+    const d = resolveDistrict(feature);
+    const name =
+      lang === "bn"
+        ? d?.name_bn || props.name_bn || d?.name_en
+        : d?.name_en || props.name_en;
+    const level = d?.risk_level || "NO DATA";
+    const levelLabel = t.risk[level] || level;
+    const scoreText =
+      d?.environmental_score !== null && d?.environmental_score !== undefined
+        ? `${Number(d.environmental_score).toFixed(1)} / 100`
+        : t.risk["NO DATA"];
+
+    layer.bindTooltip(
+      `<strong>${name}</strong><br/>EDSI: ${levelLabel} (${scoreText})`,
+      { sticky: true }
+    );
+    layer.on("click", () => {
+      if (!onSelectDistrict) return;
+      // Retest fix (bug 2): never silently swallow a polygon click. If
+      // the district still cannot be resolved (data not loaded yet), pass
+      // a stub with the GeoJSON code/name so the parent can resolve it
+      // from its own list or show a loading error instead of nothing.
+      onSelectDistrict(
+        d || { district_code: props.district_code, name_en: props.name_en, name_bn: props.name_bn }
+      );
+    });
+  };
+
+  return (
+    <div className="map-wrapper" style={{ height }}>
+      <MapContainer
+        center={[23.75, 90.35]}
+        zoom={7}
+        minZoom={6}
+        maxZoom={14}
+        style={{ height: "100%", width: "100%", background: "#f8fafc" }}
+      >
+        {/* Standard OpenStreetMap tiles - Free, reliable, NO API key required */}
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {/* Only center on userLocation if it is strictly within Bangladesh */}
+        {userLocation &&
+          userLocation.lat >= 20.5 &&
+          userLocation.lat <= 26.8 &&
+          userLocation.lon >= 88.0 &&
+          userLocation.lon <= 92.8 && (
+            <MapUpdater center={[userLocation.lat, userLocation.lon]} zoom={9} />
+          )}
+        {geojson && (
+          <GeoJSON
+            key={`${selectedDistrictId || "base"}|${districtsVersion}`}
+            data={geojson}
+            style={styleFeature}
+            onEachFeature={onEachFeature}
+          />
+        )}
+        {geoError && (
+          <div
+            className="alert-banner alert-error"
+            style={{ position: "absolute", top: 12, left: 12, right: 12, zIndex: 500, marginBottom: 0 }}
+          >
+            District boundaries could not be loaded. Please refresh the page.
+          </div>
+        )}
+        {/* Device GPS Location Marker - Only displayed within Bangladesh */}
+        {userLocation &&
+          userLocation.lat >= 20.5 &&
+          userLocation.lat <= 26.8 &&
+          userLocation.lon >= 88.0 &&
+          userLocation.lon <= 92.8 && (
+            <>
+              <CircleMarker
+                center={[userLocation.lat, userLocation.lon]}
+                radius={18}
+                pathOptions={{
+                  color: "#14080e",
+                  fillColor: "#14080e",
+                  fillOpacity: 0.12,
+                  weight: 1.5,
+                  dashArray: "3 3",
+                }}
+              />
+              <CircleMarker
+                center={[userLocation.lat, userLocation.lon]}
+                radius={8}
+                pathOptions={{
+                  color: "#ffffff",
+                  fillColor: "#14080e",
+                  fillOpacity: 1,
+                  weight: 2.5,
+                }}
+              >
+                <Popup autoPanPadding={[40, 40]} maxWidth={260}>
+                  <div style={{ fontFamily: "monospace", fontSize: 12 }}>
+                    <strong>[DEVICE GPS LOCATION]</strong>
+                    <div style={{ marginTop: 4 }}>
+                      District: <strong>{userLocation.districtName}</strong>
+                    </div>
+                    <div style={{ color: "#71717a", fontSize: 11, marginTop: 2 }}>
+                      {userLocation.lat.toFixed(4)}° N, {userLocation.lon.toFixed(4)}° E
+                    </div>
+                  </div>
+                </Popup>
+              </CircleMarker>
+            </>
+          )}
+        {reports.map((r) => (
+          <CircleMarker
+            key={r.id}
+            center={[r.latitude, r.longitude]}
+            radius={r.priority === "HIGH_WATERLOGGING_ALERT" ? 7 : 5}
+            pathOptions={{
+              color: r.priority === "HIGH_WATERLOGGING_ALERT" ? "#0369a1" : "#0284c7",
+              fillColor: r.priority === "HIGH_WATERLOGGING_ALERT" ? "#bae6fd" : "#38bdf8",
+              fillOpacity: 0.85,
+              weight: r.priority === "HIGH_WATERLOGGING_ALERT" ? 2.5 : 1.5,
+            }}
+          >
+            {/* Retest fix (bug 9): popups opened near the map edge were
+                clipped. autoPanPadding forces the map to pan enough to
+                keep the whole popup in view, and a maxWidth keeps long
+                descriptions from running past the edge. Report type and
+                district name also follow the language toggle (bug 11). */}
+            <Popup autoPanPadding={[40, 40]} maxWidth={260}>
+              <strong>{t.submit.types[r.report_type] || r.report_type}</strong>
+              {r.priority === "HIGH_WATERLOGGING_ALERT" && (
+                <div style={{ color: "#0369a1", fontWeight: 600, fontSize: 11, marginTop: 2 }}>
+                  HIGH WATERLOGGING ALERT
+                </div>
+              )}
+              <div style={{ fontSize: 12, marginTop: 4 }}>{r.description}</div>
+              <div className="meta-label" style={{ marginTop: 4 }}>
+                {lang === "bn" ? r.district_name_bn || r.district_name || "District" : r.district_name || "District"} · {new Date(r.created_at).toLocaleDateString()}
+              </div>
+            </Popup>
+          </CircleMarker>
+        ))}
+      </MapContainer>
+
+      <div className="map-legend">
+        <div className="legend-title">{t.risk.suitabilityScale}</div>
+        {legendItems.map((item) => (
+          <div key={item.label} className="legend-row">
+            <span className="legend-swatch" style={{ background: item.color }} />
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

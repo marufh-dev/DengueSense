@@ -24,29 +24,16 @@ export default function RegisterPage() {
     setSuccess("");
     setSubmitting(true);
     try {
-      let registered = false;
-      // 1. Try robust backend registration (auto-confirms + sends welcome email via Resend)
-      try {
-        const res = await apiRequest("/api/auth/register", {
-          method: "POST",
-          body: {
-            email: email.trim(),
-            password,
-            display_name: displayName.trim(),
-          },
-        });
-        if (res && res.status === "success") {
-          registered = true;
-        }
-      } catch (backendErr) {
-        if (backendErr.message && backendErr.message.toLowerCase().includes("already exists")) {
-          throw backendErr;
-        }
-        // Fallback to client SDK if backend route is unavailable
-        const { error: authErr } = await signUp(email.trim(), password, displayName.trim());
-        if (authErr) throw authErr;
-        registered = true;
-      }
+      // Register via backend Admin API (auto-confirmed, bypasses Supabase's 30/hr signup limit)
+      const res = await apiRequest("/api/auth/register", {
+        method: "POST",
+        body: {
+          email: email.trim(),
+          password,
+          display_name: displayName.trim(),
+        },
+      });
+      const registered = Boolean(res && res.status === "success");
 
       if (registered) {
         // Automatically authenticate user so they enter dashboard without confirmation block
@@ -140,7 +127,7 @@ export default function RegisterPage() {
                   type={showPw ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  minLength={6}
+                  minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -166,6 +153,11 @@ export default function RegisterPage() {
           {t.auth.haveAccount}{" "}
           <Link className="auth02-link" to="/login">
             {t.auth.signInLink}
+          </Link>
+        </p>
+        <p className="auth02-foot" style={{ marginTop: 8 }}>
+          <Link className="auth02-link" to="/summary">
+            View Public District Risk &amp; Report Summary →
           </Link>
         </p>
       </section>

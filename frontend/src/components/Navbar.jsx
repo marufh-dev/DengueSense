@@ -1,1 +1,169 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IE5hdkxpbmsgfSBmcm9tICJyZWFjdC1yb3V0ZXItZG9tIjsKaW1wb3J0IHsKICBBY3Rpdml0eSwKICBBd2FyZCwKICBDb21wYXNzLAogIExhbmd1YWdlcywKICBMb2dPdXQsCiAgTWVudSwKICBTaGllbGQsCiAgVXNlciwKICBYLAogIFphcCwKfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgeyB1c2VBdXRoIH0gZnJvbSAiLi4vY29udGV4dC9BdXRoQ29udGV4dCI7CmltcG9ydCB7IHVzZUxhbmd1YWdlIH0gZnJvbSAiLi4vY29udGV4dC9MYW5ndWFnZUNvbnRleHQiOwoKY29uc3QgQVZBVEFSX01BUCA9IHsKICAiYXZhdGFyLXNoaWVsZCI6IFNoaWVsZCwKICAiYXZhdGFyLXVzZXIiOiBVc2VyLAogICJhdmF0YXItY29tcGFzcyI6IENvbXBhc3MsCiAgImF2YXRhci1hY3Rpdml0eSI6IEFjdGl2aXR5LAogICJhdmF0YXItemFwIjogWmFwLAogICJhdmF0YXItYXdhcmQiOiBBd2FyZCwKfTsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIE5hdmJhcigpIHsKICBjb25zdCB7IHVzZXIsIHJvbGUsIHByb2ZpbGUsIHNpZ25PdXQgfSA9IHVzZUF1dGgoKTsKICBjb25zdCB7IGxhbmcsIHNldExhbmcsIHRvZ2dsZUxhbmcsIHQgfSA9IHVzZUxhbmd1YWdlKCk7CiAgY29uc3QgW29wZW4sIHNldE9wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwoKICAvLyBSZXRlc3QgZml4IChidWcgMTEpOiB0aGUgbGFuZ3VhZ2UgdG9nZ2xlIGlzIGEgc2Vzc2lvbiBwcmVmZXJlbmNlIOKAlAogIC8vIGFmdGVyIHNpZ24tb3V0IHRoZSBsb2dpbiBwYWdlIHN0YXllZCBpbiBCZW5nYWxpLiBSZXNldCB0byB0aGUKICAvLyBkZWZhdWx0IGxhbmd1YWdlIHdoZW4gc2lnbmluZyBvdXQuCiAgY29uc3QgaGFuZGxlU2lnbk91dCA9ICgpID0+IHsKICAgIHNldExhbmcoImVuIik7CiAgICBzaWduT3V0KCk7CiAgfTsKCiAgY29uc3QgQ3VycmVudEF2YXRhciA9CiAgICBBVkFUQVJfTUFQW3Byb2ZpbGU/LmF2YXRhcl9pZF0gfHwKICAgIEFWQVRBUl9NQVBbbG9jYWxTdG9yYWdlLmdldEl0ZW0oImRlbmd1ZXNlbnNlX3VzZXJfYXZhdGFyIildIHx8CiAgICBTaGllbGQ7CgogIGNvbnN0IG5hdkl0ZW1zID0gWwogICAgeyB0bzogIi8iLCBsYWJlbDogdC5uYXYuZGFzaGJvYXJkIH0sCiAgICB7IHRvOiAiL21hcCIsIGxhYmVsOiB0Lm5hdi5tYXAgfSwKICAgIHsgdG86ICIvcmVwb3J0cyIsIGxhYmVsOiB0Lm5hdi5yZXBvcnRzIH0sCiAgICB7IHRvOiAiL3N1Ym1pdC1yZXBvcnQiLCBsYWJlbDogdC5uYXYuc3VibWl0IH0sCiAgICB7IHRvOiAiL3RyaWFnZSIsIGxhYmVsOiB0Lm5hdi50cmlhZ2UgfSwKICAgIHsgdG86ICIvcHJldmVudGlvbiIsIGxhYmVsOiB0Lm5hdi5wcmV2ZW50aW9uIH0sCiAgICB7IHRvOiAiL215LWFsZXJ0cyIsIGxhYmVsOiB0Lm5hdi5hbGVydHMgfSwKICAgIHsgdG86ICIvcHJvZmlsZSIsIGxhYmVsOiB0Lm5hdi5wcm9maWxlIH0sCiAgICB7IHRvOiAiL21ldGhvZG9sb2d5IiwgbGFiZWw6IHQubmF2Lm1ldGhvZG9sb2d5IH0sCiAgXTsKCiAgaWYgKHVzZXIgJiYgKHJvbGUgPT09ICJtb2RlcmF0b3IiIHx8IHJvbGUgPT09ICJhZG1pbiIpKSB7CiAgICBuYXZJdGVtcy5wdXNoKHsgdG86ICIvbW9kZXJhdGlvbiIsIGxhYmVsOiB0Lm5hdi5tb2RlcmF0aW9uIH0pOwogIH0KCiAgaWYgKHVzZXIgJiYgcm9sZSA9PT0gImFkbWluIikgewogICAgbmF2SXRlbXMucHVzaCh7IHRvOiAiL2FkbWluIiwgbGFiZWw6IHQubmF2LmFkbWluIH0pOwogIH0KCiAgcmV0dXJuICgKICAgIDxoZWFkZXIgY2xhc3NOYW1lPSJ0b3BiYXIiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0idG9wYmFyLWlubmVyIj4KICAgICAgICA8TmF2TGluayB0bz17dXNlciA/ICIvIiA6ICIvbG9naW4ifSBjbGFzc05hbWU9ImJyYW5kIiBvbkNsaWNrPXsoKSA9PiBzZXRPcGVuKGZhbHNlKX0+CiAgICAgICAgICA8QWN0aXZpdHkgc2l6ZT17MTh9IGNvbG9yPSJ2YXIoLS1hY2NlbnQtcHJpbWFyeSkiIC8+CiAgICAgICAgICA8c3Bhbj57dC5icmFuZH08L3NwYW4+CiAgICAgICAgPC9OYXZMaW5rPgoKICAgICAgICB7dXNlciAmJiAoCiAgICAgICAgICA8bmF2IGNsYXNzTmFtZT0ibmF2LWxpbmtzIiBhcmlhLWxhYmVsPSJQcmltYXJ5IG5hdmlnYXRpb24iPgogICAgICAgICAgICB7bmF2SXRlbXMubWFwKChpdGVtKSA9PiAoCiAgICAgICAgICAgICAgPE5hdkxpbmsKICAgICAgICAgICAgICAgIGtleT17aXRlbS50b30KICAgICAgICAgICAgICAgIHRvPXtpdGVtLnRvfQogICAgICAgICAgICAgICAgZW5kPXtpdGVtLnRvID09PSAiLyJ9CiAgICAgICAgICAgICAgICBjbGFzc05hbWU9eyh7IGlzQWN0aXZlIH0pID0+IGBuYXYtbGluayAke2lzQWN0aXZlID8gImFjdGl2ZSIgOiAiIn1gfQogICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgIHtpdGVtLmxhYmVsfQogICAgICAgICAgICAgIDwvTmF2TGluaz4KICAgICAgICAgICAgKSl9CiAgICAgICAgICA8L25hdj4KICAgICAgICApfQoKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibmF2LWFjdGlvbnMiPgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICAgIGNsYXNzTmFtZT0iYnRuIGJ0bi1zZWNvbmRhcnkgbmF2LWxhbmctYnRuIgogICAgICAgICAgICBvbkNsaWNrPXt0b2dnbGVMYW5nfQogICAgICAgICAgICBhcmlhLWxhYmVsPSJUb2dnbGUgbGFuZ3VhZ2UiCiAgICAgICAgICAgIHRpdGxlPSJTd2l0Y2ggYmV0d2VlbiBFbmdsaXNoIGFuZCDgpqzgpr7gpoLgprLgpr4iCiAgICAgICAgICA+CiAgICAgICAgICAgIDxMYW5ndWFnZXMgc2l6ZT17MTR9IC8+CiAgICAgICAgICAgIDxzcGFuPntsYW5nID09PSAiZW4iID8gIuCmrOCmvuCmguCmsuCmviIgOiAiRU4ifTwvc3Bhbj4KICAgICAgICAgIDwvYnV0dG9uPgoKICAgICAgICAgIHt1c2VyICYmICgKICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im5hdi11c2VyLWFjdGlvbnMiPgogICAgICAgICAgICAgIDxOYXZMaW5rCiAgICAgICAgICAgICAgICB0bz0iL3Byb2ZpbGUiCiAgICAgICAgICAgICAgICBjbGFzc05hbWU9Im1ldGEtbGFiZWwgbW9ubyIKICAgICAgICAgICAgICAgIHN0eWxlPXt7CiAgICAgICAgICAgICAgICAgIGRpc3BsYXk6ICJpbmxpbmUtZmxleCIsCiAgICAgICAgICAgICAgICAgIGFsaWduSXRlbXM6ICJjZW50ZXIiLAogICAgICAgICAgICAgICAgICBnYXA6IDUsCiAgICAgICAgICAgICAgICAgIHRleHREZWNvcmF0aW9uOiAibm9uZSIsCiAgICAgICAgICAgICAgICAgIGN1cnNvcjogInBvaW50ZXIiLAogICAgICAgICAgICAgICAgICBwYWRkaW5nOiAiNHB4IDhweCIsCiAgICAgICAgICAgICAgICAgIGJhY2tncm91bmQ6ICIjZmZmZmZmIiwKICAgICAgICAgICAgICAgICAgYm9yZGVyOiAiMXB4IHNvbGlkICMxNDA4MGUiLAogICAgICAgICAgICAgICAgICBjb2xvcjogIiMxNDA4MGUiLAogICAgICAgICAgICAgICAgICBib3hTaGFkb3c6ICIxcHggMXB4IDBweCAjMTQwODBlIiwKICAgICAgICAgICAgICAgIH19CiAgICAgICAgICAgICAgICB0aXRsZT0iT3BlbiBQcm9maWxlIERhc2hib2FyZCIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICA8Q3VycmVudEF2YXRhciBzaXplPXsxM30gLz4KICAgICAgICAgICAgICAgIDxzcGFuPntyb2xlLnRvVXBwZXJDYXNlKCl9PC9zcGFuPgogICAgICAgICAgICAgIDwvTmF2TGluaz4KICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gYnRuLXNlY29uZGFyeSIgb25DbGljaz17aGFuZGxlU2lnbk91dH0+CiAgICAgICAgICAgICAgICA8TG9nT3V0IHNpemU9ezE0fSAvPiB7dC5uYXYuc2lnbk91dH0KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICApfQoKICAgICAgICAgIHt1c2VyICYmICgKICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgICBjbGFzc05hbWU9ImJ0biBidG4tZ2hvc3QgbW9iaWxlLW1lbnUtYnRuIgogICAgICAgICAgICAgIGFyaWEtbGFiZWw9e29wZW4gPyAiQ2xvc2UgbmF2aWdhdGlvbiBtZW51IiA6ICJPcGVuIG5hdmlnYXRpb24gbWVudSJ9CiAgICAgICAgICAgICAgYXJpYS1leHBhbmRlZD17b3Blbn0KICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRPcGVuKCh2KSA9PiAhdil9CiAgICAgICAgICAgID4KICAgICAgICAgICAgICB7b3BlbiA/IDxYIHNpemU9ezE4fSAvPiA6IDxNZW51IHNpemU9ezE4fSAvPn0KICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICApfQogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIHt1c2VyICYmIG9wZW4gJiYgKAogICAgICAgIDxuYXYgY2xhc3NOYW1lPSJtb2JpbGUtbmF2IiBhcmlhLWxhYmVsPSJNb2JpbGUgbmF2aWdhdGlvbiI+CiAgICAgICAgICB7bmF2SXRlbXMubWFwKChpdGVtKSA9PiAoCiAgICAgICAgICAgIDxOYXZMaW5rCiAgICAgICAgICAgICAga2V5PXtpdGVtLnRvfQogICAgICAgICAgICAgIHRvPXtpdGVtLnRvfQogICAgICAgICAgICAgIGVuZD17aXRlbS50byA9PT0gIi8ifQogICAgICAgICAgICAgIGNsYXNzTmFtZT17KHsgaXNBY3RpdmUgfSkgPT4gYG5hdi1saW5rICR7aXNBY3RpdmUgPyAiYWN0aXZlIiA6ICIifWB9CiAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0T3BlbihmYWxzZSl9CiAgICAgICAgICAgID4KICAgICAgICAgICAgICB7aXRlbS5sYWJlbH0KICAgICAgICAgICAgPC9OYXZMaW5rPgogICAgICAgICAgKSl9CiAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gYnRuLXNlY29uZGFyeSIgb25DbGljaz17dG9nZ2xlTGFuZ30+CiAgICAgICAgICAgIDxMYW5ndWFnZXMgc2l6ZT17MTR9IC8+IHtsYW5nID09PSAiZW4iID8gIuCmrOCmvuCmguCmsuCmvuCmr+CmvCDgpqbgp4fgppbgp4HgpqgiIDogIlN3aXRjaCB0byBFbmdsaXNoIn0KICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICAgIGNsYXNzTmFtZT0iYnRuIGJ0bi1zZWNvbmRhcnkiCiAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHsgaGFuZGxlU2lnbk91dCgpOyBzZXRPcGVuKGZhbHNlKTsgfX0KICAgICAgICAgID4KICAgICAgICAgICAge3QubmF2LnNpZ25PdXR9ICh7cm9sZX0pCiAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICA8L25hdj4KICAgICAgKX0KICAgIDwvaGVhZGVyPgogICk7Cn0K
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import {
+  Activity,
+  Award,
+  Compass,
+  Languages,
+  LogOut,
+  Menu,
+  Shield,
+  User,
+  X,
+  Zap,
+} from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
+
+const AVATAR_MAP = {
+  "avatar-shield": Shield,
+  "avatar-user": User,
+  "avatar-compass": Compass,
+  "avatar-activity": Activity,
+  "avatar-zap": Zap,
+  "avatar-award": Award,
+};
+
+export default function Navbar() {
+  const { user, role, profile, signOut } = useAuth();
+  const { lang, setLang, toggleLang, t } = useLanguage();
+  const [open, setOpen] = useState(false);
+
+  // Retest fix (bug 11): the language toggle is a session preference —
+  // after sign-out the login page stayed in Bengali. Reset to the
+  // default language when signing out.
+  const handleSignOut = () => {
+    setLang("en");
+    signOut();
+  };
+
+  const CurrentAvatar =
+    AVATAR_MAP[profile?.avatar_id] ||
+    AVATAR_MAP[localStorage.getItem("denguesense_user_avatar")] ||
+    Shield;
+
+  const navItems = [
+    { to: "/", label: t.nav.dashboard },
+    { to: "/map", label: t.nav.map },
+    { to: "/reports", label: t.nav.reports },
+    { to: "/submit-report", label: t.nav.submit },
+    { to: "/triage", label: t.nav.triage },
+    { to: "/prevention", label: t.nav.prevention },
+    { to: "/my-alerts", label: t.nav.alerts },
+    { to: "/profile", label: t.nav.profile },
+    { to: "/methodology", label: t.nav.methodology },
+  ];
+
+  if (user && (role === "moderator" || role === "admin")) {
+    navItems.push({ to: "/moderation", label: t.nav.moderation });
+  }
+
+  if (user && role === "admin") {
+    navItems.push({ to: "/admin", label: t.nav.admin });
+  }
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <NavLink to={user ? "/" : "/login"} className="brand" onClick={() => setOpen(false)}>
+          <Activity size={18} color="var(--accent-primary)" />
+          <span>{t.brand}</span>
+        </NavLink>
+
+        {user && (
+          <nav className="nav-links" aria-label="Primary navigation">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="btn btn-secondary nav-lang-btn"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+            title="Switch between English and বাংলা"
+          >
+            <Languages size={14} />
+            <span>{lang === "en" ? "বাংলা" : "EN"}</span>
+          </button>
+
+          {user && (
+            <div className="nav-user-actions">
+              <NavLink
+                to="/profile"
+                className="meta-label mono"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  padding: "4px 8px",
+                  background: "#ffffff",
+                  border: "1px solid #14080e",
+                  color: "#14080e",
+                  boxShadow: "1px 1px 0px #14080e",
+                }}
+                title="Open Profile Dashboard"
+              >
+                <CurrentAvatar size={13} />
+                <span>{role.toUpperCase()}</span>
+              </NavLink>
+              <button type="button" className="btn btn-secondary" onClick={handleSignOut}>
+                <LogOut size={14} /> {t.nav.signOut}
+              </button>
+            </div>
+          )}
+
+          {user && (
+            <button
+              type="button"
+              className="btn btn-ghost mobile-menu-btn"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {user && open && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <button type="button" className="btn btn-secondary" onClick={toggleLang}>
+            <Languages size={14} /> {lang === "en" ? "বাংলায় দেখুন" : "Switch to English"}
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => { handleSignOut(); setOpen(false); }}
+          >
+            {t.nav.signOut} ({role})
+          </button>
+        </nav>
+      )}
+    </header>
+  );
+}

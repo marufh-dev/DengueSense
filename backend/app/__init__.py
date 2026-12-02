@@ -2,6 +2,7 @@
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 from app.config import Config
 from app.routes.alerts import alerts_bp
 from app.routes.auth_routes import auth_bp
@@ -15,6 +16,7 @@ from app.routes.admin import admin_bp
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     app.config["MAX_CONTENT_LENGTH"] = Config.MAX_CONTENT_LENGTH
 
     CORS(

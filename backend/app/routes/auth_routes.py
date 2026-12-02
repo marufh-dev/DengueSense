@@ -1,11 +1,23 @@
 """Authenticated user profile route and notification settings."""
 
+import logging
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_auth
 from app.db import get_service_client
 from app.notifications import send_email_message
+from app.rate_limit import rate_limit
 
+logger = logging.getLogger("denguesense.auth")
 auth_bp = Blueprint("auth", __name__)
+VALID_AVATARS = {
+    "avatar-shield",
+    "avatar-user",
+    "avatar-compass",
+    "avatar-activity",
+    "avatar-zap",
+    "avatar-award",
+}
+VALID_CHANNELS = {"email", "telegram"}
 
 
 @auth_bp.route("/api/auth/me", methods=["GET"])
@@ -69,12 +81,19 @@ def update_profile():
         return jsonify({"error": "Request body must be valid JSON"}), 400
     svc = get_service_client()
 
-    display_name = str(data.get("display_name", "")).strip()
+    display_name = str(data.get("display_name", "")).strip()[:100]
     avatar_id = str(data.get("avatar_id", "avatar-shield")).strip()
+    if avatar_id not in VALID_AVATARS:
+        avatar_id = "avatar-shield"
     preferred_district_id = data.get("preferred_district_id")
-    preferred_email = str(data.get("preferred_email", "")).strip() or user["email"]
-    telegram_chat_id = str(data.get("telegram_chat_id", "")).strip()
-    channels = data.get("notification_channels") or ["email"]
+    preferred_email = str(data.get("preferred_email", "")).strip().lower() or user["email"]
+    if "@" not in preferred_email or "." not in preferred_email.split("@")[-1]:
+        return jsonify({"error": "Please provide a valid preferred email address"}), 400
+    telegram_chat_id = str(data.get("telegram_chat_id", "")).strip()[:64]
+    raw_channels = data.get("notification_channels")
+    if not isinstance(raw_channels, list):
+        raw_channels = ["email"]
+    channels = [c for c in raw_channels if c in VALID_CHANNELS] or ["email"]
 
     # Persist avatar_id and display_name into Supabase Auth user_metadata
     try:
@@ -140,17 +159,18 @@ def update_profile():
 
 
 @auth_bp.route("/api/auth/register", methods=["POST"])
+@rate_limit(max_requests=15, window_seconds=3600, key_prefix="register")
 def register():
-    """Register a new user directly in Supabase with auto-confirmation and welcome email."""
+    """Register a new user via Supabase Admin API (auto-confirmed, no 30/hr signup cap)."""
     data = request.get_json(silent=True) or {}
     email = str(data.get("email", "")).strip().lower()
     password = str(data.get("password", "")).strip()
-    display_name = str(data.get("display_name", "")).strip() or "Citizen"
+    display_name = str(data.get("display_name", "")).strip()[:100] or "Citizen"
 
-    if not email or "@" not in email:
+    if not email or "@" not in email or "." not in email.split("@")[-1]:
         return jsonify({"error": "A valid email address is required"}), 400
-    if len(password) < 6:
-        return jsonify({"error": "Password must be at least 6 characters"}), 400
+    if len(password) < 8:
+        return jsonify({"error": "Password must be at least 8 characters"}), 400
 
     svc = get_service_client()
 
@@ -207,5 +227,6 @@ def register():
         err_msg = str(exc)
         if "registered" in err_msg.lower() or "unique constraint" in err_msg.lower() or "already exists" in err_msg.lower():
             return jsonify({"error": "An account with this email already exists. Please sign in."}), 409
-        return jsonify({"error": f"Registration error: {err_msg}"}), 400
+        logger.exception("Registration error for %s: %s", email, exc)
+        return jsonify({"error": "Could not create account. Please check your details and try again."}), 400
 

@@ -1,1 +1,140 @@
-IiIiVW5pdCB0ZXN0cyBmb3IgdGhlIERlYyAyMDI2IGxpdmUtcmV0ZXN0IGZpeGVzIChidWdzIDHigJM0LCA2KS4KClRoZXNlIHRlc3RzIHVzZSBpbi1tZW1vcnkgZmFrZXMgZm9yIHRoZSBTdXBhYmFzZSBjbGllbnQsIHNvIHRoZXkgcnVuCndpdGhvdXQgYW55IGxpdmUgY3JlZGVudGlhbHMgb3IgbmV0d29yayBhY2Nlc3MuCiIiIgoKaW1wb3J0IHN5cwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKZnJvbSB0eXBlcyBpbXBvcnQgU2ltcGxlTmFtZXNwYWNlCgpzeXMucGF0aC5pbnNlcnQoMCwgc3RyKFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQucGFyZW50KSkKCmZyb20gYXBwLm5vdGlmaWNhdGlvbnMgaW1wb3J0IGdldF9hZHZpc29yeV9yZWNpcGllbnRzX3ByZXZpZXcKZnJvbSBhcHAucm91dGVzLmRpc3RyaWN0cyBpbXBvcnQgX2RlZHVwZV93ZWF0aGVyX2J5X2RhdGUKCgpjbGFzcyBfQ2hhaW46CiAgICAiIiJNaW5pbWFsIGNoYWluYWJsZSBzdGFuZC1pbiBmb3IgYSBTdXBhYmFzZSB0YWJsZSBxdWVyeS4iIiIKCiAgICBkZWYgX19pbml0X18oc2VsZiwgcm93cyk6CiAgICAgICAgc2VsZi5fcm93cyA9IGxpc3Qocm93cykKCiAgICBkZWYgc2VsZWN0KHNlbGYsICphcmdzLCAqKmt3YXJncyk6CiAgICAgICAgcmV0dXJuIHNlbGYKCiAgICBkZWYgb3JkZXIoc2VsZiwgKmFyZ3MsICoqa3dhcmdzKToKICAgICAgICByZXR1cm4gc2VsZgoKICAgIGRlZiBsaW1pdChzZWxmLCBuKToKICAgICAgICBzZWxmLl9yb3dzID0gc2VsZi5fcm93c1s6bl0KICAgICAgICByZXR1cm4gc2VsZgoKICAgIGRlZiBlcShzZWxmLCBjb2wsIHZhbCk6CiAgICAgICAgc2VsZi5fcm93cyA9IFtyIGZvciByIGluIHNlbGYuX3Jvd3MgaWYgci5nZXQoY29sKSA9PSB2YWxdCiAgICAgICAgcmV0dXJuIHNlbGYKCiAgICBkZWYgaW5fKHNlbGYsIGNvbCwgdmFscyk6CiAgICAgICAgc2VsZi5fcm93cyA9IFtyIGZvciByIGluIHNlbGYuX3Jvd3MgaWYgci5nZXQoY29sKSBpbiB2YWxzXQogICAgICAgIHJldHVybiBzZWxmCgogICAgZGVmIGV4ZWN1dGUoc2VsZik6CiAgICAgICAgcmV0dXJuIFNpbXBsZU5hbWVzcGFjZShkYXRhPWxpc3Qoc2VsZi5fcm93cykpCgoKY2xhc3MgX1ByZXZpZXdTdmM6CiAgICBkZWYgX19pbml0X18oc2VsZiwgcmlza19yb3dzLCBzdWJzKToKICAgICAgICBzZWxmLl9yaXNrX3Jvd3MgPSByaXNrX3Jvd3MKICAgICAgICBzZWxmLl9zdWJzID0gc3VicwoKICAgIGRlZiB0YWJsZShzZWxmLCBuYW1lKToKICAgICAgICBpZiBuYW1lID09ICJkYWlseV9yaXNrX3Njb3JlcyI6CiAgICAgICAgICAgIHJldHVybiBfQ2hhaW4oc2VsZi5fcmlza19yb3dzKQogICAgICAgIGlmIG5hbWUgPT0gImFsZXJ0X3N1YnNjcmlwdGlvbnMiOgogICAgICAgICAgICByZXR1cm4gX0NoYWluKHNlbGYuX3N1YnMpCiAgICAgICAgcmV0dXJuIF9DaGFpbihbXSkKCgpCQUdFUkhBVCA9ICJmOGJmNTNlZC02MmM5LTRmYjgtYTMxMi05NTlkNGFmY2JjMTMiClBJUk9KUFVSID0gImU2ZGE3YjQyLTIzY2MtNGQxNy05YTY3LWVkYmRjNTQzODc1YyIKClJJU0tfUk9XUyA9IFsKICAgIHsiZGlzdHJpY3RfaWQiOiBCQUdFUkhBVCwgInNjb3JlX2RhdGUiOiAiMjAyNi0xMS0yNyIsICJyaXNrX2xldmVsIjogIkhJR0gifSwKICAgIHsiZGlzdHJpY3RfaWQiOiBQSVJPSlBVUiwgInNjb3JlX2RhdGUiOiAiMjAyNi0xMS0yNyIsICJyaXNrX2xldmVsIjogIkhJR0gifSwKXQoKIyBNaXJyb3JzIHRoZSBsaXZlIHJvd3MgZm91bmQgb24gMjAyNi0xMi0wMTogdGhlIGNpdGl6ZW4gdGVzdCB1c2VyJ3MKIyBCYWdlcmhhdCArIFBpcm9qcHVyIHN1YnNjcmlwdGlvbnMgYXJlIGlzX2FjdGl2ZT1mYWxzZSwgd2hpbGUgdGhlIG9ubHkKIyBhY3RpdmUgc3Vic2NyaXB0aW9uIGlzIGEgZGlmZmVyZW50IHVzZXIncyBQaXJvanB1ciBvbmUuClNVQlMgPSBbCiAgICB7CiAgICAgICAgImlkIjogInMxIiwgImRpc3RyaWN0X2lkIjogQkFHRVJIQVQsICJpc19hY3RpdmUiOiBGYWxzZSwKICAgICAgICAibm90aWZpY2F0aW9uX2NoYW5uZWxzIjogWyJlbWFpbCIsICJ0ZWxlZ3JhbSJdLAogICAgICAgICJkaXN0cmljdHMiOiB7ImlkIjogQkFHRVJIQVQsICJuYW1lX2VuIjogIkJhZ2VyaGF0In0sCiAgICB9LAogICAgewogICAgICAgICJpZCI6ICJzMiIsICJkaXN0cmljdF9pZCI6IFBJUk9KUFVSLCAiaXNfYWN0aXZlIjogRmFsc2UsCiAgICAgICAgIm5vdGlmaWNhdGlvbl9jaGFubmVscyI6IFsiZW1haWwiLCAidGVsZWdyYW0iXSwKICAgICAgICAiZGlzdHJpY3RzIjogeyJpZCI6IFBJUk9KUFVSLCAibmFtZV9lbiI6ICJQaXJvanB1ciJ9LAogICAgfSwKICAgIHsKICAgICAgICAiaWQiOiAiczMiLCAiZGlzdHJpY3RfaWQiOiBQSVJPSlBVUiwgImlzX2FjdGl2ZSI6IFRydWUsCiAgICAgICAgIm5vdGlmaWNhdGlvbl9jaGFubmVscyI6IFsiZW1haWwiLCAidGVsZWdyYW0iXSwKICAgICAgICAiZGlzdHJpY3RzIjogeyJpZCI6IFBJUk9KUFVSLCAibmFtZV9lbiI6ICJQaXJvanB1ciJ9LAogICAgfSwKXQoKCmRlZiB0ZXN0X3ByZXZpZXdfZGlzdHJpY3Rfd2l0aF9vbmx5X2luYWN0aXZlX3N1YnNfcmVwb3J0c190aGVtKCk6CiAgICAjIEJ1ZyAxOiBCYWdlcmhhdCBzaG93ZWQgIk5vIGFjdGl2ZSBzdWJzY3JpYmVycyBmb3VuZCIgd2l0aCBubwogICAgIyBleHBsYW5hdGlvbi4gVGhlIHByZXZpZXcgbXVzdCBub3cgc2F5IDAgYWN0aXZlICsgMSBpbmFjdGl2ZS4KICAgIHN2YyA9IF9QcmV2aWV3U3ZjKFJJU0tfUk9XUywgU1VCUykKICAgIHByZXZpZXcgPSBnZXRfYWR2aXNvcnlfcmVjaXBpZW50c19wcmV2aWV3KHRhcmdldF90eXBlPSJkaXN0cmljdCIsIGRpc3RyaWN0X2lkPUJBR0VSSEFULCBzdmM9c3ZjKQogICAgYXNzZXJ0IHByZXZpZXdbInN1YnNjcmliZXJfY291bnQiXSA9PSAwCiAgICBhc3NlcnQgcHJldmlld1siaW5hY3RpdmVfc3Vic2NyaWJlcl9jb3VudCJdID09IDEKICAgIGFzc2VydCBwcmV2aWV3WyJpbmFjdGl2ZV9kaXN0cmljdHMiXSA9PSBbIkJhZ2VyaGF0Il0KCgpkZWYgdGVzdF9wcmV2aWV3X2Rpc3RyaWN0X3dpdGhfbWl4ZWRfc3Vic19jb3VudHNfYm90aCgpOgogICAgc3ZjID0gX1ByZXZpZXdTdmMoUklTS19ST1dTLCBTVUJTKQogICAgcHJldmlldyA9IGdldF9hZHZpc29yeV9yZWNpcGllbnRzX3ByZXZpZXcodGFyZ2V0X3R5cGU9ImRpc3RyaWN0IiwgZGlzdHJpY3RfaWQ9UElST0pQVVIsIHN2Yz1zdmMpCiAgICBhc3NlcnQgcHJldmlld1sic3Vic2NyaWJlcl9jb3VudCJdID09IDEKICAgIGFzc2VydCBwcmV2aWV3WyJpbmFjdGl2ZV9zdWJzY3JpYmVyX2NvdW50Il0gPT0gMQogICAgYXNzZXJ0IHByZXZpZXdbImRpc3RyaWN0c19jb3ZlcmVkIl0gPT0gWyJQaXJvanB1ciJdCgoKZGVmIHRlc3RfcHJldmlld19oaWdoX3Jpc2tfY291bnRzX2luYWN0aXZlX2Fjcm9zc19kaXN0cmljdHMoKToKICAgIHN2YyA9IF9QcmV2aWV3U3ZjKFJJU0tfUk9XUywgU1VCUykKICAgIHByZXZpZXcgPSBnZXRfYWR2aXNvcnlfcmVjaXBpZW50c19wcmV2aWV3KHRhcmdldF90eXBlPSJoaWdoX3Jpc2siLCBzdmM9c3ZjKQogICAgYXNzZXJ0IHByZXZpZXdbInN1YnNjcmliZXJfY291bnQiXSA9PSAxCiAgICBhc3NlcnQgcHJldmlld1siaW5hY3RpdmVfc3Vic2NyaWJlcl9jb3VudCJdID09IDIKICAgIGFzc2VydCBwcmV2aWV3WyJpbmFjdGl2ZV9kaXN0cmljdHMiXSA9PSBbIkJhZ2VyaGF0IiwgIlBpcm9qcHVyIl0KCgpkZWYgdGVzdF9kZWR1cGVfd2VhdGhlcl9wcmVmZXJzX2N1cnJlbnRfb3Zlcl9yZWFuYWx5c2lzKCk6CiAgICAjIEJ1ZyA0OiB0aGUgc2FtZSBkYXRlIGFwcGVhcmVkIHR3aWNlIChyZWFuYWx5c2lzICsgY3VycmVudCksIHNvCiAgICAjIGNoYXJ0cyBwbG90dGVkIGR1cGxpY2F0ZSB4LXZhbHVlcy4KICAgIHJvd3MgPSBbCiAgICAgICAgeyJyZWNvcmRlZF9kYXRlIjogIjIwMjYtMTEtMjYiLCAib2JzZXJ2YXRpb25fdHlwZSI6ICJyZWFuYWx5c2lzIiwgInRlbXBfbWVhbiI6IDIxLjB9LAogICAgICAgIHsicmVjb3JkZWRfZGF0ZSI6ICIyMDI2LTExLTI2IiwgIm9ic2VydmF0aW9uX3R5cGUiOiAiY3VycmVudCIsICJ0ZW1wX21lYW4iOiAyMi4xfSwKICAgICAgICB7InJlY29yZGVkX2RhdGUiOiAiMjAyNi0xMS0yNSIsICJvYnNlcnZhdGlvbl90eXBlIjogInJlYW5hbHlzaXMiLCAidGVtcF9tZWFuIjogMjAuNX0sCiAgICBdCiAgICBkZWR1cGVkID0gX2RlZHVwZV93ZWF0aGVyX2J5X2RhdGUocm93cykKICAgIGFzc2VydCBbclsicmVjb3JkZWRfZGF0ZSJdIGZvciByIGluIGRlZHVwZWRdID09IFsiMjAyNi0xMS0yNSIsICIyMDI2LTExLTI2Il0KICAgIGFzc2VydCBkZWR1cGVkWzFdWyJvYnNlcnZhdGlvbl90eXBlIl0gPT0gImN1cnJlbnQiCiAgICBhc3NlcnQgZGVkdXBlZFsxXVsidGVtcF9tZWFuIl0gPT0gMjIuMQoKCmRlZiB0ZXN0X2RlZHVwZV93ZWF0aGVyX2tlZXBzX3JlYW5hbHlzaXNfd2hlbl9ub19jdXJyZW50KCk6CiAgICByb3dzID0gWwogICAgICAgIHsicmVjb3JkZWRfZGF0ZSI6ICIyMDI2LTExLTI1IiwgIm9ic2VydmF0aW9uX3R5cGUiOiAicmVhbmFseXNpcyIsICJ0ZW1wX21lYW4iOiAyMC41fSwKICAgICAgICB7InJlY29yZGVkX2RhdGUiOiAiMjAyNi0xMS0yNCIsICJvYnNlcnZhdGlvbl90eXBlIjogInJlYW5hbHlzaXMiLCAidGVtcF9tZWFuIjogMjAuMX0sCiAgICBdCiAgICBkZWR1cGVkID0gX2RlZHVwZV93ZWF0aGVyX2J5X2RhdGUocm93cykKICAgIGFzc2VydCBsZW4oZGVkdXBlZCkgPT0gMgogICAgYXNzZXJ0IGRlZHVwZWRbMF1bInJlY29yZGVkX2RhdGUiXSA9PSAiMjAyNi0xMS0yNCIKCgpkZWYgdGVzdF9kZWR1cGVfd2VhdGhlcl9lbXB0eV9pbnB1dCgpOgogICAgYXNzZXJ0IF9kZWR1cGVfd2VhdGhlcl9ieV9kYXRlKFtdKSA9PSBbXQogICAgYXNzZXJ0IF9kZWR1cGVfd2VhdGhlcl9ieV9kYXRlKE5vbmUpID09IFtdCg==
+"""Unit tests for the Dec 2026 live-retest fixes (bugs 1–4, 6).
+
+These tests use in-memory fakes for the Supabase client, so they run
+without any live credentials or network access.
+"""
+
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from app.notifications import get_advisory_recipients_preview
+from app.routes.districts import _dedupe_weather_by_date
+
+
+class _Chain:
+    """Minimal chainable stand-in for a Supabase table query."""
+
+    def __init__(self, rows):
+        self._rows = list(rows)
+
+    def select(self, *args, **kwargs):
+        return self
+
+    def order(self, *args, **kwargs):
+        return self
+
+    def limit(self, n):
+        self._rows = self._rows[:n]
+        return self
+
+    def eq(self, col, val):
+        self._rows = [r for r in self._rows if r.get(col) == val]
+        return self
+
+    def in_(self, col, vals):
+        self._rows = [r for r in self._rows if r.get(col) in vals]
+        return self
+
+    def execute(self):
+        return SimpleNamespace(data=list(self._rows))
+
+
+class _PreviewSvc:
+    def __init__(self, risk_rows, subs):
+        self._risk_rows = risk_rows
+        self._subs = subs
+
+    def table(self, name):
+        if name == "daily_risk_scores":
+            return _Chain(self._risk_rows)
+        if name == "alert_subscriptions":
+            return _Chain(self._subs)
+        return _Chain([])
+
+
+BAGERHAT = "f8bf53ed-62c9-4fb8-a312-959d4afcbc13"
+PIROJPUR = "e6da7b42-23cc-4d17-9a67-edbdc543875c"
+
+RISK_ROWS = [
+    {"district_id": BAGERHAT, "score_date": "2026-11-27", "risk_level": "HIGH"},
+    {"district_id": PIROJPUR, "score_date": "2026-11-27", "risk_level": "HIGH"},
+]
+
+# Mirrors the live rows found on 2026-12-01: the citizen test user's
+# Bagerhat + Pirojpur subscriptions are is_active=false, while the only
+# active subscription is a different user's Pirojpur one.
+SUBS = [
+    {
+        "id": "s1", "district_id": BAGERHAT, "is_active": False,
+        "notification_channels": ["email", "telegram"],
+        "districts": {"id": BAGERHAT, "name_en": "Bagerhat"},
+    },
+    {
+        "id": "s2", "district_id": PIROJPUR, "is_active": False,
+        "notification_channels": ["email", "telegram"],
+        "districts": {"id": PIROJPUR, "name_en": "Pirojpur"},
+    },
+    {
+        "id": "s3", "district_id": PIROJPUR, "is_active": True,
+        "notification_channels": ["email", "telegram"],
+        "districts": {"id": PIROJPUR, "name_en": "Pirojpur"},
+    },
+]
+
+
+def test_preview_district_with_only_inactive_subs_reports_them():
+    # Bug 1: Bagerhat showed "No active subscribers found" with no
+    # explanation. The preview must now say 0 active + 1 inactive.
+    svc = _PreviewSvc(RISK_ROWS, SUBS)
+    preview = get_advisory_recipients_preview(target_type="district", district_id=BAGERHAT, svc=svc)
+    assert preview["subscriber_count"] == 0
+    assert preview["inactive_subscriber_count"] == 1
+    assert preview["inactive_districts"] == ["Bagerhat"]
+
+
+def test_preview_district_with_mixed_subs_counts_both():
+    svc = _PreviewSvc(RISK_ROWS, SUBS)
+    preview = get_advisory_recipients_preview(target_type="district", district_id=PIROJPUR, svc=svc)
+    assert preview["subscriber_count"] == 1
+    assert preview["inactive_subscriber_count"] == 1
+    assert preview["districts_covered"] == ["Pirojpur"]
+
+
+def test_preview_high_risk_counts_inactive_across_districts():
+    svc = _PreviewSvc(RISK_ROWS, SUBS)
+    preview = get_advisory_recipients_preview(target_type="high_risk", svc=svc)
+    assert preview["subscriber_count"] == 1
+    assert preview["inactive_subscriber_count"] == 2
+    assert preview["inactive_districts"] == ["Bagerhat", "Pirojpur"]
+
+
+def test_dedupe_weather_prefers_current_over_reanalysis():
+    # Bug 4: the same date appeared twice (reanalysis + current), so
+    # charts plotted duplicate x-values.
+    rows = [
+        {"recorded_date": "2026-11-26", "observation_type": "reanalysis", "temp_mean": 21.0},
+        {"recorded_date": "2026-11-26", "observation_type": "current", "temp_mean": 22.1},
+        {"recorded_date": "2026-11-25", "observation_type": "reanalysis", "temp_mean": 20.5},
+    ]
+    deduped = _dedupe_weather_by_date(rows)
+    assert [r["recorded_date"] for r in deduped] == ["2026-11-25", "2026-11-26"]
+    assert deduped[1]["observation_type"] == "current"
+    assert deduped[1]["temp_mean"] == 22.1
+
+
+def test_dedupe_weather_keeps_reanalysis_when_no_current():
+    rows = [
+        {"recorded_date": "2026-11-25", "observation_type": "reanalysis", "temp_mean": 20.5},
+        {"recorded_date": "2026-11-24", "observation_type": "reanalysis", "temp_mean": 20.1},
+    ]
+    deduped = _dedupe_weather_by_date(rows)
+    assert len(deduped) == 2
+    assert deduped[0]["recorded_date"] == "2026-11-24"
+
+
+def test_dedupe_weather_empty_input():
+    assert _dedupe_weather_by_date([]) == []
+    assert _dedupe_weather_by_date(None) == []

@@ -20,6 +20,7 @@ const MyAlertsPage = lazy(() => import("./pages/MyAlertsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const PublicSummaryPage = lazy(() => import("./pages/PublicSummaryPage"));
 const MethodologyPage = lazy(() => import("./pages/MethodologyPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
@@ -49,6 +50,7 @@ export default function App() {
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/summary" element={<PublicSummaryPage />} />
 
             <Route
               path="/"

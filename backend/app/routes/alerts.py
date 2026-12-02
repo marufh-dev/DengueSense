@@ -1,1 +1,168 @@
-IiIiVXNlciBhbGVydCBzdWJzY3JpcHRpb24gYW5kIG5vdGlmaWNhdGlvbiBoaXN0b3J5IHJvdXRlcy4iIiIKCmltcG9ydCBvcwppbXBvcnQgcmVxdWVzdHMKZnJvbSBmbGFzayBpbXBvcnQgQmx1ZXByaW50LCBnLCBqc29uaWZ5LCByZXF1ZXN0CmZyb20gYXBwLmF1dGggaW1wb3J0IHJlcXVpcmVfYXV0aApmcm9tIGFwcC5kYiBpbXBvcnQgZ2V0X3NlcnZpY2VfY2xpZW50CgphbGVydHNfYnAgPSBCbHVlcHJpbnQoImFsZXJ0cyIsIF9fbmFtZV9fKQpWQUxJRF9DSEFOTkVMUyA9IHsiZW1haWwiLCAidGVsZWdyYW0ifQoKCkBhbGVydHNfYnAucm91dGUoIi9hcGkvYWxlcnRzIiwgbWV0aG9kcz1bIkdFVCJdKQpAcmVxdWlyZV9hdXRoCmRlZiBsaXN0X2FsZXJ0cygpOgogICAgc3ZjID0gZ2V0X3NlcnZpY2VfY2xpZW50KCkKICAgIHVzZXIgPSBnLmN1cnJlbnRfdXNlcgogICAgc3VicyA9ICgKICAgICAgICBzdmMudGFibGUoImFsZXJ0X3N1YnNjcmlwdGlvbnMiKQogICAgICAgIC5zZWxlY3QoImlkLCBkaXN0cmljdF9pZCwgcmFkaXVzX2ttLCBub3RpZmljYXRpb25fY2hhbm5lbHMsIGVtYWlsLCB0ZWxlZ3JhbV9jaGF0X2lkLCBpc19hY3RpdmUsIGNyZWF0ZWRfYXQsIGRpc3RyaWN0cyhuYW1lX2VuLCBuYW1lX2JuLCBkaXZpc2lvbikiKQogICAgICAgIC5lcSgidXNlcl9pZCIsIHVzZXJbImlkIl0pCiAgICAgICAgLm9yZGVyKCJjcmVhdGVkX2F0IiwgZGVzYz1UcnVlKQogICAgICAgIC5leGVjdXRlKCkKICAgICAgICAuZGF0YQogICAgKQogICAgaGlzdG9yeSA9ICgKICAgICAgICBzdmMudGFibGUoIm5vdGlmaWNhdGlvbl9oaXN0b3J5IikKICAgICAgICAuc2VsZWN0KCJpZCwgZGlzdHJpY3RfaWQsIGFsZXJ0X2RhdGUsIHJpc2tfbGV2ZWwsIGNoYW5uZWwsIHN0YXR1cywgbWVzc2FnZSwgY3JlYXRlZF9hdCIpCiAgICAgICAgLmVxKCJ1c2VyX2lkIiwgdXNlclsiaWQiXSkKICAgICAgICAub3JkZXIoImNyZWF0ZWRfYXQiLCBkZXNjPVRydWUpCiAgICAgICAgLmxpbWl0KDMwKQogICAgICAgIC5leGVjdXRlKCkKICAgICAgICAuZGF0YQogICAgKQogICAgcmV0dXJuIGpzb25pZnkoeyJzdWJzY3JpcHRpb25zIjogc3VicyBvciBbXSwgIm5vdGlmaWNhdGlvbnMiOiBoaXN0b3J5IG9yIFtdfSksIDIwMAoKCkBhbGVydHNfYnAucm91dGUoIi9hcGkvYWxlcnRzIiwgbWV0aG9kcz1bIlBPU1QiXSkKQHJlcXVpcmVfYXV0aApkZWYgdXBzZXJ0X2FsZXJ0KCk6CiAgICBzdmMgPSBnZXRfc2VydmljZV9jbGllbnQoKQogICAgdXNlciA9IGcuY3VycmVudF91c2VyCiAgICBib2R5ID0gcmVxdWVzdC5nZXRfanNvbihzaWxlbnQ9VHJ1ZSkgb3Ige30KCiAgICBkaXN0cmljdF9pZCA9IHN0cihib2R5LmdldCgiZGlzdHJpY3RfaWQiLCAiIikpLnN0cmlwKCkKICAgIGRpc3QgPSBzdmMudGFibGUoImRpc3RyaWN0cyIpLnNlbGVjdCgiaWQiKS5lcSgiaWQiLCBkaXN0cmljdF9pZCkubWF5YmVfc2luZ2xlKCkuZXhlY3V0ZSgpCiAgICBpZiBub3QgZGlzdCBvciBub3QgZGlzdC5kYXRhOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiSW52YWxpZCBkaXN0cmljdF9pZCJ9KSwgNDAwCgogICAgY2hhbm5lbHMgPSBbYyBmb3IgYyBpbiAoYm9keS5nZXQoIm5vdGlmaWNhdGlvbl9jaGFubmVscyIpIG9yIFtdKSBpZiBjIGluIFZBTElEX0NIQU5ORUxTXQogICAgaWYgbm90IGNoYW5uZWxzOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiUGxlYXNlIHNlbGVjdCBhdCBsZWFzdCBvbmUgbm90aWZpY2F0aW9uIGNoYW5uZWwgKGVtYWlsIG9yIHRlbGVncmFtKSJ9KSwgNDAwCgogICAgYWxlcnRfZW1haWwgPSBzdHIoYm9keS5nZXQoImVtYWlsIikgb3IgIiIpLnN0cmlwKCkubG93ZXIoKSBvciBOb25lCiAgICB0ZWxlZ3JhbV9jaGF0X2lkID0gc3RyKGJvZHkuZ2V0KCJ0ZWxlZ3JhbV9jaGF0X2lkIikgb3IgIiIpLnN0cmlwKClbOjY0XSBvciBOb25lCgogICAgaWYgImVtYWlsIiBpbiBjaGFubmVscyBhbmQgbm90IGFsZXJ0X2VtYWlsOgogICAgICAgIHRyeToKICAgICAgICAgICAgdXNlcl9vYmogPSBzdmMuYXV0aC5hZG1pbi5nZXRfdXNlcl9ieV9pZCh1c2VyWyJpZCJdKQogICAgICAgICAgICBhbGVydF9lbWFpbCA9IGdldGF0dHIoZ2V0YXR0cih1c2VyX29iaiwgInVzZXIiLCBOb25lKSwgImVtYWlsIiwgTm9uZSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBhbGVydF9lbWFpbCA9IE5vbmUKICAgIGlmIGFsZXJ0X2VtYWlsIGFuZCAiQCIgbm90IGluIGFsZXJ0X2VtYWlsOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiUGxlYXNlIHByb3ZpZGUgYSB2YWxpZCBlbWFpbCBhZGRyZXNzIGZvciBlbWFpbCBhbGVydHMifSksIDQwMAogICAgaWYgImVtYWlsIiBpbiBjaGFubmVscyBhbmQgbm90IGFsZXJ0X2VtYWlsOgogICAgICAgICMgQzIzOiBwcmV2aW91c2x5IHRoZSBsb29rdXAgZmFpbHVyZSB3YXMgc3dhbGxvd2VkIGFuZCB0aGUKICAgICAgICAjIHN1YnNjcmlwdGlvbiB3YXMgY3JlYXRlZCB3aXRoIGVtYWlsPU5vbmUsIHNvIGVtYWlsIGFsZXJ0cwogICAgICAgICMgY291bGQgbmV2ZXIgYmUgZGVsaXZlcmVkIHRvIGl0LiBGYWlsIGxvdWRseSBpbnN0ZWFkLgogICAgICAgIHJldHVybiBqc29uaWZ5KHsKICAgICAgICAgICAgImVycm9yIjogKAogICAgICAgICAgICAgICAgIkNvdWxkIG5vdCBkZXRlcm1pbmUgYW4gZW1haWwgYWRkcmVzcyBmb3IgZW1haWwgYWxlcnRzLiAiCiAgICAgICAgICAgICAgICAiUGxlYXNlIGVudGVyIGFuIGVtYWlsIGFkZHJlc3MuIgogICAgICAgICAgICApCiAgICAgICAgfSksIDQwMAoKICAgIGlmICJ0ZWxlZ3JhbSIgaW4gY2hhbm5lbHMgYW5kIG5vdCB0ZWxlZ3JhbV9jaGF0X2lkOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiVGVsZWdyYW0gQ2hhdCBJRCBpcyByZXF1aXJlZCB3aGVuIHNlbGVjdGluZyBUZWxlZ3JhbSBhbGVydHMifSksIDQwMAoKICAgIHJhZGl1c19rbSA9IGJvZHkuZ2V0KCJyYWRpdXNfa20iKQogICAgaWYgcmFkaXVzX2ttIGlzIG5vdCBOb25lOgogICAgICAgIHRyeToKICAgICAgICAgICAgcmFkaXVzX2ttID0gZmxvYXQocmFkaXVzX2ttKQogICAgICAgICAgICBpZiBub3QgKDEuMCA8PSByYWRpdXNfa20gPD0gMTAwLjApOgogICAgICAgICAgICAgICAgcmV0dXJuIGpzb25pZnkoeyJlcnJvciI6ICJyYWRpdXNfa20gbXVzdCBiZSBiZXR3ZWVuIDEgYW5kIDEwMCJ9KSwgNDAwCiAgICAgICAgZXhjZXB0IChUeXBlRXJyb3IsIFZhbHVlRXJyb3IpOgogICAgICAgICAgICByZXR1cm4ganNvbmlmeSh7ImVycm9yIjogIkludmFsaWQgcmFkaXVzX2ttIn0pLCA0MDAKCiAgICBwYXlsb2FkID0gewogICAgICAgICJ1c2VyX2lkIjogdXNlclsiaWQiXSwKICAgICAgICAiZGlzdHJpY3RfaWQiOiBkaXN0cmljdF9pZCwKICAgICAgICAicmFkaXVzX2ttIjogcmFkaXVzX2ttLAogICAgICAgICJub3RpZmljYXRpb25fY2hhbm5lbHMiOiBjaGFubmVscywKICAgICAgICAiZW1haWwiOiBhbGVydF9lbWFpbCBpZiAiZW1haWwiIGluIGNoYW5uZWxzIGVsc2UgTm9uZSwKICAgICAgICAidGVsZWdyYW1fY2hhdF9pZCI6IHRlbGVncmFtX2NoYXRfaWQgaWYgInRlbGVncmFtIiBpbiBjaGFubmVscyBlbHNlIE5vbmUsCiAgICAgICAgImlzX2FjdGl2ZSI6IGJvb2woYm9keS5nZXQoImlzX2FjdGl2ZSIsIFRydWUpKSwKICAgIH0KICAgIHJlcyA9ICgKICAgICAgICBzdmMudGFibGUoImFsZXJ0X3N1YnNjcmlwdGlvbnMiKQogICAgICAgIC51cHNlcnQocGF5bG9hZCwgb25fY29uZmxpY3Q9InVzZXJfaWQsZGlzdHJpY3RfaWQiKQogICAgICAgIC5leGVjdXRlKCkKICAgICkKICAgIHJldHVybiBqc29uaWZ5KHsic3Vic2NyaXB0aW9uIjogcmVzLmRhdGFbMF19KSwgMjAxCgoKQGFsZXJ0c19icC5yb3V0ZSgiL2FwaS9hbGVydHMvPHN1Yl9pZD4iLCBtZXRob2RzPVsiREVMRVRFIl0pCkByZXF1aXJlX2F1dGgKZGVmIGRlbGV0ZV9hbGVydChzdWJfaWQ6IHN0cik6CiAgICBzdmMgPSBnZXRfc2VydmljZV9jbGllbnQoKQogICAgdXNlciA9IGcuY3VycmVudF91c2VyCiAgICBleGlzdGluZyA9ICgKICAgICAgICBzdmMudGFibGUoImFsZXJ0X3N1YnNjcmlwdGlvbnMiKQogICAgICAgIC5zZWxlY3QoImlkIikKICAgICAgICAuZXEoImlkIiwgc3ViX2lkKQogICAgICAgIC5lcSgidXNlcl9pZCIsIHVzZXJbImlkIl0pCiAgICAgICAgLm1heWJlX3NpbmdsZSgpCiAgICAgICAgLmV4ZWN1dGUoKQogICAgKQogICAgaWYgbm90IGV4aXN0aW5nIG9yIG5vdCBleGlzdGluZy5kYXRhOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiQWxlcnQgc3Vic2NyaXB0aW9uIG5vdCBmb3VuZCJ9KSwgNDA0CgogICAgc3ZjLnRhYmxlKCJhbGVydF9zdWJzY3JpcHRpb25zIikuZGVsZXRlKCkuZXEoImlkIiwgc3ViX2lkKS5lcSgidXNlcl9pZCIsIHVzZXJbImlkIl0pLmV4ZWN1dGUoKQogICAgcmV0dXJuIGpzb25pZnkoeyJkZWxldGVkIjogVHJ1ZSwgImlkIjogc3ViX2lkfSksIDIwMAoKCkBhbGVydHNfYnAucm91dGUoIi9hcGkvYWxlcnRzL3Rlc3QtdGVsZWdyYW0iLCBtZXRob2RzPVsiUE9TVCJdKQpAcmVxdWlyZV9hdXRoCmRlZiB0ZXN0X3RlbGVncmFtKCk6CiAgICBib2R5ID0gcmVxdWVzdC5nZXRfanNvbihzaWxlbnQ9VHJ1ZSkgb3Ige30KICAgIGNoYXRfaWQgPSBzdHIoYm9keS5nZXQoInRlbGVncmFtX2NoYXRfaWQiLCAiIikpLnN0cmlwKCkKICAgIGlmIG5vdCBjaGF0X2lkOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiVGVsZWdyYW0gQ2hhdCBJRCBpcyByZXF1aXJlZCJ9KSwgNDAwCgogICAgdG9rZW4gPSBvcy5nZXRlbnYoIlRFTEVHUkFNX0JPVF9UT0tFTiIsICIiKS5zdHJpcCgpCiAgICBpZiBub3QgdG9rZW46CiAgICAgICAgcmV0dXJuIGpzb25pZnkoeyJlcnJvciI6ICJUZWxlZ3JhbSBib3QgdG9rZW4gaXMgbm90IGNvbmZpZ3VyZWQgb24gc2VydmVyIn0pLCA1MDAKCiAgICB0ZXN0X21lc3NhZ2UgPSAoCiAgICAgICAgIltEZW5ndWVTZW5zZSBUZWxlbWV0cnkgVGVzdF1cblxuIgogICAgICAgICJDb25uZWN0aW9uIHZlcmlmaWVkISBZb3VyIFRlbGVncmFtIENoYXQgSUQgaXMgbGlua2VkIHRvIERlbmd1ZVNlbnNlLlxuXG4iCiAgICAgICAgIllvdSB3aWxsIHJlY2VpdmUgbXVuaWNpcGFsIGVudmlyb25tZW50YWwgcmlzayBhZHZpc29yaWVzIGFuZCBzZXZlcmUgb3V0YnJlYWsgYWxlcnRzIGRpcmVjdGx5IGhlcmUuXG5cbiIKICAgICAgICAi4oCUIE5hdGlvbmFsIERlbmd1ZSBUZWxlbWV0cnkgRGlyZWN0b3JhdGUiCiAgICApCgogICAgdHJ5OgogICAgICAgIHJlc3AgPSByZXF1ZXN0cy5wb3N0KAogICAgICAgICAgICBmImh0dHBzOi8vYXBpLnRlbGVncmFtLm9yZy9ib3R7dG9rZW59L3NlbmRNZXNzYWdlIiwKICAgICAgICAgICAganNvbj17ImNoYXRfaWQiOiBjaGF0X2lkLCAidGV4dCI6IHRlc3RfbWVzc2FnZX0sCiAgICAgICAgICAgIHRpbWVvdXQ9MTAsCiAgICAgICAgKQogICAgICAgIGRhdGEgPSByZXNwLmpzb24oKQogICAgICAgIGlmIG5vdCByZXNwLm9rIG9yIG5vdCBkYXRhLmdldCgib2siKToKICAgICAgICAgICAgZGVzYyA9IGRhdGEuZ2V0KCJkZXNjcmlwdGlvbiIsICJVbmtub3duIGVycm9yIikKICAgICAgICAgICAgaWYgImJvdCBjYW4ndCBpbml0aWF0ZSBjb252ZXJzYXRpb24iIGluIGRlc2MubG93ZXIoKSBvciAiYm90IHdhcyBibG9ja2VkIiBpbiBkZXNjLmxvd2VyKCk6CiAgICAgICAgICAgICAgICByZXR1cm4ganNvbmlmeSh7CiAgICAgICAgICAgICAgICAgICAgImVycm9yIjogIkJvdCBjYW5ub3QgbWVzc2FnZSB5b3UgeWV0LiBQbGVhc2Ugb3BlbiBAZGVuZ3Vlc2Vuc2VfYWxlcnRfYm90IGluIFRlbGVncmFtIGFuZCB0YXAgU1RBUlQgZmlyc3QsIHRoZW4gdHJ5IGFnYWluLiIKICAgICAgICAgICAgICAgIH0pLCA0MDAKICAgICAgICAgICAgaWYgImNoYXQgbm90IGZvdW5kIiBpbiBkZXNjLmxvd2VyKCk6CiAgICAgICAgICAgICAgICByZXR1cm4ganNvbmlmeSh7CiAgICAgICAgICAgICAgICAgICAgImVycm9yIjogIkNoYXQgbm90IGZvdW5kIGZvciB0aGlzIElELiBQbGVhc2UgZW5zdXJlIHlvdXIgVGVsZWdyYW0gSUQgaXMgY29ycmVjdCBhbmQgeW91IGhhdmUgcHJlc3NlZCAvc3RhcnQgb24gQGRlbmd1ZXNlbnNlX2FsZXJ0X2JvdC4iCiAgICAgICAgICAgICAgICB9KSwgNDAwCiAgICAgICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiBmIlRlbGVncmFtIEFQSSBlcnJvcjoge2Rlc2N9In0pLCA0MDAKCiAgICAgICAgcmV0dXJuIGpzb25pZnkoewogICAgICAgICAgICAic3RhdHVzIjogInN1Y2Nlc3MiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJUZXN0IGFsZXJ0IHNlbnQgdG8geW91ciBUZWxlZ3JhbSEgQ2hlY2sgeW91ciBUZWxlZ3JhbSBhcHAuIgogICAgICAgIH0pLCAyMDAKICAgIGV4Y2VwdCByZXF1ZXN0cy5leGNlcHRpb25zLlJlcXVlc3RFeGNlcHRpb24gYXMgZToKICAgICAgICByZXR1cm4ganNvbmlmeSh7ImVycm9yIjogZiJOZXR3b3JrIGVycm9yIGNvbnRhY3RpbmcgVGVsZWdyYW06IHtzdHIoZSl9In0pLCA1MDIK
+"""User alert subscription and notification history routes."""
+
+import os
+import requests
+from flask import Blueprint, g, jsonify, request
+from app.auth import require_auth
+from app.db import get_service_client
+
+alerts_bp = Blueprint("alerts", __name__)
+VALID_CHANNELS = {"email", "telegram"}
+
+
+@alerts_bp.route("/api/alerts", methods=["GET"])
+@require_auth
+def list_alerts():
+    svc = get_service_client()
+    user = g.current_user
+    subs = (
+        svc.table("alert_subscriptions")
+        .select("id, district_id, radius_km, notification_channels, email, telegram_chat_id, is_active, created_at, districts(name_en, name_bn, division)")
+        .eq("user_id", user["id"])
+        .order("created_at", desc=True)
+        .execute()
+        .data
+    )
+    history = (
+        svc.table("notification_history")
+        .select("id, district_id, alert_date, risk_level, channel, status, message, created_at")
+        .eq("user_id", user["id"])
+        .order("created_at", desc=True)
+        .limit(30)
+        .execute()
+        .data
+    )
+    return jsonify({"subscriptions": subs or [], "notifications": history or []}), 200
+
+
+@alerts_bp.route("/api/alerts", methods=["POST"])
+@require_auth
+def upsert_alert():
+    svc = get_service_client()
+    user = g.current_user
+    body = request.get_json(silent=True) or {}
+
+    district_id = str(body.get("district_id", "")).strip()
+    dist = svc.table("districts").select("id").eq("id", district_id).maybe_single().execute()
+    if not dist or not dist.data:
+        return jsonify({"error": "Invalid district_id"}), 400
+
+    channels = [c for c in (body.get("notification_channels") or []) if c in VALID_CHANNELS]
+    if not channels:
+        return jsonify({"error": "Please select at least one notification channel (email or telegram)"}), 400
+
+    alert_email = str(body.get("email") or "").strip().lower() or None
+    telegram_chat_id = str(body.get("telegram_chat_id") or "").strip()[:64] or None
+
+    if "email" in channels and not alert_email:
+        try:
+            user_obj = svc.auth.admin.get_user_by_id(user["id"])
+            alert_email = getattr(getattr(user_obj, "user", None), "email", None)
+        except Exception:
+            alert_email = None
+    if alert_email and "@" not in alert_email:
+        return jsonify({"error": "Please provide a valid email address for email alerts"}), 400
+    if "email" in channels and not alert_email:
+        # C23: previously the lookup failure was swallowed and the
+        # subscription was created with email=None, so email alerts
+        # could never be delivered to it. Fail loudly instead.
+        return jsonify({
+            "error": (
+                "Could not determine an email address for email alerts. "
+                "Please enter an email address."
+            )
+        }), 400
+
+    if "telegram" in channels and not telegram_chat_id:
+        return jsonify({"error": "Telegram Chat ID is required when selecting Telegram alerts"}), 400
+
+    radius_km = body.get("radius_km")
+    if radius_km is not None:
+        try:
+            radius_km = float(radius_km)
+            if not (1.0 <= radius_km <= 100.0):
+                return jsonify({"error": "radius_km must be between 1 and 100"}), 400
+        except (TypeError, ValueError):
+            return jsonify({"error": "Invalid radius_km"}), 400
+
+    payload = {
+        "user_id": user["id"],
+        "district_id": district_id,
+        "radius_km": radius_km,
+        "notification_channels": channels,
+        "email": alert_email if "email" in channels else None,
+        "telegram_chat_id": telegram_chat_id if "telegram" in channels else None,
+        "is_active": bool(body.get("is_active", True)),
+    }
+    res = (
+        svc.table("alert_subscriptions")
+        .upsert(payload, on_conflict="user_id,district_id")
+        .execute()
+    )
+    return jsonify({"subscription": res.data[0]}), 201
+
+
+@alerts_bp.route("/api/alerts/<sub_id>", methods=["DELETE"])
+@require_auth
+def delete_alert(sub_id: str):
+    svc = get_service_client()
+    user = g.current_user
+    existing = (
+        svc.table("alert_subscriptions")
+        .select("id")
+        .eq("id", sub_id)
+        .eq("user_id", user["id"])
+        .maybe_single()
+        .execute()
+    )
+    if not existing or not existing.data:
+        return jsonify({"error": "Alert subscription not found"}), 404
+
+    svc.table("alert_subscriptions").delete().eq("id", sub_id).eq("user_id", user["id"]).execute()
+    return jsonify({"deleted": True, "id": sub_id}), 200
+
+
+@alerts_bp.route("/api/alerts/test-telegram", methods=["POST"])
+@require_auth
+def test_telegram():
+    body = request.get_json(silent=True) or {}
+    chat_id = str(body.get("telegram_chat_id", "")).strip()
+    if not chat_id:
+        return jsonify({"error": "Telegram Chat ID is required"}), 400
+
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        return jsonify({"error": "Telegram bot token is not configured on server"}), 500
+
+    test_message = (
+        "[DengueSense Telemetry Test]\n\n"
+        "Connection verified! Your Telegram Chat ID is linked to DengueSense.\n\n"
+        "You will receive municipal environmental risk advisories and severe outbreak alerts directly here.\n\n"
+        "— National Dengue Telemetry Directorate"
+    )
+
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": test_message},
+            timeout=10,
+        )
+        data = resp.json()
+        if not resp.ok or not data.get("ok"):
+            desc = data.get("description", "Unknown error")
+            if "bot can't initiate conversation" in desc.lower() or "bot was blocked" in desc.lower():
+                return jsonify({
+                    "error": "Bot cannot message you yet. Please open @denguesense_alert_bot in Telegram and tap START first, then try again."
+                }), 400
+            if "chat not found" in desc.lower():
+                return jsonify({
+                    "error": "Chat not found for this ID. Please ensure your Telegram ID is correct and you have pressed /start on @denguesense_alert_bot."
+                }), 400
+            return jsonify({"error": f"Telegram API error: {desc}"}), 400
+
+        return jsonify({
+            "status": "success",
+            "message": "Test alert sent to your Telegram! Check your Telegram app."
+        }), 200
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": f"Network error contacting Telegram: {str(e)}"}), 502

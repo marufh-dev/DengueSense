@@ -1,1 +1,374 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IEFjdGl2aXR5LCBBbGVydENpcmNsZSwgQWxlcnRPY3RhZ29uLCBBbGVydFRyaWFuZ2xlLCBCYW4sIENoZWNrQ2lyY2xlMiwgQ2hldnJvblJpZ2h0LCBIZWxwQ2lyY2xlLCBQaG9uZSwgUGhvbmVDYWxsLCBTaGllbGRBbGVydCwgU3RldGhvc2NvcGUgfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgeyB1c2VMYW5ndWFnZSB9IGZyb20gIi4uL2NvbnRleHQvTGFuZ3VhZ2VDb250ZXh0IjsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFRyaWFnZVBhZ2UoKSB7CiAgY29uc3QgeyBsYW5nLCB0IH0gPSB1c2VMYW5ndWFnZSgpOwoKICAvLyBSZXRlc3QgZml4IChidWcgNSk6IHRoZSBmb3JtIHVzZWQgdG8gbG9hZCBwcmUtZmlsbGVkIChmZXZlciBZZXMsCiAgLy8gMiBkYXlzLCBoZWFkYWNoZSArIGV5ZSBwYWluIGNoZWNrZWQpLCBzbyBhIEdyb3VwIEEgcmVzdWx0IHNob3dlZAogIC8vIGJlZm9yZSB0aGUgdXNlciBhbnN3ZXJlZCBhbnl0aGluZy4gU3RhcnQgYmxhbms7IHRoZSBjbGFzc2lmaWNhdGlvbgogIC8vIGNhcmQgb25seSBhcHBlYXJzIG9uY2UgdGhlIHVzZXIgaGFzIGdpdmVuIHNvbWUgaW5wdXQuCiAgY29uc3QgW2hhc0ZldmVyLCBzZXRIYXNGZXZlcl0gPSB1c2VTdGF0ZSgiIik7CiAgY29uc3QgW2ZldmVyRGF5cywgc2V0RmV2ZXJEYXlzXSA9IHVzZVN0YXRlKCIiKTsKICBjb25zdCBbcGxhdGVsZXRzLCBzZXRQbGF0ZWxldHNdID0gdXNlU3RhdGUoIiIpOwoKICAvLyBQcm9iYWJsZSBkZW5ndWUgc3ltcHRvbXMKICBjb25zdCBbc3ltcHRvbXMsIHNldFN5bXB0b21zXSA9IHVzZVN0YXRlKHsKICAgIGhlYWRhY2hlOiBmYWxzZSwKICAgIHJldHJvT3JiaXRhbDogZmFsc2UsCiAgICBteWFsZ2lhOiBmYWxzZSwKICAgIGFydGhyYWxnaWE6IGZhbHNlLAogICAgcmFzaDogZmFsc2UsCiAgICBuYXVzZWE6IGZhbHNlLAogIH0pOwoKICAvLyBXYXJuaW5nIHNpZ25zIChXSE8gR3JvdXAgQikKICBjb25zdCBbd2FybmluZ3MsIHNldFdhcm5pbmdzXSA9IHVzZVN0YXRlKHsKICAgIGFiZG9taW5hbFBhaW46IGZhbHNlLAogICAgcGVyc2lzdGVudFZvbWl0aW5nOiBmYWxzZSwKICAgIGZsdWlkQWNjdW11bGF0aW9uOiBmYWxzZSwKICAgIG11Y29zYWxCbGVlZDogZmFsc2UsCiAgICBsZXRoYXJneVJlc3RsZXNzOiBmYWxzZSwKICAgIGhlcGF0b21lZ2FseTogZmFsc2UsCiAgfSk7CgogIC8vIFNldmVyZSBkZW5ndWUgc2lnbnMgKFdITyBHcm91cCBDKQogIGNvbnN0IFtzZXZlcmUsIHNldFNldmVyZV0gPSB1c2VTdGF0ZSh7CiAgICBzZXZlcmVQbGFzbWFMZWFrYWdlOiBmYWxzZSwKICAgIHNldmVyZUJsZWVkaW5nOiBmYWxzZSwKICAgIHNldmVyZU9yZ2FuSW1wYWlybWVudDogZmFsc2UsCiAgICBjb2xkQ2xhbW15RXh0cmVtaXRpZXM6IGZhbHNlLAogIH0pOwoKICAvLyBDby1leGlzdGluZyBjb25kaXRpb25zCiAgY29uc3QgW2NvZXhpc3RpbmcsIHNldENvZXhpc3RpbmddID0gdXNlU3RhdGUoewogICAgcHJlZ25hbmN5OiBmYWxzZSwKICAgIGluZmFuY3lPckVsZGVybHk6IGZhbHNlLAogICAgZGlhYmV0ZXM6IGZhbHNlLAogICAgaHlwZXJ0ZW5zaW9uOiBmYWxzZSwKICAgIGxpdmluZ0Fsb25lOiBmYWxzZSwKICB9KTsKCiAgY29uc3QgdG9nZ2xlU3ltcHRvbSA9IChrKSA9PiBzZXRTeW1wdG9tcygocCkgPT4gKHsgLi4ucCwgW2tdOiAhcFtrXSB9KSk7CiAgY29uc3QgdG9nZ2xlV2FybmluZyA9IChrKSA9PiBzZXRXYXJuaW5ncygocCkgPT4gKHsgLi4ucCwgW2tdOiAhcFtrXSB9KSk7CiAgY29uc3QgdG9nZ2xlU2V2ZXJlID0gKGspID0+IHNldFNldmVyZSgocCkgPT4gKHsgLi4ucCwgW2tdOiAhcFtrXSB9KSk7CiAgY29uc3QgdG9nZ2xlQ29leGlzdGluZyA9IChrKSA9PiBzZXRDb2V4aXN0aW5nKChwKSA9PiAoeyAuLi5wLCBba106ICFwW2tdIH0pKTsKCiAgLy8gRXZhbHVhdGUgY2xhc3NpZmljYXRpb24KICBjb25zdCBwbHROdW0gPSBwbGF0ZWxldHMgPyBOdW1iZXIocGxhdGVsZXRzKSA6IG51bGw7CiAgY29uc3QgaGFzU2V2ZXJlID0gT2JqZWN0LnZhbHVlcyhzZXZlcmUpLnNvbWUoQm9vbGVhbik7CiAgY29uc3QgaGFzV2FybmluZyA9IE9iamVjdC52YWx1ZXMod2FybmluZ3MpLnNvbWUoQm9vbGVhbikgfHwgKHBsdE51bSAhPT0gbnVsbCAmJiBwbHROdW0gPCAxMDApOwogIGNvbnN0IGhhc0NvZXhpc3RpbmcgPSBPYmplY3QudmFsdWVzKGNvZXhpc3RpbmcpLnNvbWUoQm9vbGVhbik7CiAgY29uc3QgcHJvYmFibGVDb3VudCA9IE9iamVjdC52YWx1ZXMoc3ltcHRvbXMpLmZpbHRlcihCb29sZWFuKS5sZW5ndGg7CiAgY29uc3QgaXNQcm9iYWJsZSA9IGhhc0ZldmVyID09PSAiMSIgJiYgcHJvYmFibGVDb3VudCA+PSAyOwoKICBsZXQgZ3JvdXAgPSAiQSI7CiAgbGV0IGdyb3VwQ29sb3IgPSAidmFyKC0tcmlzay1sb3ctdGV4dCwgIzE2YTM0YSkiOwogIGxldCBncm91cEJnID0gInJnYmEoMjIsIDE2MywgNzQsIDAuMTIpIjsKICBsZXQgZ3JvdXBCb3JkZXIgPSAicmdiYSgyMiwgMTYzLCA3NCwgMC4zKSI7CgogIGlmIChoYXNTZXZlcmUgfHwgKHBsdE51bSAhPT0gbnVsbCAmJiBwbHROdW0gPCA1MCkpIHsKICAgIGdyb3VwID0gIkMiOwogICAgZ3JvdXBDb2xvciA9ICJ2YXIoLS1jb2xvci1jcml0aWNhbCwgI2RjMjYyNikiOwogICAgZ3JvdXBCZyA9ICJyZ2JhKDIyMCwgMzgsIDM4LCAwLjEyKSI7CiAgICBncm91cEJvcmRlciA9ICJyZ2JhKDIyMCwgMzgsIDM4LCAwLjMpIjsKICB9IGVsc2UgaWYgKGhhc1dhcm5pbmcgfHwgaGFzQ29leGlzdGluZykgewogICAgZ3JvdXAgPSAiQiI7CiAgICBncm91cENvbG9yID0gInZhcigtLXJpc2staGlnaC10ZXh0LCAjZWE1ODBjKSI7CiAgICBncm91cEJnID0gInJnYmEoMjM0LCA4OCwgMTIsIDAuMTIpIjsKICAgIGdyb3VwQm9yZGVyID0gInJnYmEoMjM0LCA4OCwgMTIsIDAuMykiOwogIH0KCiAgY29uc3QgaXNDcml0aWNhbFBoYXNlID0gZmV2ZXJEYXlzID49IDMgJiYgZmV2ZXJEYXlzIDw9IDc7CgogIC8vIEMxMjogaXNQcm9iYWJsZSB3YXMgY29tcHV0ZWQgYnV0IG5ldmVyIHVzZWQsIHNvIGEgdXNlciB3aXRoIG5vIGZldmVyCiAgLy8gYW5kIG5vIHN5bXB0b21zIHN0aWxsIGdvdCBhIEdyb3VwIEEgZGVuZ3VlIGFjdGlvbiBwbGFuLiBXaGVuIHRoZQogIC8vIFdITyBwcm9iYWJsZS1kZW5ndWUgY3JpdGVyaWEgKGZldmVyICsgPj0gMiBzeW1wdG9tcykgYXJlIG5vdCBtZXQgYW5kCiAgLy8gdGhlcmUgYXJlIG5vIHdhcm5pbmcvc2V2ZXJlIHNpZ25zLCBzaG93IHRoYXQgaW5zdGVhZCBvZiBhIGRlbmd1ZSBwbGFuLgogIGNvbnN0IG5vdFByb2JhYmxlID0gIWlzUHJvYmFibGUgJiYgZ3JvdXAgPT09ICJBIjsKCiAgLy8gUmV0ZXN0IGZpeCAoYnVnIDUpOiB3aXRoIGJsYW5rIGRlZmF1bHRzIHRoZSBwYWdlIHdvdWxkIG90aGVyd2lzZQogIC8vIHNob3cgImRvZXMgbm90IG1lZXQgcHJvYmFibGUtZGVuZ3VlIGNyaXRlcmlhIiBiZWZvcmUgYW55IGlucHV0IOKAlAogIC8vIHN0aWxsIGEgdmVyZGljdCBiZWZvcmUgdGhlIHVzZXIgYW5zd2Vycy4gU2hvdyB0aGUgY2xhc3NpZmljYXRpb24KICAvLyBvbmx5IG9uY2UgdGhlIHVzZXIgaGFzIGVudGVyZWQgc29tZXRoaW5nLgogIGNvbnN0IGhhc0lucHV0ID0KICAgIGhhc0ZldmVyICE9PSAiIiB8fAogICAgZmV2ZXJEYXlzICE9PSAiIiB8fAogICAgcGxhdGVsZXRzICE9PSAiIiB8fAogICAgcHJvYmFibGVDb3VudCA+IDAgfHwKICAgIGhhc1dhcm5pbmcgfHwKICAgIGhhc1NldmVyZSB8fAogICAgaGFzQ29leGlzdGluZzsKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIiIHN0eWxlPXt7IHBhZGRpbmdCb3R0b206IDYwIH19PgogICAgICA8ZGl2IGNsYXNzTmFtZT0icGFnZS1oZWFkZXIiPgogICAgICAgIDxkaXY+CiAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogOCB9fT4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJiYWRnZSBiYWRnZS1oaWdoIiBzdHlsZT17eyBiYWNrZ3JvdW5kOiAicmdiYSgyLCAxMzIsIDE5OSwgMC4xNSkiLCBjb2xvcjogIiMwMjg0YzciIH19PgogICAgICAgICAgICAgIFdITyAyMDA5IENsaW5pY2FsIEFpZAogICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxoMSBzdHlsZT17eyBtYXJnaW5Ub3A6IDYgfX0+e3QudHJpYWdlLnRpdGxlfTwvaDE+CiAgICAgICAgICA8cCBjbGFzc05hbWU9InN1YnRpdGxlIj57dC50cmlhZ2Uuc3VidGl0bGV9PC9wPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJzcGxpdC1sYXlvdXQiIHN0eWxlPXt7IG1hcmdpblRvcDogMjAsIGFsaWduSXRlbXM6ICJmbGV4LXN0YXJ0IiB9fT4KICAgICAgICB7LyogTGVmdCBjb2x1bW46IEFzc2Vzc21lbnQgZm9ybSAqL30KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY2FyZCBmb3JtLXN0YWNrIiBzdHlsZT17eyBmbGV4OiAxLjIgfX0+CiAgICAgICAgICB7LyogU3RlcCAxOiBGZXZlciBwYXJhbWV0ZXJzICovfQogICAgICAgICAgPGRpdj4KICAgICAgICAgICAgPGgzIHN0eWxlPXt7IG1hcmdpbjogIjAgMCAxMnB4IiwgZGlzcGxheTogImZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA4IH19PgogICAgICAgICAgICAgIDxTdGV0aG9zY29wZSBzaXplPXsxOH0gY29sb3I9InZhcigtLWFjY2VudC1wcmltYXJ5KSIgLz4KICAgICAgICAgICAgICB7dC50cmlhZ2UuZmV2ZXJTZWN0aW9ufQogICAgICAgICAgICA8L2gzPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmlsdGVyLXJvdyIgc3R5bGU9e3sgZ2FwOiAxMiwgZmxleFdyYXA6ICJ3cmFwIiB9fT4KICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGZsZXg6IDEsIG1pbldpZHRoOiAxNDAgfX0+CiAgICAgICAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPSJtZXRhLWxhYmVsIj57dC50cmlhZ2UuaGFzRmV2ZXJ9PC9sYWJlbD4KICAgICAgICAgICAgICAgIDxzZWxlY3QKICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJpbnB1dC1maWVsZCIKICAgICAgICAgICAgICAgICAgdmFsdWU9e2hhc0ZldmVyfQogICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldEhhc0ZldmVyKGUudGFyZ2V0LnZhbHVlKX0KICAgICAgICAgICAgICAgICAgc3R5bGU9e3sgd2lkdGg6ICIxMDAlIiwgbWFyZ2luVG9wOiA0IH19CiAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9IiI+e3QudHJpYWdlLnNlbGVjdEZldmVyfTwvb3B0aW9uPgogICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSIxIj57dC50cmlhZ2UueWVzfTwvb3B0aW9uPgogICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSIwIj57dC50cmlhZ2Uubm99PC9vcHRpb24+CiAgICAgICAgICAgICAgICA8L3NlbGVjdD4KICAgICAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBmbGV4OiAxLCBtaW5XaWR0aDogMTQwIH19PgogICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibWV0YS1sYWJlbCI+e3QudHJpYWdlLmZldmVyRHVyYXRpb259PC9sYWJlbD4KICAgICAgICAgICAgICAgIDxpbnB1dAogICAgICAgICAgICAgICAgICB0eXBlPSJudW1iZXIiCiAgICAgICAgICAgICAgICAgIG1pbj0iMCIKICAgICAgICAgICAgICAgICAgbWF4PSIyMSIKICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJpbnB1dC1maWVsZCIKICAgICAgICAgICAgICAgICAgdmFsdWU9e2ZldmVyRGF5c30KICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXRGZXZlckRheXMoTWF0aC5tYXgoMCwgcGFyc2VJbnQoZS50YXJnZXQudmFsdWUpIHx8IDApKX0KICAgICAgICAgICAgICAgICAgc3R5bGU9e3sgd2lkdGg6ICIxMDAlIiwgbWFyZ2luVG9wOiA0IH19CiAgICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGZsZXg6IDEuMiwgbWluV2lkdGg6IDE4MCB9fT4KICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9Im1ldGEtbGFiZWwiPnt0LnRyaWFnZS5wbGF0ZWxldENvdW50fTwvbGFiZWw+CiAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgdHlwZT0ibnVtYmVyIgogICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj17dC50cmlhZ2UucGxhdGVsZXRQbGFjZWhvbGRlcn0KICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJpbnB1dC1maWVsZCIKICAgICAgICAgICAgICAgICAgdmFsdWU9e3BsYXRlbGV0c30KICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXRQbGF0ZWxldHMoZS50YXJnZXQudmFsdWUpfQogICAgICAgICAgICAgICAgICBzdHlsZT17eyB3aWR0aDogIjEwMCUiLCBtYXJnaW5Ub3A6IDQgfX0KICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAge2lzQ3JpdGljYWxQaGFzZSAmJiBoYXNGZXZlciA9PT0gIjEiICYmICgKICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7CiAgICAgICAgICAgICAgICBtYXJnaW5Ub3A6IDEwLAogICAgICAgICAgICAgICAgcGFkZGluZzogIjhweCAxMnB4IiwKICAgICAgICAgICAgICAgIGJvcmRlclJhZGl1czogOCwKICAgICAgICAgICAgICAgIGJhY2tncm91bmQ6ICJyZ2JhKDIzNCwgODgsIDEyLCAwLjEyKSIsCiAgICAgICAgICAgICAgICBib3JkZXI6ICIxcHggc29saWQgcmdiYSgyMzQsIDg4LCAxMiwgMC4zKSIsCiAgICAgICAgICAgICAgICBmb250U2l6ZTogIjAuODJyZW0iLAogICAgICAgICAgICAgICAgY29sb3I6ICJ2YXIoLS1yaXNrLWhpZ2gtdGV4dCwgI2VhNTgwYykiLAogICAgICAgICAgICAgICAgZGlzcGxheTogImZsZXgiLAogICAgICAgICAgICAgICAgYWxpZ25JdGVtczogImZsZXgtc3RhcnQiLAogICAgICAgICAgICAgICAgZ2FwOiA2CiAgICAgICAgICAgICAgfX0+CiAgICAgICAgICAgICAgICA8QWxlcnRUcmlhbmdsZSBzaXplPXsxNX0gc3R5bGU9e3sgZmxleFNocmluazogMCwgbWFyZ2luVG9wOiAyIH19IC8+CiAgICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgICA8c3Ryb25nPnt0LnRyaWFnZS5jcml0aWNhbFBoYXNlTm90ZX06PC9zdHJvbmc+IHt0LnRyaWFnZS5jcml0aWNhbFBoYXNlRGVzY30KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICApfQogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgey8qIFN0ZXAgMjogUHJvYmFibGUgU3ltcHRvbXMgKi99CiAgICAgICAgICA8ZGl2IHN0eWxlPXt7IG1hcmdpblRvcDogMjAgfX0+CiAgICAgICAgICAgIDxoMyBzdHlsZT17eyBtYXJnaW46ICIwIDAgMTBweCIsIGZvbnRTaXplOiAiMC45NXJlbSIgfX0+e3QudHJpYWdlLnN5bXB0b21zU2VjdGlvbn08L2gzPgogICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJncmlkIiwgZ3JpZFRlbXBsYXRlQ29sdW1uczogInJlcGVhdChhdXRvLWZpbGwsIG1pbm1heCgyMjBweCwgMWZyKSkiLCBnYXA6IDggfX0+CiAgICAgICAgICAgICAge09iamVjdC5rZXlzKHN5bXB0b21zKS5tYXAoKGspID0+ICgKICAgICAgICAgICAgICAgIDxsYWJlbCBrZXk9e2t9IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogOCwgZm9udFNpemU6ICIwLjg4cmVtIiwgY3Vyc29yOiAicG9pbnRlciIsIHBhZGRpbmc6ICI2cHggOHB4IiwgYmFja2dyb3VuZDogc3ltcHRvbXNba10gPyAidmFyKC0tc3VyZmFjZS1ob3ZlciwgcmdiYSgyNTUsMjU1LDI1NSwwLjA0KSkiIDogInRyYW5zcGFyZW50IiwgYm9yZGVyUmFkaXVzOiA2IH19PgogICAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgICB0eXBlPSJjaGVja2JveCIKICAgICAgICAgICAgICAgICAgICBjaGVja2VkPXtzeW1wdG9tc1trXX0KICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KCkgPT4gdG9nZ2xlU3ltcHRvbShrKX0KICAgICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICAgICAgPHNwYW4+e3QudHJpYWdlLnN5bXB0b21MaXN0W2tdfTwvc3Bhbj4KICAgICAgICAgICAgICAgIDwvbGFiZWw+CiAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgey8qIFN0ZXAgMzogV2FybmluZyBzaWducyAqL30KICAgICAgICAgIDxkaXYgc3R5bGU9e3sgbWFyZ2luVG9wOiAyMCB9fT4KICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBkaXNwbGF5OiAiZmxleCIsIGp1c3RpZnlDb250ZW50OiAic3BhY2UtYmV0d2VlbiIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBtYXJnaW5Cb3R0b206IDEwIH19PgogICAgICAgICAgICAgIDxoMyBzdHlsZT17eyBtYXJnaW46IDAsIGZvbnRTaXplOiAiMC45NXJlbSIsIGNvbG9yOiAidmFyKC0tcmlzay1oaWdoLXRleHQsICNlYTU4MGMpIiwgZGlzcGxheTogImZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA2IH19PgogICAgICAgICAgICAgICAgPEFsZXJ0VHJpYW5nbGUgc2l6ZT17MTV9IC8+IHt0LnRyaWFnZS53YXJuaW5nc1NlY3Rpb259CiAgICAgICAgICAgICAgPC9oMz4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJhZGdlIGJhZGdlLWhpZ2giIHN0eWxlPXt7IGZvbnRTaXplOiAiMC43MnJlbSIgfX0+SG9zcGl0YWwgT2JzZXJ2YXRpb248L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJncmlkIiwgZ3JpZFRlbXBsYXRlQ29sdW1uczogInJlcGVhdChhdXRvLWZpbGwsIG1pbm1heCgyMjBweCwgMWZyKSkiLCBnYXA6IDggfX0+CiAgICAgICAgICAgICAge09iamVjdC5rZXlzKHdhcm5pbmdzKS5tYXAoKGspID0+ICgKICAgICAgICAgICAgICAgIDxsYWJlbCBrZXk9e2t9IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogOCwgZm9udFNpemU6ICIwLjg4cmVtIiwgY3Vyc29yOiAicG9pbnRlciIsIHBhZGRpbmc6ICI2cHggOHB4IiwgYmFja2dyb3VuZDogd2FybmluZ3Nba10gPyAicmdiYSgyMzQsIDg4LCAxMiwgMC4wOCkiIDogInRyYW5zcGFyZW50IiwgYm9yZGVyUmFkaXVzOiA2IH19PgogICAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgICB0eXBlPSJjaGVja2JveCIKICAgICAgICAgICAgICAgICAgICBjaGVja2VkPXt3YXJuaW5nc1trXX0KICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KCkgPT4gdG9nZ2xlV2FybmluZyhrKX0KICAgICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICAgICAgPHNwYW4+e3QudHJpYWdlLndhcm5pbmdMaXN0W2tdfTwvc3Bhbj4KICAgICAgICAgICAgICAgIDwvbGFiZWw+CiAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgey8qIFN0ZXAgNDogU2V2ZXJlIHNpZ25zICovfQogICAgICAgICAgPGRpdiBzdHlsZT17eyBtYXJnaW5Ub3A6IDIwIH19PgogICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwganVzdGlmeUNvbnRlbnQ6ICJzcGFjZS1iZXR3ZWVuIiwgYWxpZ25JdGVtczogImNlbnRlciIsIG1hcmdpbkJvdHRvbTogMTAgfX0+CiAgICAgICAgICAgICAgPGgzIHN0eWxlPXt7IG1hcmdpbjogMCwgZm9udFNpemU6ICIwLjk1cmVtIiwgY29sb3I6ICJ2YXIoLS1jb2xvci1jcml0aWNhbCwgI2RjMjYyNikiLCBkaXNwbGF5OiAiZmxleCIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBnYXA6IDYgfX0+CiAgICAgICAgICAgICAgICA8QWxlcnRPY3RhZ29uIHNpemU9ezE1fSAvPiB7dC50cmlhZ2Uuc2V2ZXJlU2VjdGlvbn0KICAgICAgICAgICAgICA8L2gzPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYmFkZ2UgYmFkZ2UtY3JpdGljYWwiIHN0eWxlPXt7IGZvbnRTaXplOiAiMC43MnJlbSIgfX0+RW1lcmdlbmN5IFJlc3VzY2l0YXRpb248L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJncmlkIiwgZ3JpZFRlbXBsYXRlQ29sdW1uczogInJlcGVhdChhdXRvLWZpbGwsIG1pbm1heCgyMjBweCwgMWZyKSkiLCBnYXA6IDggfX0+CiAgICAgICAgICAgICAge09iamVjdC5rZXlzKHNldmVyZSkubWFwKChrKSA9PiAoCiAgICAgICAgICAgICAgICA8bGFiZWwga2V5PXtrfSBzdHlsZT17eyBkaXNwbGF5OiAiZmxleCIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBnYXA6IDgsIGZvbnRTaXplOiAiMC44OHJlbSIsIGN1cnNvcjogInBvaW50ZXIiLCBwYWRkaW5nOiAiNnB4IDhweCIsIGJhY2tncm91bmQ6IHNldmVyZVtrXSA/ICJyZ2JhKDIyMCwgMzgsIDM4LCAwLjA4KSIgOiAidHJhbnNwYXJlbnQiLCBib3JkZXJSYWRpdXM6IDYgfX0+CiAgICAgICAgICAgICAgICAgIDxpbnB1dAogICAgICAgICAgICAgICAgICAgIHR5cGU9ImNoZWNrYm94IgogICAgICAgICAgICAgICAgICAgIGNoZWNrZWQ9e3NldmVyZVtrXX0KICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KCkgPT4gdG9nZ2xlU2V2ZXJlKGspfQogICAgICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgICAgICA8c3Bhbj57dC50cmlhZ2Uuc2V2ZXJlTGlzdFtrXX08L3NwYW4+CiAgICAgICAgICAgICAgICA8L2xhYmVsPgogICAgICAgICAgICAgICkpfQogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgIHsvKiBTdGVwIDU6IENvLWV4aXN0aW5nIGNvbmRpdGlvbnMgKi99CiAgICAgICAgICA8ZGl2IHN0eWxlPXt7IG1hcmdpblRvcDogMjAgfX0+CiAgICAgICAgICAgIDxoMyBzdHlsZT17eyBtYXJnaW46ICIwIDAgMTBweCIsIGZvbnRTaXplOiAiMC45NXJlbSIgfX0+e3QudHJpYWdlLmNvZXhpc3RpbmdTZWN0aW9ufTwvaDM+CiAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZGlzcGxheTogImdyaWQiLCBncmlkVGVtcGxhdGVDb2x1bW5zOiAicmVwZWF0KGF1dG8tZmlsbCwgbWlubWF4KDIyMHB4LCAxZnIpKSIsIGdhcDogOCB9fT4KICAgICAgICAgICAgICB7T2JqZWN0LmtleXMoY29leGlzdGluZykubWFwKChrKSA9PiAoCiAgICAgICAgICAgICAgICA8bGFiZWwga2V5PXtrfSBzdHlsZT17eyBkaXNwbGF5OiAiZmxleCIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBnYXA6IDgsIGZvbnRTaXplOiAiMC44OHJlbSIsIGN1cnNvcjogInBvaW50ZXIiLCBwYWRkaW5nOiAiNnB4IDhweCIsIGJhY2tncm91bmQ6IGNvZXhpc3Rpbmdba10gPyAidmFyKC0tc3VyZmFjZS1ob3ZlciwgcmdiYSgyNTUsMjU1LDI1NSwwLjA0KSkiIDogInRyYW5zcGFyZW50IiwgYm9yZGVyUmFkaXVzOiA2IH19PgogICAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgICB0eXBlPSJjaGVja2JveCIKICAgICAgICAgICAgICAgICAgICBjaGVja2VkPXtjb2V4aXN0aW5nW2tdfQogICAgICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXsoKSA9PiB0b2dnbGVDb2V4aXN0aW5nKGspfQogICAgICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgICAgICA8c3Bhbj57dC50cmlhZ2UuY29leGlzdGluZ0xpc3Rba119PC9zcGFuPgogICAgICAgICAgICAgICAgPC9sYWJlbD4KICAgICAgICAgICAgICApKX0KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgey8qIFJpZ2h0IGNvbHVtbjogUmVhbC10aW1lIENsYXNzaWZpY2F0aW9uICYgQWN0aW9uIFBsYW4gKi99CiAgICAgICAgPGRpdiBzdHlsZT17eyBmbGV4OiAwLjksIHBvc2l0aW9uOiAic3RpY2t5IiwgdG9wOiA4MCB9fSBjbGFzc05hbWU9ImZvcm0tc3RhY2siPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNhcmQiIHN0eWxlPXt7IGJhY2tncm91bmQ6IGdyb3VwQmcsIGJvcmRlcjogYDFweCBzb2xpZCAke2dyb3VwQm9yZGVyfWAgfX0+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibWV0YS1sYWJlbCI+e3QudHJpYWdlLmNsYXNzaWZpY2F0aW9uUmVzdWx0fTwvc3Bhbj4KICAgICAgICAgICAgeyFoYXNJbnB1dCA/ICgKICAgICAgICAgICAgICA8cCBzdHlsZT17eyBmb250U2l6ZTogIjAuOXJlbSIsIG1hcmdpblRvcDogMTAsIGxpbmVIZWlnaHQ6IDEuNSwgY29sb3I6ICJ2YXIoLS1pbmstcHJpbWFyeSkiIH19PgogICAgICAgICAgICAgICAge3QudHJpYWdlLm5vSW5wdXRQcm9tcHR9CiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICApIDogbm90UHJvYmFibGUgPyAoCiAgICAgICAgICAgICAgPD4KICAgICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZGlzcGxheTogImZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA4LCBtYXJnaW5Ub3A6IDQgfX0+CiAgICAgICAgICAgICAgICAgIDxzcGFuIHN0eWxlPXt7IGZvbnRTaXplOiAiMS41cmVtIiwgZm9udFdlaWdodDogODAwLCBjb2xvcjogZ3JvdXBDb2xvciB9fT4KICAgICAgICAgICAgICAgICAgICBEb2VzIG5vdCBtZWV0IHByb2JhYmxlLWRlbmd1ZSBjcml0ZXJpYQogICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxwIHN0eWxlPXt7IGZvbnRTaXplOiAiMC45cmVtIiwgbWFyZ2luVG9wOiAxMCwgbGluZUhlaWdodDogMS41LCBjb2xvcjogInZhcigtLWluay1wcmltYXJ5KSIgfX0+CiAgICAgICAgICAgICAgICAgIFByb2JhYmxlIGRlbmd1ZSByZXF1aXJlcyBmZXZlciBwbHVzIGF0IGxlYXN0IHR3byBvZiB0aGUgbGlzdGVkIHN5bXB0b21zCiAgICAgICAgICAgICAgICAgIChoZWFkYWNoZSwgZXllIHBhaW4sIG11c2NsZS9qb2ludCBwYWluLCByYXNoLCBuYXVzZWEpLiBCYXNlZCBvbiB0aGUKICAgICAgICAgICAgICAgICAgYW5zd2VycyBhYm92ZSwgdGhpcyBhc3Nlc3NtZW50IGRvZXMgbm90IG1lZXQgdGhvc2UgY3JpdGVyaWEsIHNvIG5vCiAgICAgICAgICAgICAgICAgIGRlbmd1ZSBhY3Rpb24gcGxhbiBhcHBsaWVzLiBNb25pdG9yIGZvciBmZXZlciBvciBuZXcgc3ltcHRvbXMgYW5kCiAgICAgICAgICAgICAgICAgIHNlZWsgbWVkaWNhbCBhZHZpY2UgaWYgdGhleSBkZXZlbG9wLgogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDwvPgogICAgICAgICAgICApIDogKAogICAgICAgICAgICAgIDw+CiAgICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogOCwgbWFyZ2luVG9wOiA0IH19PgogICAgICAgICAgICAgICAgICA8c3BhbiBzdHlsZT17eyBmb250U2l6ZTogIjEuNzVyZW0iLCBmb250V2VpZ2h0OiA4MDAsIGNvbG9yOiBncm91cENvbG9yIH19PgogICAgICAgICAgICAgICAgICAgIEdyb3VwIHtncm91cH0KICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICA8c3BhbiBzdHlsZT17eyBmb250U2l6ZTogIjFyZW0iLCBmb250V2VpZ2h0OiA3MDAsIGNvbG9yOiBncm91cENvbG9yIH19PgogICAgICAgICAgICAgICAgICAgIOKAlCB7dC50cmlhZ2UuZ3JvdXBzW2dyb3VwXS50aXRsZX0KICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPHAgc3R5bGU9e3sgZm9udFNpemU6ICIwLjlyZW0iLCBtYXJnaW5Ub3A6IDEwLCBsaW5lSGVpZ2h0OiAxLjUsIGNvbG9yOiAidmFyKC0taW5rLXByaW1hcnkpIiB9fT4KICAgICAgICAgICAgICAgICAge3QudHJpYWdlLmdyb3Vwc1tncm91cF0uYWN0aW9ufQogICAgICAgICAgICAgICAgPC9wPgoKICAgICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgbWFyZ2luVG9wOiAxNCwgcGFkZGluZ1RvcDogMTIsIGJvcmRlclRvcDogIjFweCBzb2xpZCByZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIH19PgogICAgICAgICAgICAgICAgICA8c3Ryb25nIHN0eWxlPXt7IGZvbnRTaXplOiAiMC44NXJlbSIsIGRpc3BsYXk6ICJibG9jayIsIG1hcmdpbkJvdHRvbTogNiB9fT4KICAgICAgICAgICAgICAgICAgICB7dC50cmlhZ2UuY2xpbmljYWxBY3Rpb25QbGFufToKICAgICAgICAgICAgICAgICAgPC9zdHJvbmc+CiAgICAgICAgICAgICAgICAgIDx1bCBzdHlsZT17eyBtYXJnaW46IDAsIHBhZGRpbmdMZWZ0OiAxOCwgZm9udFNpemU6ICIwLjg0cmVtIiwgbGluZUhlaWdodDogMS42IH19PgogICAgICAgICAgICAgICAgICAgIHt0LnRyaWFnZS5ncm91cHNbZ3JvdXBdLnN0ZXBzLm1hcCgocywgaWR4KSA9PiAoCiAgICAgICAgICAgICAgICAgICAgICA8bGkga2V5PXtpZHh9PntzfTwvbGk+CiAgICAgICAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICA8Lz4KICAgICAgICAgICAgKX0KCiAgICAgICAgICAgIHsvKiBDcnVjaWFsIG1lZGljYXRpb24gd2FybmluZyAqL30KICAgICAgICAgICAgPGRpdiBzdHlsZT17ewogICAgICAgICAgICAgIG1hcmdpblRvcDogMTYsCiAgICAgICAgICAgICAgcGFkZGluZzogIjEwcHggMTJweCIsCiAgICAgICAgICAgICAgYm9yZGVyUmFkaXVzOiA4LAogICAgICAgICAgICAgIGJhY2tncm91bmQ6ICJyZ2JhKDAsMCwwLDAuMjUpIiwKICAgICAgICAgICAgICBib3JkZXI6ICIxcHggc29saWQgcmdiYSgyNTUsMjU1LDI1NSwwLjE1KSIsCiAgICAgICAgICAgICAgZm9udFNpemU6ICIwLjhyZW0iLAogICAgICAgICAgICAgIGxpbmVIZWlnaHQ6IDEuNDUsCiAgICAgICAgICAgICAgZGlzcGxheTogImZsZXgiLAogICAgICAgICAgICAgIGFsaWduSXRlbXM6ICJmbGV4LXN0YXJ0IiwKICAgICAgICAgICAgICBnYXA6IDYKICAgICAgICAgICAgfX0+CiAgICAgICAgICAgICAgPEJhbiBzaXplPXsxNX0gc3R5bGU9e3sgY29sb3I6ICJ2YXIoLS1jb2xvci1jcml0aWNhbCwgI2RjMjYyNikiLCBmbGV4U2hyaW5rOiAwLCBtYXJnaW5Ub3A6IDIgfX0gLz4KICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgPHN0cm9uZyBzdHlsZT17eyBjb2xvcjogInZhcigtLWNvbG9yLWNyaXRpY2FsLCAjZGMyNjI2KSIgfX0+e3QudHJpYWdlLm5zYWlkV2FybmluZ1RpdGxlfTo8L3N0cm9uZz57IiAifQogICAgICAgICAgICAgICAge3QudHJpYWdlLm5zYWlkV2FybmluZ1RleHR9CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgey8qIEJhbmdsYWRlc2ggRW1lcmdlbmN5IEhvdGxpbmVzICovfQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNhcmQiPgogICAgICAgICAgICA8aDMgc3R5bGU9e3sgbWFyZ2luOiAiMCAwIDEwcHgiLCBmb250U2l6ZTogIjAuOTVyZW0iLCBkaXNwbGF5OiAiZmxleCIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBnYXA6IDYgfX0+CiAgICAgICAgICAgICAgPFBob25lQ2FsbCBzaXplPXsxNn0gY29sb3I9InZhcigtLWFjY2VudC1wcmltYXJ5KSIgLz4KICAgICAgICAgICAgICB7dC50cmlhZ2UuZW1lcmdlbmN5SG90bGluZXNUaXRsZX0KICAgICAgICAgICAgPC9oMz4KICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBkaXNwbGF5OiAiZ3JpZCIsIGdhcDogOCwgZm9udFNpemU6ICIwLjg1cmVtIiB9fT4KICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwganVzdGlmeUNvbnRlbnQ6ICJzcGFjZS1iZXR3ZWVuIiwgYWxpZ25JdGVtczogImNlbnRlciIsIHBhZGRpbmc6ICI2cHggMCIsIGJvcmRlckJvdHRvbTogIjFweCBzb2xpZCB2YXIoLS1ib3JkZXItc3VidGxlKSIgfX0+CiAgICAgICAgICAgICAgICA8c3BhbiBzdHlsZT17eyBkaXNwbGF5OiAiaW5saW5lLWZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA2IH19PjxQaG9uZUNhbGwgc2l6ZT17MTN9IC8+IHt0LnRyaWFnZS5uYXRpb25hbEVtZXJnZW5jeX08L3NwYW4+CiAgICAgICAgICAgICAgICA8c3Ryb25nIGNsYXNzTmFtZT0ibW9ubyIgc3R5bGU9e3sgY29sb3I6ICJ2YXIoLS1hY2NlbnQtcHJpbWFyeSkiIH19Pjk5OTwvc3Ryb25nPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZGlzcGxheTogImZsZXgiLCBqdXN0aWZ5Q29udGVudDogInNwYWNlLWJldHdlZW4iLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgcGFkZGluZzogIjZweCAwIiwgYm9yZGVyQm90dG9tOiAiMXB4IHNvbGlkIHZhcigtLWJvcmRlci1zdWJ0bGUpIiB9fT4KICAgICAgICAgICAgICAgIDxzcGFuIHN0eWxlPXt7IGRpc3BsYXk6ICJpbmxpbmUtZmxleCIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBnYXA6IDYgfX0+PEFjdGl2aXR5IHNpemU9ezEzfSAvPiB7dC50cmlhZ2Uuc2hhc3RoeWFCYXRheWFufTwvc3Bhbj4KICAgICAgICAgICAgICAgIDxzdHJvbmcgY2xhc3NOYW1lPSJtb25vIiBzdHlsZT17eyBjb2xvcjogInZhcigtLWFjY2VudC1wcmltYXJ5KSIgfX0+MTYyNjM8L3N0cm9uZz4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwganVzdGlmeUNvbnRlbnQ6ICJzcGFjZS1iZXR3ZWVuIiwgYWxpZ25JdGVtczogImNlbnRlciIsIHBhZGRpbmc6ICI2cHggMCIsIGJvcmRlckJvdHRvbTogIjFweCBzb2xpZCB2YXIoLS1ib3JkZXItc3VidGxlKSIgfX0+CiAgICAgICAgICAgICAgICA8c3BhbiBzdHlsZT17eyBkaXNwbGF5OiAiaW5saW5lLWZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA2IH19PjxTdGV0aG9zY29wZSBzaXplPXsxM30gLz4ge3QudHJpYWdlLmllZGNySG90bGluZX08L3NwYW4+CiAgICAgICAgICAgICAgICA8c3Ryb25nIGNsYXNzTmFtZT0ibW9ubyIgc3R5bGU9e3sgY29sb3I6ICJ2YXIoLS1hY2NlbnQtcHJpbWFyeSkiIH19PjEwNjU1PC9zdHJvbmc+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBkaXNwbGF5OiAiZmxleCIsIGp1c3RpZnlDb250ZW50OiAic3BhY2UtYmV0d2VlbiIsIGFsaWduSXRlbXM6ICJjZW50ZXIiLCBwYWRkaW5nOiAiNnB4IDAiIH19PgogICAgICAgICAgICAgICAgPHNwYW4gc3R5bGU9e3sgZGlzcGxheTogImlubGluZS1mbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogNiB9fT48UGhvbmUgc2l6ZT17MTN9IC8+IHt0LnRyaWFnZS5kZ2hzSG90bGluZX08L3NwYW4+CiAgICAgICAgICAgICAgICA8c3Ryb25nIGNsYXNzTmFtZT0ibW9ubyIgc3R5bGU9e3sgY29sb3I6ICJ2YXIoLS1hY2NlbnQtcHJpbWFyeSkiIH19PjAxNzU5LTExNDQ4ODwvc3Ryb25nPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgIHsvKiBEaXNjbGFpbWVyICovfQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1ldGEtbGFiZWwiIHN0eWxlPXt7IGZvbnRTaXplOiAiMC43NXJlbSIsIGxpbmVIZWlnaHQ6IDEuNCB9fT4KICAgICAgICAgICAge3QudHJpYWdlLmRpc2NsYWltZXJ9CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CiAgICA8L2Rpdj4KICApOwp9Cg==
+import { useState } from "react";
+import { Activity, AlertCircle, AlertOctagon, AlertTriangle, Ban, CheckCircle2, ChevronRight, HelpCircle, Phone, PhoneCall, ShieldAlert, Stethoscope } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+
+export default function TriagePage() {
+  const { lang, t } = useLanguage();
+
+  // Retest fix (bug 5): the form used to load pre-filled (fever Yes,
+  // 2 days, headache + eye pain checked), so a Group A result showed
+  // before the user answered anything. Start blank; the classification
+  // card only appears once the user has given some input.
+  const [hasFever, setHasFever] = useState("");
+  const [feverDays, setFeverDays] = useState("");
+  const [platelets, setPlatelets] = useState("");
+
+  // Probable dengue symptoms
+  const [symptoms, setSymptoms] = useState({
+    headache: false,
+    retroOrbital: false,
+    myalgia: false,
+    arthralgia: false,
+    rash: false,
+    nausea: false,
+  });
+
+  // Warning signs (WHO Group B)
+  const [warnings, setWarnings] = useState({
+    abdominalPain: false,
+    persistentVomiting: false,
+    fluidAccumulation: false,
+    mucosalBleed: false,
+    lethargyRestless: false,
+    hepatomegaly: false,
+  });
+
+  // Severe dengue signs (WHO Group C)
+  const [severe, setSevere] = useState({
+    severePlasmaLeakage: false,
+    severeBleeding: false,
+    severeOrganImpairment: false,
+    coldClammyExtremities: false,
+  });
+
+  // Co-existing conditions
+  const [coexisting, setCoexisting] = useState({
+    pregnancy: false,
+    infancyOrElderly: false,
+    diabetes: false,
+    hypertension: false,
+    livingAlone: false,
+  });
+
+  const toggleSymptom = (k) => setSymptoms((p) => ({ ...p, [k]: !p[k] }));
+  const toggleWarning = (k) => setWarnings((p) => ({ ...p, [k]: !p[k] }));
+  const toggleSevere = (k) => setSevere((p) => ({ ...p, [k]: !p[k] }));
+  const toggleCoexisting = (k) => setCoexisting((p) => ({ ...p, [k]: !p[k] }));
+
+  // Evaluate classification
+  const pltNum = platelets ? Number(platelets) : null;
+  const hasSevere = Object.values(severe).some(Boolean);
+  const hasWarning = Object.values(warnings).some(Boolean) || (pltNum !== null && pltNum < 100);
+  const hasCoexisting = Object.values(coexisting).some(Boolean);
+  const probableCount = Object.values(symptoms).filter(Boolean).length;
+  const isProbable = hasFever === "1" && probableCount >= 2;
+
+  let group = "A";
+  let groupColor = "var(--risk-low-text, #16a34a)";
+  let groupBg = "rgba(22, 163, 74, 0.12)";
+  let groupBorder = "rgba(22, 163, 74, 0.3)";
+
+  if (hasSevere || (pltNum !== null && pltNum < 50)) {
+    group = "C";
+    groupColor = "var(--color-critical, #dc2626)";
+    groupBg = "rgba(220, 38, 38, 0.12)";
+    groupBorder = "rgba(220, 38, 38, 0.3)";
+  } else if (hasWarning || hasCoexisting) {
+    group = "B";
+    groupColor = "var(--risk-high-text, #ea580c)";
+    groupBg = "rgba(234, 88, 12, 0.12)";
+    groupBorder = "rgba(234, 88, 12, 0.3)";
+  }
+
+  const isCriticalPhase = feverDays >= 3 && feverDays <= 7;
+
+  // C12: isProbable was computed but never used, so a user with no fever
+  // and no symptoms still got a Group A dengue action plan. When the
+  // WHO probable-dengue criteria (fever + >= 2 symptoms) are not met and
+  // there are no warning/severe signs, show that instead of a dengue plan.
+  const notProbable = !isProbable && group === "A";
+
+  // Retest fix (bug 5): with blank defaults the page would otherwise
+  // show "does not meet probable-dengue criteria" before any input —
+  // still a verdict before the user answers. Show the classification
+  // only once the user has entered something.
+  const hasInput =
+    hasFever !== "" ||
+    feverDays !== "" ||
+    platelets !== "" ||
+    probableCount > 0 ||
+    hasWarning ||
+    hasSevere ||
+    hasCoexisting;
+
+  return (
+    <div className="container" style={{ paddingBottom: 60 }}>
+      <div className="page-header">
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span className="badge badge-high" style={{ background: "rgba(2, 132, 199, 0.15)", color: "#0284c7" }}>
+              WHO 2009 Clinical Aid
+            </span>
+          </div>
+          <h1 style={{ marginTop: 6 }}>{t.triage.title}</h1>
+          <p className="subtitle">{t.triage.subtitle}</p>
+        </div>
+      </div>
+
+      <div className="split-layout" style={{ marginTop: 20, alignItems: "flex-start" }}>
+        {/* Left column: Assessment form */}
+        <div className="card form-stack" style={{ flex: 1.2 }}>
+          {/* Step 1: Fever parameters */}
+          <div>
+            <h3 style={{ margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+              <Stethoscope size={18} color="var(--accent-primary)" />
+              {t.triage.feverSection}
+            </h3>
+            <div className="filter-row" style={{ gap: 12, flexWrap: "wrap" }}>
+              <div style={{ flex: 1, minWidth: 140 }}>
+                <label className="meta-label">{t.triage.hasFever}</label>
+                <select
+                  className="input-field"
+                  value={hasFever}
+                  onChange={(e) => setHasFever(e.target.value)}
+                  style={{ width: "100%", marginTop: 4 }}
+                >
+                  <option value="">{t.triage.selectFever}</option>
+                  <option value="1">{t.triage.yes}</option>
+                  <option value="0">{t.triage.no}</option>
+                </select>
+              </div>
+
+              <div style={{ flex: 1, minWidth: 140 }}>
+                <label className="meta-label">{t.triage.feverDuration}</label>
+                <input
+                  type="number"
+                  min="0"
+                  max="21"
+                  className="input-field"
+                  value={feverDays}
+                  onChange={(e) => setFeverDays(Math.max(0, parseInt(e.target.value) || 0))}
+                  style={{ width: "100%", marginTop: 4 }}
+                />
+              </div>
+
+              <div style={{ flex: 1.2, minWidth: 180 }}>
+                <label className="meta-label">{t.triage.plateletCount}</label>
+                <input
+                  type="number"
+                  placeholder={t.triage.plateletPlaceholder}
+                  className="input-field"
+                  value={platelets}
+                  onChange={(e) => setPlatelets(e.target.value)}
+                  style={{ width: "100%", marginTop: 4 }}
+                />
+              </div>
+            </div>
+
+            {isCriticalPhase && hasFever === "1" && (
+              <div style={{
+                marginTop: 10,
+                padding: "8px 12px",
+                borderRadius: 8,
+                background: "rgba(234, 88, 12, 0.12)",
+                border: "1px solid rgba(234, 88, 12, 0.3)",
+                fontSize: "0.82rem",
+                color: "var(--risk-high-text, #ea580c)",
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 6
+              }}>
+                <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <strong>{t.triage.criticalPhaseNote}:</strong> {t.triage.criticalPhaseDesc}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Step 2: Probable Symptoms */}
+          <div style={{ marginTop: 20 }}>
+            <h3 style={{ margin: "0 0 10px", fontSize: "0.95rem" }}>{t.triage.symptomsSection}</h3>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+              {Object.keys(symptoms).map((k) => (
+                <label key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.88rem", cursor: "pointer", padding: "6px 8px", background: symptoms[k] ? "var(--surface-hover, rgba(255,255,255,0.04))" : "transparent", borderRadius: 6 }}>
+                  <input
+                    type="checkbox"
+                    checked={symptoms[k]}
+                    onChange={() => toggleSymptom(k)}
+                  />
+                  <span>{t.triage.symptomList[k]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Step 3: Warning signs */}
+          <div style={{ marginTop: 20 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <h3 style={{ margin: 0, fontSize: "0.95rem", color: "var(--risk-high-text, #ea580c)", display: "flex", alignItems: "center", gap: 6 }}>
+                <AlertTriangle size={15} /> {t.triage.warningsSection}
+              </h3>
+              <span className="badge badge-high" style={{ fontSize: "0.72rem" }}>Hospital Observation</span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+              {Object.keys(warnings).map((k) => (
+                <label key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.88rem", cursor: "pointer", padding: "6px 8px", background: warnings[k] ? "rgba(234, 88, 12, 0.08)" : "transparent", borderRadius: 6 }}>
+                  <input
+                    type="checkbox"
+                    checked={warnings[k]}
+                    onChange={() => toggleWarning(k)}
+                  />
+                  <span>{t.triage.warningList[k]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Step 4: Severe signs */}
+          <div style={{ marginTop: 20 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <h3 style={{ margin: 0, fontSize: "0.95rem", color: "var(--color-critical, #dc2626)", display: "flex", alignItems: "center", gap: 6 }}>
+                <AlertOctagon size={15} /> {t.triage.severeSection}
+              </h3>
+              <span className="badge badge-critical" style={{ fontSize: "0.72rem" }}>Emergency Resuscitation</span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+              {Object.keys(severe).map((k) => (
+                <label key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.88rem", cursor: "pointer", padding: "6px 8px", background: severe[k] ? "rgba(220, 38, 38, 0.08)" : "transparent", borderRadius: 6 }}>
+                  <input
+                    type="checkbox"
+                    checked={severe[k]}
+                    onChange={() => toggleSevere(k)}
+                  />
+                  <span>{t.triage.severeList[k]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Step 5: Co-existing conditions */}
+          <div style={{ marginTop: 20 }}>
+            <h3 style={{ margin: "0 0 10px", fontSize: "0.95rem" }}>{t.triage.coexistingSection}</h3>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+              {Object.keys(coexisting).map((k) => (
+                <label key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.88rem", cursor: "pointer", padding: "6px 8px", background: coexisting[k] ? "var(--surface-hover, rgba(255,255,255,0.04))" : "transparent", borderRadius: 6 }}>
+                  <input
+                    type="checkbox"
+                    checked={coexisting[k]}
+                    onChange={() => toggleCoexisting(k)}
+                  />
+                  <span>{t.triage.coexistingList[k]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right column: Real-time Classification & Action Plan */}
+        <div style={{ flex: 0.9, position: "sticky", top: 80 }} className="form-stack">
+          <div className="card" style={{ background: groupBg, border: `1px solid ${groupBorder}` }}>
+            <span className="meta-label">{t.triage.classificationResult}</span>
+            {!hasInput ? (
+              <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
+                {t.triage.noInputPrompt}
+              </p>
+            ) : notProbable ? (
+              <>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+                  <span style={{ fontSize: "1.5rem", fontWeight: 800, color: groupColor }}>
+                    Does not meet probable-dengue criteria
+                  </span>
+                </div>
+                <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
+                  Probable dengue requires fever plus at least two of the listed symptoms
+                  (headache, eye pain, muscle/joint pain, rash, nausea). Based on the
+                  answers above, this assessment does not meet those criteria, so no
+                  dengue action plan applies. Monitor for fever or new symptoms and
+                  seek medical advice if they develop.
+                </p>
+              </>
+            ) : (
+              <>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+                  <span style={{ fontSize: "1.75rem", fontWeight: 800, color: groupColor }}>
+                    Group {group}
+                  </span>
+                  <span style={{ fontSize: "1rem", fontWeight: 700, color: groupColor }}>
+                    — {t.triage.groups[group].title}
+                  </span>
+                </div>
+
+                <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
+                  {t.triage.groups[group].action}
+                </p>
+
+                <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+                  <strong style={{ fontSize: "0.85rem", display: "block", marginBottom: 6 }}>
+                    {t.triage.clinicalActionPlan}:
+                  </strong>
+                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: "0.84rem", lineHeight: 1.6 }}>
+                    {t.triage.groups[group].steps.map((s, idx) => (
+                      <li key={idx}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
+
+            {/* Crucial medication warning */}
+            <div style={{
+              marginTop: 16,
+              padding: "10px 12px",
+              borderRadius: 8,
+              background: "rgba(0,0,0,0.25)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              fontSize: "0.8rem",
+              lineHeight: 1.45,
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 6
+            }}>
+              <Ban size={15} style={{ color: "var(--color-critical, #dc2626)", flexShrink: 0, marginTop: 2 }} />
+              <div>
+                <strong style={{ color: "var(--color-critical, #dc2626)" }}>{t.triage.nsaidWarningTitle}:</strong>{" "}
+                {t.triage.nsaidWarningText}
+              </div>
+            </div>
+          </div>
+
+          {/* Bangladesh Emergency Hotlines */}
+          <div className="card">
+            <h3 style={{ margin: "0 0 10px", fontSize: "0.95rem", display: "flex", alignItems: "center", gap: 6 }}>
+              <PhoneCall size={16} color="var(--accent-primary)" />
+              {t.triage.emergencyHotlinesTitle}
+            </h3>
+            <div style={{ display: "grid", gap: 8, fontSize: "0.85rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid var(--border-subtle)" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><PhoneCall size={13} /> {t.triage.nationalEmergency}</span>
+                <strong className="mono" style={{ color: "var(--accent-primary)" }}>999</strong>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid var(--border-subtle)" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Activity size={13} /> {t.triage.shasthyaBatayan}</span>
+                <strong className="mono" style={{ color: "var(--accent-primary)" }}>16263</strong>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid var(--border-subtle)" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Stethoscope size={13} /> {t.triage.iedcrHotline}</span>
+                <strong className="mono" style={{ color: "var(--accent-primary)" }}>10655</strong>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Phone size={13} /> {t.triage.dghsHotline}</span>
+                <strong className="mono" style={{ color: "var(--accent-primary)" }}>01759-114488</strong>
+              </div>
+            </div>
+          </div>
+
+          {/* Disclaimer */}
+          <div className="meta-label" style={{ fontSize: "0.75rem", lineHeight: 1.4 }}>
+            {t.triage.disclaimer}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -50,14 +50,19 @@ export default function ProfilePage() {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
+    apiRequest("/api/districts")
+      .then((distData) => {
+        const list = (distData.districts || []).slice().sort((a, b) => a.name_en.localeCompare(b.name_en));
+        setDistricts(list);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     if (!token) return;
 
-    Promise.all([
-      apiRequest("/api/districts/risk"),
-      apiRequest("/api/auth/me", { token }),
-    ])
-      .then(([distData, meData]) => {
-        setDistricts(distData.districts || []);
+    apiRequest("/api/auth/me", { token })
+      .then((meData) => {
         if (meData) {
           setDisplayName(meData.display_name || "");
           setRole(meData.role || "citizen");

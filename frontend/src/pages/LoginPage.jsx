@@ -107,6 +107,11 @@ export default function LoginPage() {
             {t.auth.registerLink}
           </Link>
         </p>
+        <p className="auth02-foot" style={{ marginTop: 8 }}>
+          <Link className="auth02-link" to="/summary">
+            View Public District Risk &amp; Report Summary →
+          </Link>
+        </p>
       </section>
     </div>
   );

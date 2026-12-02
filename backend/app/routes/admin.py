@@ -149,7 +149,7 @@ def trigger_ingest():
         return jsonify({"success": True, "summary": summary}), 200
     except Exception as exc:
         logger.exception("Manual ingestion failed: %s", exc)
-        return jsonify({"error": f"Ingestion error: {str(exc)}"}), 500
+        return jsonify({"error": "Manual ingestion failed. Check server logs for details."}), 500
 
 
 @admin_bp.route("/api/admin/dispatch-alerts", methods=["POST"])
@@ -162,7 +162,7 @@ def trigger_alert_dispatch():
         return jsonify({"success": True, "stats": stats}), 200
     except Exception as exc:
         logger.exception("Manual alert dispatch failed: %s", exc)
-        return jsonify({"error": f"Alert dispatch error: {str(exc)}"}), 500
+        return jsonify({"error": "Alert dispatch failed. Check server logs for details."}), 500
 
 
 @admin_bp.route("/api/admin/alert-recipients-preview", methods=["GET"])
@@ -178,7 +178,7 @@ def alert_recipients_preview():
         return jsonify({"success": True, "preview": preview}), 200
     except Exception as exc:
         logger.exception("Recipients preview failed: %s", exc)
-        return jsonify({"error": str(exc)}), 500
+        return jsonify({"error": "Failed to preview alert recipients."}), 500
 
 
 @admin_bp.route("/api/admin/dispatch-custom-alert", methods=["POST"])
@@ -211,5 +211,5 @@ def trigger_custom_alert_dispatch():
         return jsonify({"success": True, "stats": stats}), 200
     except Exception as exc:
         logger.exception("Manual custom alert dispatch failed: %s", exc)
-        return jsonify({"error": f"Custom alert dispatch error: {str(exc)}"}), 500
+        return jsonify({"error": "Custom alert dispatch failed. Check server logs for details."}), 500
 

@@ -1,1 +1,234 @@
-IiIiRGlzdHJpY3RzLCBlbnZpcm9ubWVudGFsIHN1aXRhYmlsaXR5IHJpc2ssIGFuZCBoaXN0b3JpY2FsIHdlYXRoZXIgcm91dGVzLiIiIgoKaW1wb3J0IHV1aWQKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWVkZWx0YQpmcm9tIHpvbmVpbmZvIGltcG9ydCBab25lSW5mbwpmcm9tIGZsYXNrIGltcG9ydCBCbHVlcHJpbnQsIGpzb25pZnksIHJlcXVlc3QKZnJvbSBhcHAuY29uZmlnIGltcG9ydCBDb25maWcKZnJvbSBhcHAuZGIgaW1wb3J0IGdldF9zZXJ2aWNlX2NsaWVudApmcm9tIGFwcC5yaXNrX3Njb3JlcyBpbXBvcnQgZ2V0X2xhdGVzdF9yaXNrX2J5X2Rpc3RyaWN0CgoKZGVmIF9pc192YWxpZF91dWlkKHZhbHVlOiBzdHIpIC0+IGJvb2w6CiAgICAiIiJUcnVlIGlmIHZhbHVlIHBhcnNlcyBhcyBhIFVVSUQgKGRpc3RyaWN0IGlkcyBhcmUgVVVJRHMpLiIiIgogICAgdHJ5OgogICAgICAgIHV1aWQuVVVJRChzdHIodmFsdWUpKQogICAgICAgIHJldHVybiBUcnVlCiAgICBleGNlcHQgKFZhbHVlRXJyb3IsIFR5cGVFcnJvcik6CiAgICAgICAgcmV0dXJuIEZhbHNlCgpkaXN0cmljdHNfYnAgPSBCbHVlcHJpbnQoImRpc3RyaWN0cyIsIF9fbmFtZV9fKQpESEFLQV9UWiA9IFpvbmVJbmZvKCJBc2lhL0RoYWthIikKCgpAZGlzdHJpY3RzX2JwLnJvdXRlKCIvYXBpL2Rpc3RyaWN0cyIsIG1ldGhvZHM9WyJHRVQiXSkKZGVmIGxpc3RfZGlzdHJpY3RzKCk6CiAgICBzdmMgPSBnZXRfc2VydmljZV9jbGllbnQoKQogICAgZGl2aXNpb24gPSByZXF1ZXN0LmFyZ3MuZ2V0KCJkaXZpc2lvbiIsICIiKS5zdHJpcCgpCiAgICBxdWVyeSA9IHN2Yy50YWJsZSgiZGlzdHJpY3RzIikuc2VsZWN0KAogICAgICAgICJpZCwgZGlzdHJpY3RfY29kZSwgbmFtZV9lbiwgbmFtZV9ibiwgZGl2aXNpb24sIGNlbnRyb2lkX2xhdCwgY2VudHJvaWRfbG9uLCBhcmVhX3NxX2ttIgogICAgKS5vcmRlcigibmFtZV9lbiIpCiAgICBpZiBkaXZpc2lvbjoKICAgICAgICBxdWVyeSA9IHF1ZXJ5LmVxKCJkaXZpc2lvbiIsIGRpdmlzaW9uKQogICAgcmVzID0gcXVlcnkuZXhlY3V0ZSgpCiAgICByZXR1cm4ganNvbmlmeSh7ImRpc3RyaWN0cyI6IHJlcy5kYXRhLCAiY291bnQiOiBsZW4ocmVzLmRhdGEpfSksIDIwMAoKCkBkaXN0cmljdHNfYnAucm91dGUoIi9hcGkvZGlzdHJpY3RzL3Jpc2siLCBtZXRob2RzPVsiR0VUIl0pCmRlZiBsaXN0X2Rpc3RyaWN0c19yaXNrKCk6CiAgICBzdmMgPSBnZXRfc2VydmljZV9jbGllbnQoKQogICAgZGlzdHJpY3RzID0gKAogICAgICAgIHN2Yy50YWJsZSgiZGlzdHJpY3RzIikKICAgICAgICAuc2VsZWN0KCJpZCwgZGlzdHJpY3RfY29kZSwgbmFtZV9lbiwgbmFtZV9ibiwgZGl2aXNpb24sIGNlbnRyb2lkX2xhdCwgY2VudHJvaWRfbG9uLCBhcmVhX3NxX2ttIikKICAgICAgICAub3JkZXIoIm5hbWVfZW4iKQogICAgICAgIC5leGVjdXRlKCkKICAgICAgICAuZGF0YQogICAgKQoKICAgICMgTGF0ZXN0IHJpc2sgc2NvcmUgcGVyIGRpc3RyaWN0LiBDMTM6IHByZXZpb3VzbHkgdGhpcyBmZXRjaGVkIG9ubHkKICAgICMgdGhlIG5ld2VzdCAyMDAgcm93cyBhbmQgZGUtZHVwbGljYXRlZCwgc28gYW55IGRpc3RyaWN0IHdob3NlIGxhdGVzdAogICAgIyBzY29yZSB3YXMgb2xkZXIgdGhhbiB0aGUgbmV3ZXN0IDIwMCByb3dzIHNob3dlZCBhcyAiTk8gREFUQSIuCiAgICAjIGdldF9sYXRlc3Rfcmlza19ieV9kaXN0cmljdCBwYWdpbmF0ZXMgdW50aWwgZXZlcnkgZGlzdHJpY3QgaGFzIGEgcm93LgogICAgbGF0ZXN0X3Jpc2sgPSBnZXRfbGF0ZXN0X3Jpc2tfYnlfZGlzdHJpY3Qoc3ZjKQoKICAgICMgQ291bnQgYWN0aXZlIGFwcHJvdmVkIHJlcG9ydHMgcGVyIGRpc3RyaWN0CiAgICByZXBvcnRzID0gKAogICAgICAgIHN2Yy50YWJsZSgiY3Jvd2RfcmVwb3J0cyIpCiAgICAgICAgLnNlbGVjdCgiZGlzdHJpY3RfaWQsIHJlcG9ydF90eXBlIikKICAgICAgICAuZXEoInN0YXR1cyIsICJBUFBST1ZFRCIpCiAgICAgICAgLmV4ZWN1dGUoKQogICAgICAgIC5kYXRhCiAgICApCiAgICByZXBvcnRfY291bnRzOiBkaWN0W3N0ciwgaW50XSA9IHt9CiAgICBmb3IgcmVwIGluIHJlcG9ydHM6CiAgICAgICAgZGlkID0gcmVwWyJkaXN0cmljdF9pZCJdCiAgICAgICAgcmVwb3J0X2NvdW50c1tkaWRdID0gcmVwb3J0X2NvdW50cy5nZXQoZGlkLCAwKSArIDEKCiAgICBpdGVtcyA9IFtdCiAgICBzdW1tYXJ5ID0geyJMT1ciOiAwLCAiTU9ERVJBVEUiOiAwLCAiSElHSCI6IDAsICJDUklUSUNBTCI6IDAsICJOTyBEQVRBIjogMH0KICAgIGZvciBkIGluIGRpc3RyaWN0czoKICAgICAgICByayA9IGxhdGVzdF9yaXNrLmdldChkWyJpZCJdKQogICAgICAgIGxldmVsID0gcmtbInJpc2tfbGV2ZWwiXSBpZiByayBlbHNlICJOTyBEQVRBIgogICAgICAgIHN1bW1hcnlbbGV2ZWxdID0gc3VtbWFyeS5nZXQobGV2ZWwsIDApICsgMQogICAgICAgIGl0ZW1zLmFwcGVuZCh7CiAgICAgICAgICAgICoqZCwKICAgICAgICAgICAgImVudmlyb25tZW50YWxfc2NvcmUiOiBya1siZW52aXJvbm1lbnRhbF9zY29yZSJdIGlmIHJrIGVsc2UgTm9uZSwKICAgICAgICAgICAgImNvbW11bml0eV9zaWduYWxfc2NvcmUiOiBya1siY29tbXVuaXR5X3NpZ25hbF9zY29yZSJdIGlmIHJrIGVsc2UgMCwKICAgICAgICAgICAgInJpc2tfbGV2ZWwiOiBsZXZlbCwKICAgICAgICAgICAgInNjb3JlX2RhdGUiOiBya1sic2NvcmVfZGF0ZSJdIGlmIHJrIGVsc2UgTm9uZSwKICAgICAgICAgICAgInNjb3JlX2V4cGxhbmF0aW9uIjogcmtbInNjb3JlX2V4cGxhbmF0aW9uIl0gaWYgcmsgZWxzZSB7InN0YXR1cyI6ICJOTyBEQVRBIn0sCiAgICAgICAgICAgICJhcHByb3ZlZF9yZXBvcnRzX2NvdW50IjogcmVwb3J0X2NvdW50cy5nZXQoZFsiaWQiXSwgMCksCiAgICAgICAgfSkKCiAgICByZXR1cm4ganNvbmlmeSh7CiAgICAgICAgImRpc3RyaWN0cyI6IGl0ZW1zLAogICAgICAgICJ0b3RhbF9kaXN0cmljdHMiOiBsZW4oaXRlbXMpLAogICAgICAgICJzdW1tYXJ5Ijogc3VtbWFyeSwKICAgICAgICAibW9kZWxfdmVyc2lvbiI6IENvbmZpZy5NT0RFTF9WRVJTSU9OLAogICAgfSksIDIwMAoKCkBkaXN0cmljdHNfYnAucm91dGUoIi9hcGkvZGlzdHJpY3RzLzxkaXN0cmljdF9pZD4iLCBtZXRob2RzPVsiR0VUIl0pCmRlZiBnZXRfZGlzdHJpY3RfZGV0YWlsKGRpc3RyaWN0X2lkOiBzdHIpOgogICAgIyBDNDogYSBub24tVVVJRCBpZCAoZS5nLiAiZGhha2EiKSBtYWRlIFBvc3RnUkVTVCByYWlzZSBvbiB0aGUgVVVJRAogICAgIyBjb2x1bW4gYW5kIEZsYXNrIHJldHVybmVkIDUwMC4gVW5rbm93bi9ub24tVVVJRCBpZHMgYXJlIDQwNC4KICAgIGlmIG5vdCBfaXNfdmFsaWRfdXVpZChkaXN0cmljdF9pZCk6CiAgICAgICAgcmV0dXJuIGpzb25pZnkoeyJlcnJvciI6ICJEaXN0cmljdCBub3QgZm91bmQifSksIDQwNAogICAgc3ZjID0gZ2V0X3NlcnZpY2VfY2xpZW50KCkKICAgIGRfcmVzID0gKAogICAgICAgIHN2Yy50YWJsZSgiZGlzdHJpY3RzIikKICAgICAgICAuc2VsZWN0KCJpZCwgZGlzdHJpY3RfY29kZSwgbmFtZV9lbiwgbmFtZV9ibiwgZGl2aXNpb24sIGNlbnRyb2lkX2xhdCwgY2VudHJvaWRfbG9uLCBhcmVhX3NxX2ttIikKICAgICAgICAuZXEoImlkIiwgZGlzdHJpY3RfaWQpCiAgICAgICAgLm1heWJlX3NpbmdsZSgpCiAgICAgICAgLmV4ZWN1dGUoKQogICAgKQogICAgaWYgbm90IGRfcmVzIG9yIG5vdCBkX3Jlcy5kYXRhOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiRGlzdHJpY3Qgbm90IGZvdW5kIn0pLCA0MDQKCiAgICByaXNrX3JlcyA9ICgKICAgICAgICBzdmMudGFibGUoImRhaWx5X3Jpc2tfc2NvcmVzIikKICAgICAgICAuc2VsZWN0KCIqIikKICAgICAgICAuZXEoImRpc3RyaWN0X2lkIiwgZGlzdHJpY3RfaWQpCiAgICAgICAgLm9yZGVyKCJzY29yZV9kYXRlIiwgZGVzYz1UcnVlKQogICAgICAgIC5saW1pdCgxKQogICAgICAgIC5leGVjdXRlKCkKICAgICkKICAgIHdlYXRoZXJfcmVzID0gKAogICAgICAgIHN2Yy50YWJsZSgiZGFpbHlfd2VhdGhlcl9tZXRyaWNzIikKICAgICAgICAuc2VsZWN0KCJyZWNvcmRlZF9kYXRlLCBvYnNlcnZhdGlvbl90eXBlLCB0ZW1wX21lYW4sIHRlbXBfbWF4LCB0ZW1wX21pbiwgaHVtaWRpdHlfbWVhbiwgcmFpbmZhbGxfbW0sIHdpbmRfc3BlZWQsIHNvaWxfbW9pc3R1cmUiKQogICAgICAgIC5lcSgiZGlzdHJpY3RfaWQiLCBkaXN0cmljdF9pZCkKICAgICAgICAub3JkZXIoInJlY29yZGVkX2RhdGUiLCBkZXNjPVRydWUpCiAgICAgICAgLmxpbWl0KDEpCiAgICAgICAgLmV4ZWN1dGUoKQogICAgKQogICAgYXFfcmVzID0gKAogICAgICAgIHN2Yy50YWJsZSgiYWlyX3F1YWxpdHlfbWV0cmljcyIpCiAgICAgICAgLnNlbGVjdCgicmVjb3JkZWRfZGF0ZSwgcG0yXzUsIHBtMTAsIGV1cm9wZWFuX2FxaSwgdXNfYXFpIikKICAgICAgICAuZXEoImRpc3RyaWN0X2lkIiwgZGlzdHJpY3RfaWQpCiAgICAgICAgLm9yZGVyKCJyZWNvcmRlZF9kYXRlIiwgZGVzYz1UcnVlKQogICAgICAgIC5saW1pdCgxKQogICAgICAgIC5leGVjdXRlKCkKICAgICkKICAgIHJlcG9ydHNfcmVzID0gKAogICAgICAgIHN2Yy50YWJsZSgiY3Jvd2RfcmVwb3J0cyIpCiAgICAgICAgLnNlbGVjdCgiaWQsIHJlcG9ydF90eXBlLCBnZW5lcmFsaXplZF9sYXQsIGdlbmVyYWxpemVkX2xvbiwgZGVzY3JpcHRpb24sIHN0YXR1cywgaXNfcmFpbl9ldmVudCwgY29uZ2VzdGlvbl9sZXZlbCwgcHJpb3JpdHksIGNyZWF0ZWRfYXQsIGV4cGlyZXNfYXQiKQogICAgICAgIC5lcSgiZGlzdHJpY3RfaWQiLCBkaXN0cmljdF9pZCkKICAgICAgICAuZXEoInN0YXR1cyIsICJBUFBST1ZFRCIpCiAgICAgICAgLm9yZGVyKCJjcmVhdGVkX2F0IiwgZGVzYz1UcnVlKQogICAgICAgIC5saW1pdCgyMCkKICAgICAgICAuZXhlY3V0ZSgpCiAgICApCgogICAgcmV0dXJuIGpzb25pZnkoewogICAgICAgICJkaXN0cmljdCI6IGRfcmVzLmRhdGEsCiAgICAgICAgImxhdGVzdF9yaXNrIjogcmlza19yZXMuZGF0YVswXSBpZiByaXNrX3Jlcy5kYXRhIGVsc2UgTm9uZSwKICAgICAgICAibGF0ZXN0X3dlYXRoZXIiOiB3ZWF0aGVyX3Jlcy5kYXRhWzBdIGlmIHdlYXRoZXJfcmVzLmRhdGEgZWxzZSBOb25lLAogICAgICAgICJsYXRlc3RfYWlyX3F1YWxpdHkiOiBhcV9yZXMuZGF0YVswXSBpZiBhcV9yZXMuZGF0YSBlbHNlIE5vbmUsCiAgICAgICAgImFwcHJvdmVkX3JlcG9ydHMiOiByZXBvcnRzX3Jlcy5kYXRhLAogICAgfSksIDIwMAoKCmRlZiBfZGVkdXBlX3dlYXRoZXJfYnlfZGF0ZShyb3dzOiBsaXN0W2RpY3RdKSAtPiBsaXN0W2RpY3RdOgogICAgIiIiQ29sbGFwc2Ugd2VhdGhlciByb3dzIHRvIG9uZSBwZXIgcmVjb3JkZWRfZGF0ZS4KCiAgICBSZXRlc3QgZml4IChidWcgNCk6IHRoZSBzYW1lIGRhdGUgY2FuIGFwcGVhciB0d2ljZSDigJQgb25jZSBhcyBhCiAgICAncmVhbmFseXNpcycgcm93IGFuZCBvbmNlIGFzIHRoZSAnY3VycmVudCcgb2JzZXJ2YXRpb24g4oCUIHNvIGNoYXJ0cwogICAgcGxvdHRlZCBkdXBsaWNhdGUgeC12YWx1ZXMgYW5kIHRoZSB2aXNpYmxlIHNwYW4gbG9va2VkIHNob3J0ZXIgdGhhbgogICAgdGhlIGRhdGEuIFByZWZlciB0aGUgJ2N1cnJlbnQnIG9ic2VydmF0aW9uIHdoZW4gYm90aCBleGlzdC4KICAgICIiIgogICAgYmVzdDogZGljdFtzdHIsIGRpY3RdID0ge30KICAgIGZvciByb3cgaW4gcm93cyBvciBbXToKICAgICAgICBkYXRlID0gcm93LmdldCgicmVjb3JkZWRfZGF0ZSIpCiAgICAgICAgaWYgbm90IGRhdGU6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgZXhpc3RpbmcgPSBiZXN0LmdldChkYXRlKQogICAgICAgIGlmIGV4aXN0aW5nIGlzIE5vbmUgb3Igcm93LmdldCgib2JzZXJ2YXRpb25fdHlwZSIpID09ICJjdXJyZW50IjoKICAgICAgICAgICAgYmVzdFtkYXRlXSA9IHJvdwogICAgcmV0dXJuIFtiZXN0W2RhdGVdIGZvciBkYXRlIGluIHNvcnRlZChiZXN0KV0KCgpAZGlzdHJpY3RzX2JwLnJvdXRlKCIvYXBpL2Rpc3RyaWN0cy88ZGlzdHJpY3RfaWQ+L2hpc3RvcnkiLCBtZXRob2RzPVsiR0VUIl0pCmRlZiBnZXRfZGlzdHJpY3RfaGlzdG9yeShkaXN0cmljdF9pZDogc3RyKToKICAgIGlmIG5vdCBfaXNfdmFsaWRfdXVpZChkaXN0cmljdF9pZCk6CiAgICAgICAgcmV0dXJuIGpzb25pZnkoeyJlcnJvciI6ICJEaXN0cmljdCBub3QgZm91bmQifSksIDQwNAogICAgc3ZjID0gZ2V0X3NlcnZpY2VfY2xpZW50KCkKICAgIGRfcmVzID0gc3ZjLnRhYmxlKCJkaXN0cmljdHMiKS5zZWxlY3QoImlkLCBuYW1lX2VuIikuZXEoImlkIiwgZGlzdHJpY3RfaWQpLm1heWJlX3NpbmdsZSgpLmV4ZWN1dGUoKQogICAgaWYgbm90IGRfcmVzIG9yIG5vdCBkX3Jlcy5kYXRhOgogICAgICAgIHJldHVybiBqc29uaWZ5KHsiZXJyb3IiOiAiRGlzdHJpY3Qgbm90IGZvdW5kIn0pLCA0MDQKCiAgICB0cnk6CiAgICAgICAgZGF5cyA9IGludChyZXF1ZXN0LmFyZ3MuZ2V0KCJkYXlzIiwgIjMwIikpCiAgICBleGNlcHQgVmFsdWVFcnJvcjoKICAgICAgICBkYXlzID0gMzAKICAgIGRheXMgPSBtYXgoNywgbWluKDE4MCwgZGF5cykpCiAgICBzaW5jZSA9IChkYXRldGltZS5ub3coREhBS0FfVFopLmRhdGUoKSAtIHRpbWVkZWx0YShkYXlzPWRheXMpKS5pc29mb3JtYXQoKQoKICAgIHdlYXRoZXIgPSAoCiAgICAgICAgc3ZjLnRhYmxlKCJkYWlseV93ZWF0aGVyX21ldHJpY3MiKQogICAgICAgIC5zZWxlY3QoInJlY29yZGVkX2RhdGUsIG9ic2VydmF0aW9uX3R5cGUsIHRlbXBfbWVhbiwgdGVtcF9tYXgsIHRlbXBfbWluLCBodW1pZGl0eV9tZWFuLCByYWluZmFsbF9tbSwgd2luZF9zcGVlZCwgc29pbF9tb2lzdHVyZSIpCiAgICAgICAgLmVxKCJkaXN0cmljdF9pZCIsIGRpc3RyaWN0X2lkKQogICAgICAgIC5ndGUoInJlY29yZGVkX2RhdGUiLCBzaW5jZSkKICAgICAgICAub3JkZXIoInJlY29yZGVkX2RhdGUiLCBkZXNjPUZhbHNlKQogICAgICAgIC5leGVjdXRlKCkKICAgICAgICAuZGF0YQogICAgKQogICAgIyBSZXRlc3QgZml4IChidWcgNCk6IG9uZSByb3cgcGVyIGRhdGUsICdjdXJyZW50JyB3aW5zIG92ZXIgJ3JlYW5hbHlzaXMnLgogICAgd2VhdGhlciA9IF9kZWR1cGVfd2VhdGhlcl9ieV9kYXRlKHdlYXRoZXIpCiAgICBhcSA9ICgKICAgICAgICBzdmMudGFibGUoImFpcl9xdWFsaXR5X21ldHJpY3MiKQogICAgICAgIC5zZWxlY3QoInJlY29yZGVkX2RhdGUsIHBtMl81LCBwbTEwLCBldXJvcGVhbl9hcWksIHVzX2FxaSIpCiAgICAgICAgLmVxKCJkaXN0cmljdF9pZCIsIGRpc3RyaWN0X2lkKQogICAgICAgIC5ndGUoInJlY29yZGVkX2RhdGUiLCBzaW5jZSkKICAgICAgICAub3JkZXIoInJlY29yZGVkX2RhdGUiLCBkZXNjPUZhbHNlKQogICAgICAgIC5leGVjdXRlKCkKICAgICAgICAuZGF0YQogICAgKQogICAgcmlzayA9ICgKICAgICAgICBzdmMudGFibGUoImRhaWx5X3Jpc2tfc2NvcmVzIikKICAgICAgICAuc2VsZWN0KCJzY29yZV9kYXRlLCBlbnZpcm9ubWVudGFsX3Njb3JlLCBjb21tdW5pdHlfc2lnbmFsX3Njb3JlLCByaXNrX2xldmVsIikKICAgICAgICAuZXEoImRpc3RyaWN0X2lkIiwgZGlzdHJpY3RfaWQpCiAgICAgICAgLmd0ZSgic2NvcmVfZGF0ZSIsIHNpbmNlKQogICAgICAgIC5vcmRlcigic2NvcmVfZGF0ZSIsIGRlc2M9RmFsc2UpCiAgICAgICAgLmV4ZWN1dGUoKQogICAgICAgIC5kYXRhCiAgICApCgogICAgZGVmIF9zcGFuKHJvd3MsIGtleSk6CiAgICAgICAgZGF0ZXMgPSBbci5nZXQoa2V5KSBmb3IgciBpbiAocm93cyBvciBbXSkgaWYgci5nZXQoa2V5KV0KICAgICAgICByZXR1cm4geyJmaXJzdCI6IG1pbihkYXRlcyksICJsYXN0IjogbWF4KGRhdGVzKSwgImRheXMiOiBsZW4oZGF0ZXMpfSBpZiBkYXRlcyBlbHNlIE5vbmUKCiAgICByZXR1cm4ganNvbmlmeSh7CiAgICAgICAgImRpc3RyaWN0IjogZF9yZXMuZGF0YSwKICAgICAgICAiZGF5cyI6IGRheXMsCiAgICAgICAgIndlYXRoZXJfaGlzdG9yeSI6IHdlYXRoZXIsCiAgICAgICAgImFpcl9xdWFsaXR5X2hpc3RvcnkiOiBhcSwKICAgICAgICAicmlza19oaXN0b3J5IjogcmlzaywKICAgICAgICAjIFJldGVzdCBmaXggKGJ1ZyA0KTogdGVsbCB0aGUgZnJvbnRlbmQgdGhlIGFjdHVhbCBjb3ZlcmFnZSwgc28gYQogICAgICAgICMgMzAvOTAtZGF5IHJlcXVlc3Qgb3ZlciBzcGFyc2UgZGF0YSAocmlzayBzY29yZXMgZXhpc3Qgb25seSBmb3IKICAgICAgICAjIHRoZSBkYXlzIGluZ2VzdGlvbiByYW4pIG5ldmVyIHNpbGVudGx5IHJlYWRzIGFzIGEgZnVsbCByYW5nZS4KICAgICAgICAiY292ZXJhZ2UiOiB7CiAgICAgICAgICAgICJ3ZWF0aGVyIjogX3NwYW4od2VhdGhlciwgInJlY29yZGVkX2RhdGUiKSwKICAgICAgICAgICAgImFpcl9xdWFsaXR5IjogX3NwYW4oYXEsICJyZWNvcmRlZF9kYXRlIiksCiAgICAgICAgICAgICJyaXNrIjogX3NwYW4ocmlzaywgInNjb3JlX2RhdGUiKSwKICAgICAgICB9LAogICAgfSksIDIwMAo=
+"""Districts, environmental suitability risk, and historical weather routes."""
+
+import uuid
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+from flask import Blueprint, jsonify, request
+from app.config import Config
+from app.db import get_service_client
+from app.risk_scores import get_latest_risk_by_district
+
+
+def _is_valid_uuid(value: str) -> bool:
+    """True if value parses as a UUID (district ids are UUIDs)."""
+    try:
+        uuid.UUID(str(value))
+        return True
+    except (ValueError, TypeError):
+        return False
+
+districts_bp = Blueprint("districts", __name__)
+DHAKA_TZ = ZoneInfo("Asia/Dhaka")
+
+
+@districts_bp.route("/api/districts", methods=["GET"])
+def list_districts():
+    svc = get_service_client()
+    division = request.args.get("division", "").strip()
+    query = svc.table("districts").select(
+        "id, district_code, name_en, name_bn, division, centroid_lat, centroid_lon, area_sq_km"
+    ).order("name_en")
+    if division:
+        query = query.eq("division", division)
+    res = query.execute()
+    return jsonify({"districts": res.data, "count": len(res.data)}), 200
+
+
+@districts_bp.route("/api/districts/risk", methods=["GET"])
+def list_districts_risk():
+    svc = get_service_client()
+    districts = (
+        svc.table("districts")
+        .select("id, district_code, name_en, name_bn, division, centroid_lat, centroid_lon, area_sq_km")
+        .order("name_en")
+        .execute()
+        .data
+    )
+
+    # Latest risk score per district. C13: previously this fetched only
+    # the newest 200 rows and de-duplicated, so any district whose latest
+    # score was older than the newest 200 rows showed as "NO DATA".
+    # get_latest_risk_by_district paginates until every district has a row.
+    latest_risk = get_latest_risk_by_district(svc)
+
+    # Count active approved reports per district
+    reports = (
+        svc.table("crowd_reports")
+        .select("district_id, report_type")
+        .eq("status", "APPROVED")
+        .execute()
+        .data
+    )
+    report_counts: dict[str, int] = {}
+    for rep in reports:
+        did = rep["district_id"]
+        report_counts[did] = report_counts.get(did, 0) + 1
+
+    items = []
+    summary = {"LOW": 0, "MODERATE": 0, "HIGH": 0, "CRITICAL": 0, "NO DATA": 0}
+    for d in districts:
+        rk = latest_risk.get(d["id"])
+        level = rk["risk_level"] if rk else "NO DATA"
+        summary[level] = summary.get(level, 0) + 1
+        items.append({
+            **d,
+            "environmental_score": rk["environmental_score"] if rk else None,
+            "community_signal_score": rk["community_signal_score"] if rk else 0,
+            "risk_level": level,
+            "score_date": rk["score_date"] if rk else None,
+            "score_explanation": rk["score_explanation"] if rk else {"status": "NO DATA"},
+            "approved_reports_count": report_counts.get(d["id"], 0),
+        })
+
+    return jsonify({
+        "districts": items,
+        "total_districts": len(items),
+        "summary": summary,
+        "model_version": Config.MODEL_VERSION,
+    }), 200
+
+
+@districts_bp.route("/api/districts/<district_id>", methods=["GET"])
+def get_district_detail(district_id: str):
+    # C4: a non-UUID id (e.g. "dhaka") made PostgREST raise on the UUID
+    # column and Flask returned 500. Unknown/non-UUID ids are 404.
+    if not _is_valid_uuid(district_id):
+        return jsonify({"error": "District not found"}), 404
+    svc = get_service_client()
+    d_res = (
+        svc.table("districts")
+        .select("id, district_code, name_en, name_bn, division, centroid_lat, centroid_lon, area_sq_km")
+        .eq("id", district_id)
+        .maybe_single()
+        .execute()
+    )
+    if not d_res or not d_res.data:
+        return jsonify({"error": "District not found"}), 404
+
+    risk_res = (
+        svc.table("daily_risk_scores")
+        .select("*")
+        .eq("district_id", district_id)
+        .order("score_date", desc=True)
+        .limit(1)
+        .execute()
+    )
+    weather_res = (
+        svc.table("daily_weather_metrics")
+        .select("recorded_date, observation_type, temp_mean, temp_max, temp_min, humidity_mean, rainfall_mm, wind_speed, soil_moisture")
+        .eq("district_id", district_id)
+        .order("recorded_date", desc=True)
+        .limit(1)
+        .execute()
+    )
+    aq_res = (
+        svc.table("air_quality_metrics")
+        .select("recorded_date, pm2_5, pm10, european_aqi, us_aqi")
+        .eq("district_id", district_id)
+        .order("recorded_date", desc=True)
+        .limit(1)
+        .execute()
+    )
+    reports_res = (
+        svc.table("crowd_reports")
+        .select("id, report_type, generalized_lat, generalized_lon, description, status, is_rain_event, congestion_level, priority, created_at, expires_at")
+        .eq("district_id", district_id)
+        .eq("status", "APPROVED")
+        .order("created_at", desc=True)
+        .limit(20)
+        .execute()
+    )
+
+    return jsonify({
+        "district": d_res.data,
+        "latest_risk": risk_res.data[0] if risk_res.data else None,
+        "latest_weather": weather_res.data[0] if weather_res.data else None,
+        "latest_air_quality": aq_res.data[0] if aq_res.data else None,
+        "approved_reports": reports_res.data,
+    }), 200
+
+
+def _dedupe_weather_by_date(rows: list[dict]) -> list[dict]:
+    """Collapse weather rows to one per recorded_date.
+
+    Retest fix (bug 4): the same date can appear twice — once as a
+    'reanalysis' row and once as the 'current' observation — so charts
+    plotted duplicate x-values and the visible span looked shorter than
+    the data. Prefer the 'current' observation when both exist.
+    """
+    best: dict[str, dict] = {}
+    for row in rows or []:
+        date = row.get("recorded_date")
+        if not date:
+            continue
+        existing = best.get(date)
+        if existing is None or row.get("observation_type") == "current":
+            best[date] = row
+    return [best[date] for date in sorted(best)]
+
+
+@districts_bp.route("/api/districts/<district_id>/history", methods=["GET"])
+def get_district_history(district_id: str):
+    if not _is_valid_uuid(district_id):
+        return jsonify({"error": "District not found"}), 404
+    svc = get_service_client()
+    d_res = svc.table("districts").select("id, name_en").eq("id", district_id).maybe_single().execute()
+    if not d_res or not d_res.data:
+        return jsonify({"error": "District not found"}), 404
+
+    try:
+        days = int(request.args.get("days", "30"))
+    except ValueError:
+        days = 30
+    days = max(7, min(180, days))
+    since = (datetime.now(DHAKA_TZ).date() - timedelta(days=days)).isoformat()
+
+    weather = (
+        svc.table("daily_weather_metrics")
+        .select("recorded_date, observation_type, temp_mean, temp_max, temp_min, humidity_mean, rainfall_mm, wind_speed, soil_moisture")
+        .eq("district_id", district_id)
+        .gte("recorded_date", since)
+        .order("recorded_date", desc=False)
+        .execute()
+        .data
+    )
+    # Retest fix (bug 4): one row per date, 'current' wins over 'reanalysis'.
+    weather = _dedupe_weather_by_date(weather)
+    aq = (
+        svc.table("air_quality_metrics")
+        .select("recorded_date, pm2_5, pm10, european_aqi, us_aqi")
+        .eq("district_id", district_id)
+        .gte("recorded_date", since)
+        .order("recorded_date", desc=False)
+        .execute()
+        .data
+    )
+    risk = (
+        svc.table("daily_risk_scores")
+        .select("score_date, environmental_score, community_signal_score, risk_level")
+        .eq("district_id", district_id)
+        .gte("score_date", since)
+        .order("score_date", desc=False)
+        .execute()
+        .data
+    )
+
+    def _span(rows, key):
+        dates = [r.get(key) for r in (rows or []) if r.get(key)]
+        return {"first": min(dates), "last": max(dates), "days": len(dates)} if dates else None
+
+    return jsonify({
+        "district": d_res.data,
+        "days": days,
+        "weather_history": weather,
+        "air_quality_history": aq,
+        "risk_history": risk,
+        # Retest fix (bug 4): tell the frontend the actual coverage, so a
+        # 30/90-day request over sparse data (risk scores exist only for
+        # the days ingestion ran) never silently reads as a full range.
+        "coverage": {
+            "weather": _span(weather, "recorded_date"),
+            "air_quality": _span(aq, "recorded_date"),
+            "risk": _span(risk, "score_date"),
+        },
+    }), 200

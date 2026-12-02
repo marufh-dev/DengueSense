@@ -23,6 +23,11 @@ def rate_limit(max_requests: int, window_seconds: int, key_prefix: str = "rl"):
             if len(q) >= max_requests:
                 return jsonify({"error": "Rate limit exceeded. Please try again later."}), 429
             q.append(now)
+            # Periodically prune stale empty/expired buckets to bound memory usage
+            if len(_BUCKETS) > 1000:
+                stale = [k for k, v in _BUCKETS.items() if not v or v[-1] <= now - window_seconds]
+                for k in stale:
+                    _BUCKETS.pop(k, None)
             return fn(*args, **kwargs)
         return wrapper
     return decorator
