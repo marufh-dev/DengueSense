@@ -42,6 +42,13 @@ export default function Navbar() {
     AVATAR_MAP[localStorage.getItem("denguesense_user_avatar")] ||
     Shield;
 
+  const rawDisplayName =
+    profile?.display_name ||
+    user?.user_metadata?.display_name ||
+    user?.email?.split("@")[0] ||
+    "User";
+  const firstName = rawDisplayName.trim().split(/\s+/)[0] || "User";
+
   const navItems = [
     { to: "/", label: t.nav.dashboard },
     { to: "/map", label: t.nav.map },
@@ -50,7 +57,6 @@ export default function Navbar() {
     { to: "/triage", label: t.nav.triage },
     { to: "/prevention", label: t.nav.prevention },
     { to: "/my-alerts", label: t.nav.alerts },
-    { to: "/profile", label: t.nav.profile },
     { to: "/methodology", label: t.nav.methodology },
   ];
 
@@ -117,7 +123,7 @@ export default function Navbar() {
                 title="Open Profile Dashboard"
               >
                 <CurrentAvatar size={13} />
-                <span>{role.toUpperCase()}</span>
+                <span>{firstName} ({role})</span>
               </NavLink>
               <button type="button" className="btn btn-secondary" onClick={handleSignOut}>
                 <LogOut size={14} /> {t.nav.signOut}
@@ -152,6 +158,13 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
+          <NavLink
+            to="/profile"
+            className="btn btn-secondary"
+            onClick={() => setOpen(false)}
+          >
+            <CurrentAvatar size={14} /> {firstName} ({role})
+          </NavLink>
           <button type="button" className="btn btn-secondary" onClick={toggleLang}>
             <Languages size={14} /> {lang === "en" ? "বাংলায় দেখুন" : "Switch to English"}
           </button>

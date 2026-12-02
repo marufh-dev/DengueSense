@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Activity, AlertTriangle, CheckCircle2, ChevronRight, Compass, MapPin, Shield, X } from "lucide-react";
 import { apiRequest } from "../api/client";
@@ -725,7 +726,7 @@ export default function DashboardPage() {
       </section>
 
       {/* 60-Second Onboarding Tour Modal */}
-      {showTour && (
+      {showTour && createPortal(
         <div className="modal-backdrop" onClick={() => setShowTour(false)}>
           <div className="card modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 500, padding: 24 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -790,7 +791,8 @@ export default function DashboardPage() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

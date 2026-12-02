@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import { CloudRain, Compass, Upload } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
@@ -15,6 +15,16 @@ function PinPicker({ position, onChange }) {
   return position ? <Marker position={position} /> : null;
 }
 
+function MapViewUpdater({ center, zoom }) {
+  const map = useMap();
+  useEffect(() => {
+    if (center && center.length === 2) {
+      map.setView(center, zoom || map.getZoom(), { animate: true });
+    }
+  }, [center, zoom, map]);
+  return null;
+}
+
 export default function SubmitReportPage() {
   const { token } = useAuth();
   const { lang, t } = useLanguage();
@@ -26,6 +36,7 @@ export default function SubmitReportPage() {
   const [isRainEvent, setIsRainEvent] = useState(false);
   const [description, setDescription] = useState("");
   const [pin, setPin] = useState([23.8103, 90.4125]);
+  const [mapZoom, setMapZoom] = useState(11);
   const [photo, setPhoto] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -75,6 +86,7 @@ export default function SubmitReportPage() {
       const pos = await requestDeviceGps({ timeout: 15000 });
       const newPin = [pos.latitude, pos.longitude];
       setPin(newPin);
+      setMapZoom(14);
 
       // Auto-detect and select the exact district
       if (districts.length > 0 && geojson) {
@@ -168,7 +180,10 @@ export default function SubmitReportPage() {
                 const id = e.target.value;
                 setDistrictId(id);
                 const d = districts.find((x) => x.id === id);
-                if (d) setPin([d.centroid_lat, d.centroid_lon]);
+                if (d) {
+                  setPin([d.centroid_lat, d.centroid_lon]);
+                  setMapZoom(12);
+                }
               }}
             >
               {districts.map((d) => (
@@ -282,6 +297,7 @@ export default function SubmitReportPage() {
                 attribution="&copy; OpenStreetMap contributors"
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
+              <MapViewUpdater center={pin} zoom={mapZoom} />
               <PinPicker position={pin} onChange={handlePinChange} />
             </MapContainer>
           </div>
