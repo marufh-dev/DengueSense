@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="site-footer">
       <span>Copyright &copy; 2026 - DengueSense | Built with passion by&nbsp;</span>
       <a
-        href="https://github.com/marufh-dev"
+        href="https://marufh-dev.vercel.app"
         target="_blank"
         rel="noreferrer"
       >
