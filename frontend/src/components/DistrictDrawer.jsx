@@ -58,7 +58,7 @@ export default function DistrictDrawer({ district, detail, loading }) {
         <div className="metric-tile">
           <div className="metric-label"><CloudRain size={14} /> {t.drawer.rainfall21d}</div>
           <div className="metric-value tabular-nums">
-            {inputs.cumulative_rainfall_21d_mm ?? "—"} mm
+            {inputs.cumulative_rainfall_window_mm ?? inputs.cumulative_rainfall_21d_mm ?? "—"} mm
           </div>
         </div>
         <div className="metric-tile">

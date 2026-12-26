@@ -1,4 +1,4 @@
-"""Explainable, configurable V1 Environmental Dengue Suitability Engine.
+"""Explainable, configurable EDSI v1.2-recall-calibrated suitability engine.
 
 Scientific note:
 - Outputs represent *environmental suitability* for Aedes aegypti breeding/transmission,
@@ -11,9 +11,9 @@ from typing import Any
 from app.config import Config
 
 RISK_THRESHOLDS = [
-    (75.0, "CRITICAL"),
-    (55.0, "HIGH"),
-    (30.0, "MODERATE"),
+    (95.0, "CRITICAL"),
+    (70.0, "HIGH"),
+    (60.0, "MODERATE"),
     (0.0, "LOW"),
 ]
 
@@ -46,7 +46,11 @@ def humidity_suitability(rh_pct: float | None) -> float | None:
 
 
 def rainfall_suitability(cumulative_rain_mm: float | None) -> float | None:
-    """Lagged 21-day cumulative rainfall suitability (optimal breeding 80–250 mm)."""
+    """Cumulative rainfall suitability over the configured lag window
+
+    (v1.1/v1.2: rain summed t-28..t; curve unchanged from v1.0, optimal
+    breeding range 80-250 mm on the window sum).
+    """
     if cumulative_rain_mm is None:
         return None
     if cumulative_rain_mm <= 5.0:
@@ -128,13 +132,18 @@ def calculate_environmental_score(
             "inputs": {
                 "latest_temp_c": latest_temp,
                 "latest_humidity_pct": latest_humidity,
+                "cumulative_rainfall_window_mm": round(cumulative_rain_21d, 2),
+                "rain_window_lag_days": Config.RAINFALL_LAG_DAYS,
+                # legacy key kept for older clients; value is the
+                # configured-window sum, not necessarily 21 days.
                 "cumulative_rainfall_21d_mm": round(cumulative_rain_21d, 2),
                 "rainfall_observation_days": rain_days_count,
             },
             "missing_variables": [],
             "data_freshness_date": latest_date,
             "disclaimer": (
-                "Provisional V1 environmental suitability heuristic (0-100). "
+                "EDSI v1.2-recall-calibrated environmental suitability heuristic (0-100), "
+                "weights/tiers selected on 2022-2024 DGHS admissions. "
                 "Does not represent confirmed dengue infection probability."
             ),
         },

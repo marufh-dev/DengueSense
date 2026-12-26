@@ -1,0 +1,308 @@
+{
+  "protocol": "recall-protecting, train 2022-2024 selection only; see recalibrate_recall_edsi.py docstring (committed before selection). Test 2025-2026 was previously inspected once for the v1.1 tradeoff decision.",
+  "train_records": 9856,
+  "candidates_evaluated": 198,
+  "levels": [
+    {
+      "level": "L1",
+      "min_recall": 0.8,
+      "max_alert_rate": 0.55
+    },
+    {
+      "level": "L2",
+      "min_recall": 0.8,
+      "max_alert_rate": 0.6
+    },
+    {
+      "level": "L3",
+      "min_recall": 0.75,
+      "max_alert_rate": 0.55
+    },
+    {
+      "level": "L4",
+      "min_recall": 0.75,
+      "max_alert_rate": 0.6
+    }
+  ],
+  "level_used": {
+    "level": "L1",
+    "min_recall": 0.8,
+    "max_alert_rate": 0.55
+  },
+  "diagnostics": {
+    "max_train_recall_at_alert_rate_le_0_55": {
+      "weights": {
+        "rainfall": 0.4375,
+        "temperature": 0.3125,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "high": 70.0,
+      "train_roc_auc": 0.7527,
+      "alert_rate": 0.5491,
+      "recall": 0.8347,
+      "precision": 0.3723,
+      "distance_to_v1_1": 0.2
+    },
+    "max_train_recall_at_alert_rate_le_0_60": {
+      "weights": {
+        "rainfall": 0.75,
+        "temperature": 0.125,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "high": 55.0,
+      "train_roc_auc": 0.7554,
+      "alert_rate": 0.5985,
+      "recall": 0.8732,
+      "precision": 0.3573,
+      "distance_to_v1_1": 0.65
+    },
+    "min_train_alert_rate_at_recall_ge_0_80": {
+      "weights": {
+        "rainfall": 0.4375,
+        "temperature": 0.125,
+        "humidity": 0.4375
+      },
+      "rain_lag_days": 28,
+      "high": 75.0,
+      "train_roc_auc": 0.7493,
+      "alert_rate": 0.5039,
+      "recall": 0.8045,
+      "precision": 0.3911,
+      "distance_to_v1_1": 0.425
+    }
+  },
+  "reference_v1_0": {
+    "config": {
+      "weights": {
+        "rainfall": 0.4375,
+        "temperature": 0.3125,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 21,
+      "tiers": {
+        "MODERATE": 30.0,
+        "HIGH": 55.0,
+        "CRITICAL": 75.0
+      }
+    },
+    "train": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7412,
+      "pr_auc": 0.432,
+      "precision_at_top10": 0.2364,
+      "alert": {
+        "threshold": 55.0,
+        "alert_rate": 0.605,
+        "precision": 0.3435,
+        "recall": 0.8484
+      }
+    },
+    "train_calibration": {
+      "LOW": {
+        "n": 9658,
+        "share": 0.1406,
+        "mean_admissions_next14d": 14.3,
+        "median_admissions_next14d": 0.0
+      },
+      "MODERATE": {
+        "n": 17403,
+        "share": 0.2534,
+        "mean_admissions_next14d": 45.6,
+        "median_admissions_next14d": 0.0
+      },
+      "HIGH": {
+        "n": 7433,
+        "share": 0.1082,
+        "mean_admissions_next14d": 56.82,
+        "median_admissions_next14d": 0.0
+      },
+      "CRITICAL": {
+        "n": 34178,
+        "share": 0.4977,
+        "mean_admissions_next14d": 155.86,
+        "median_admissions_next14d": 6.0
+      }
+    },
+    "train_lead_spearman": {
+      "14": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.371,
+        "spearman_median_per_district": 0.4184
+      },
+      "21": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.425,
+        "spearman_median_per_district": 0.4709
+      },
+      "28": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.4675,
+        "spearman_median_per_district": 0.5207
+      }
+    }
+  },
+  "reference_v1_1": {
+    "config": {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "tiers": {
+        "MODERATE": 60.0,
+        "HIGH": 85.0,
+        "CRITICAL": 95.0
+      }
+    },
+    "train": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7539,
+      "pr_auc": 0.4425,
+      "precision_at_top10": 0.2338,
+      "alert": {
+        "threshold": 85.0,
+        "alert_rate": 0.4432,
+        "precision": 0.4164,
+        "recall": 0.7535
+      }
+    },
+    "train_calibration": {
+      "LOW": {
+        "n": 27333,
+        "share": 0.398,
+        "mean_admissions_next14d": 26.56,
+        "median_admissions_next14d": 0.0
+      },
+      "MODERATE": {
+        "n": 11037,
+        "share": 0.1607,
+        "mean_admissions_next14d": 80.83,
+        "median_admissions_next14d": 0.0
+      },
+      "HIGH": {
+        "n": 15297,
+        "share": 0.2228,
+        "mean_admissions_next14d": 132.33,
+        "median_admissions_next14d": 3.0
+      },
+      "CRITICAL": {
+        "n": 15005,
+        "share": 0.2185,
+        "mean_admissions_next14d": 202.52,
+        "median_admissions_next14d": 18.0
+      }
+    },
+    "train_lead_spearman": {
+      "14": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.3968,
+        "spearman_median_per_district": 0.4352
+      },
+      "21": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.4479,
+        "spearman_median_per_district": 0.4855
+      },
+      "28": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.4871,
+        "spearman_median_per_district": 0.5318
+      }
+    }
+  },
+  "chosen_v1_2_candidate": {
+    "weights": {
+      "rainfall": 0.5,
+      "temperature": 0.25,
+      "humidity": 0.25
+    },
+    "rain_lag_days": 28,
+    "tiers": {
+      "MODERATE": 60.0,
+      "HIGH": 70.0,
+      "CRITICAL": 95.0
+    },
+    "selection_pair": {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "high": 70.0,
+      "train_roc_auc": 0.7539,
+      "alert_rate": 0.5449,
+      "recall": 0.8322,
+      "precision": 0.374,
+      "distance_to_v1_1": 0.075
+    },
+    "tier_quantile_targets": {
+      "MODERATE": 60,
+      "CRITICAL": 100
+    },
+    "train_calibration": {
+      "LOW": {
+        "n": 27333,
+        "share": 0.398,
+        "mean_admissions_next14d": 26.56,
+        "median_admissions_next14d": 0.0
+      },
+      "MODERATE": {
+        "n": 3623,
+        "share": 0.0528,
+        "mean_admissions_next14d": 52.44,
+        "median_admissions_next14d": 0.0
+      },
+      "HIGH": {
+        "n": 22711,
+        "share": 0.3307,
+        "mean_admissions_next14d": 120.05,
+        "median_admissions_next14d": 2.0
+      },
+      "CRITICAL": {
+        "n": 15005,
+        "share": 0.2185,
+        "mean_admissions_next14d": 202.52,
+        "median_admissions_next14d": 18.0
+      }
+    }
+  },
+  "tier_feasibility_attempts": 1,
+  "adopted": true,
+  "guardrail": "adopted: train-feasible and train AUC >= v1.0 train AUC",
+  "chosen_train": {
+    "n_district_weeks": 9856,
+    "outbreak_rate": 0.2449,
+    "roc_auc": 0.7539,
+    "pr_auc": 0.4425,
+    "precision_at_top10": 0.2338,
+    "alert": {
+      "threshold": 70.0,
+      "alert_rate": 0.5449,
+      "precision": 0.374,
+      "recall": 0.8322
+    }
+  },
+  "chosen_train_lead_spearman": {
+    "14": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.3968,
+      "spearman_median_per_district": 0.4352
+    },
+    "21": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.4479,
+      "spearman_median_per_district": 0.4855
+    },
+    "28": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.4871,
+      "spearman_median_per_district": 0.5318
+    }
+  }
+}

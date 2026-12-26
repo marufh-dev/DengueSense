@@ -103,7 +103,7 @@ export default function PublicSummaryPage() {
           <p className="subtitle">
             {bn
               ? "লগইন ছাড়াই সব জেলার আবহাওয়া-ভিত্তিক ডেঙ্গু উপযোগিতা (EDSI) দেখুন। এটি পরিবেশগত উপযোগিতার সূচক — নিশ্চিত রোগীর সংখ্যার পূর্বাভাস নয়।"
-              : "Environmental dengue suitability (EDSI) for every district, no sign-in needed. EDSI is a suitability index — not a validated forecast of confirmed cases."}
+              : "Environmental dengue suitability (EDSI) for every district, no sign-in needed. EDSI is a suitability index backtested against DGHS admissions — not a forecast of confirmed cases."}
           </p>
         </div>
 
@@ -216,6 +216,10 @@ export default function PublicSummaryPage() {
                 <Link to="/methodology">
                   {bn ? "EDSI কীভাবে হিসাব হয় জানুন" : "How EDSI is calculated"} →
                 </Link>
+                {" · "}
+                <Link to="/validation">
+                  {bn ? "DGHS ভর্তির বিপরীতে যাচাইকরণ" : "Validation vs DGHS admissions"} →
+                </Link>
               </p>
             </div>
 
@@ -274,8 +278,8 @@ export default function PublicSummaryPage() {
                           ? `${selectedDistrict.score_explanation.inputs.latest_humidity_pct}%`
                           : "—"}{" "}
                         ·{" "}
-                        {selectedDistrict.score_explanation?.inputs?.cumulative_rainfall_21d_mm != null
-                          ? `${selectedDistrict.score_explanation.inputs.cumulative_rainfall_21d_mm} mm`
+                        {(selectedDistrict.score_explanation?.inputs?.cumulative_rainfall_window_mm ?? selectedDistrict.score_explanation?.inputs?.cumulative_rainfall_21d_mm) != null
+                          ? `${selectedDistrict.score_explanation.inputs.cumulative_rainfall_window_mm ?? selectedDistrict.score_explanation.inputs.cumulative_rainfall_21d_mm} mm`
                           : "—"}
                       </div>
                     </div>

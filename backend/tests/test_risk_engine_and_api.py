@@ -30,10 +30,29 @@ def test_missing_data_returns_no_data():
 
 
 def test_optimal_conditions_high_or_critical():
-    res = calculate_environmental_score(28.0, 86.0, 180.0, "2026-11-26", rain_days_count=21)
+    # v1.2-recall-calibrated tiers: 180mm window rain is HIGH, not CRITICAL.
+    res = calculate_environmental_score(28.0, 86.0, 180.0, "2026-11-26", rain_days_count=29)
     assert res["environmental_score"] is not None
-    assert res["environmental_score"] >= 75.0
-    assert res["risk_level"] == "CRITICAL"
+    assert 85.0 <= res["environmental_score"] < 95.0
+    assert res["risk_level"] == "HIGH"
+    assert res["score_explanation"]["model_version"] == "v1.2-recall-calibrated"
+    assert res["score_explanation"]["inputs"]["rain_window_lag_days"] == 28
+
+
+def test_v12_recall_calibrated_constants():
+    assert Config.ENV_WEIGHT_RAINFALL == 0.5
+    assert Config.ENV_WEIGHT_TEMPERATURE == 0.25
+    assert Config.ENV_WEIGHT_HUMIDITY == 0.25
+    assert Config.RAINFALL_LAG_DAYS == 28
+    assert Config.MODEL_VERSION == "v1.2-recall-calibrated"
+    # Tier boundaries (60/70/95, recall-protecting selection on
+    # train 2022-2024; HIGH lowered from v1.1's 85 to protect recall).
+    assert classify_risk_level(59.99) == "LOW"
+    assert classify_risk_level(60.0) == "MODERATE"
+    assert classify_risk_level(69.99) == "MODERATE"
+    assert classify_risk_level(70.0) == "HIGH"
+    assert classify_risk_level(94.99) == "HIGH"
+    assert classify_risk_level(95.0) == "CRITICAL"
 
 
 def test_community_signal_excludes_suspected_dengue():

@@ -1,0 +1,263 @@
+{
+  "protocol": "v1.2 config frozen from tuning-recall.json (train-only selection); this 2025-2026 evaluation run once. Disclosure: test period was previously inspected once for the v1.1 tradeoff decision, so it is not pristine for protocol choice; prospective scoring is the clean future proof.",
+  "level_used": {
+    "level": "L1",
+    "min_recall": 0.8,
+    "max_alert_rate": 0.55
+  },
+  "adopted": true,
+  "old_v1_0": {
+    "config": {
+      "weights": {
+        "rainfall": 0.4375,
+        "temperature": 0.3125,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 21,
+      "tiers": {
+        "MODERATE": 30.0,
+        "HIGH": 55.0,
+        "CRITICAL": 75.0
+      }
+    },
+    "test": {
+      "n_district_weeks": 6016,
+      "outbreak_rate": 0.2901,
+      "roc_auc": 0.7188,
+      "pr_auc": 0.4392,
+      "precision_at_top10": 0.2947,
+      "alert": {
+        "threshold": 55.0,
+        "alert_rate": 0.6119,
+        "precision": 0.4004,
+        "recall": 0.8447
+      }
+    },
+    "test_calibration": {
+      "LOW": {
+        "n": 7293,
+        "share": 0.1745,
+        "mean_admissions_next14d": 13.13,
+        "median_admissions_next14d": 1.0
+      },
+      "MODERATE": {
+        "n": 8688,
+        "share": 0.2079,
+        "mean_admissions_next14d": 77.9,
+        "median_admissions_next14d": 2.0
+      },
+      "HIGH": {
+        "n": 5202,
+        "share": 0.1245,
+        "mean_admissions_next14d": 125.74,
+        "median_admissions_next14d": 7.0
+      },
+      "CRITICAL": {
+        "n": 20609,
+        "share": 0.4931,
+        "mean_admissions_next14d": 91.06,
+        "median_admissions_next14d": 17.0
+      }
+    },
+    "test_lead_spearman": {
+      "14": {
+        "n_district_days": 42304,
+        "spearman_pooled": 0.4121,
+        "spearman_median_per_district": 0.5292
+      },
+      "21": {
+        "n_district_days": 41856,
+        "spearman_pooled": 0.467,
+        "spearman_median_per_district": 0.6032
+      },
+      "28": {
+        "n_district_days": 41408,
+        "spearman_pooled": 0.5093,
+        "spearman_median_per_district": 0.6558
+      }
+    }
+  },
+  "v1_1_calibrated": {
+    "config": {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "tiers": {
+        "MODERATE": 60.0,
+        "HIGH": 85.0,
+        "CRITICAL": 95.0
+      }
+    },
+    "test": {
+      "n_district_weeks": 6016,
+      "outbreak_rate": 0.2901,
+      "roc_auc": 0.7363,
+      "pr_auc": 0.4692,
+      "precision_at_top10": 0.3032,
+      "alert": {
+        "threshold": 85.0,
+        "alert_rate": 0.4104,
+        "precision": 0.454,
+        "recall": 0.6424
+      }
+    },
+    "test_calibration": {
+      "LOW": {
+        "n": 16687,
+        "share": 0.3993,
+        "mean_admissions_next14d": 48.77,
+        "median_admissions_next14d": 2.0
+      },
+      "MODERATE": {
+        "n": 7677,
+        "share": 0.1837,
+        "mean_admissions_next14d": 103.3,
+        "median_admissions_next14d": 5.0
+      },
+      "HIGH": {
+        "n": 8273,
+        "share": 0.198,
+        "mean_admissions_next14d": 93.89,
+        "median_admissions_next14d": 15.0
+      },
+      "CRITICAL": {
+        "n": 9155,
+        "share": 0.2191,
+        "mean_admissions_next14d": 100.45,
+        "median_admissions_next14d": 27.0
+      }
+    },
+    "test_lead_spearman": {
+      "14": {
+        "n_district_days": 42304,
+        "spearman_pooled": 0.4382,
+        "spearman_median_per_district": 0.5567
+      },
+      "21": {
+        "n_district_days": 41856,
+        "spearman_pooled": 0.4916,
+        "spearman_median_per_district": 0.6304
+      },
+      "28": {
+        "n_district_days": 41408,
+        "spearman_pooled": 0.5333,
+        "spearman_median_per_district": 0.6838
+      }
+    }
+  },
+  "chosen_v1_2_candidate": {
+    "config": {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "tiers": {
+        "MODERATE": 60.0,
+        "HIGH": 70.0,
+        "CRITICAL": 95.0
+      }
+    },
+    "test": {
+      "n_district_weeks": 6016,
+      "outbreak_rate": 0.2901,
+      "roc_auc": 0.7363,
+      "pr_auc": 0.4692,
+      "precision_at_top10": 0.3032,
+      "alert": {
+        "threshold": 70.0,
+        "alert_rate": 0.5447,
+        "precision": 0.4101,
+        "recall": 0.7702
+      }
+    },
+    "test_calibration": {
+      "LOW": {
+        "n": 16687,
+        "share": 0.3993,
+        "mean_admissions_next14d": 48.77,
+        "median_admissions_next14d": 2.0
+      },
+      "MODERATE": {
+        "n": 1931,
+        "share": 0.0462,
+        "mean_admissions_next14d": 133.44,
+        "median_admissions_next14d": 5.0
+      },
+      "HIGH": {
+        "n": 14019,
+        "share": 0.3354,
+        "mean_admissions_next14d": 93.6,
+        "median_admissions_next14d": 11.0
+      },
+      "CRITICAL": {
+        "n": 9155,
+        "share": 0.2191,
+        "mean_admissions_next14d": 100.45,
+        "median_admissions_next14d": 27.0
+      }
+    },
+    "test_lead_spearman": {
+      "14": {
+        "n_district_days": 42304,
+        "spearman_pooled": 0.4382,
+        "spearman_median_per_district": 0.5567
+      },
+      "21": {
+        "n_district_days": 41856,
+        "spearman_pooled": 0.4916,
+        "spearman_median_per_district": 0.6304
+      },
+      "28": {
+        "n_district_days": 41408,
+        "spearman_pooled": 0.5333,
+        "spearman_median_per_district": 0.6838
+      }
+    }
+  },
+  "train_reference": {
+    "v1_0": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7412,
+      "pr_auc": 0.432,
+      "precision_at_top10": 0.2364,
+      "alert": {
+        "threshold": 55.0,
+        "alert_rate": 0.605,
+        "precision": 0.3435,
+        "recall": 0.8484
+      }
+    },
+    "v1_1": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7539,
+      "pr_auc": 0.4425,
+      "precision_at_top10": 0.2338,
+      "alert": {
+        "threshold": 85.0,
+        "alert_rate": 0.4432,
+        "precision": 0.4164,
+        "recall": 0.7535
+      }
+    },
+    "v1_2": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7539,
+      "pr_auc": 0.4425,
+      "precision_at_top10": 0.2338,
+      "alert": {
+        "threshold": 70.0,
+        "alert_rate": 0.5449,
+        "precision": 0.374,
+        "recall": 0.8322
+      }
+    }
+  }
+}

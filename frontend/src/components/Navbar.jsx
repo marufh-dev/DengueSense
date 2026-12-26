@@ -61,6 +61,7 @@ export default function Navbar() {
         { to: "/prevention", label: t.nav.prevention },
         { to: "/my-alerts", label: t.nav.alerts },
         { to: "/methodology", label: t.nav.methodology },
+        { to: "/validation", label: lang === "bn" ? "যাচাইকরণ" : "Validation" },
       ]
     : [
         { to: "/", label: t.nav.dashboard },
@@ -69,6 +70,7 @@ export default function Navbar() {
         { to: "/triage", label: t.nav.triage },
         { to: "/prevention", label: t.nav.prevention },
         { to: "/methodology", label: t.nav.methodology },
+        { to: "/validation", label: lang === "bn" ? "যাচাইকরণ" : "Validation" },
       ];
 
   if (user && (role === "moderator" || role === "admin")) {

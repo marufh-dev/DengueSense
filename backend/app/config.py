@@ -23,9 +23,14 @@ class Config:
     TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     CRON_SECRET: str = os.getenv("CRON_SECRET", "").strip()
 
-    # V1 Environmental Dengue Suitability Engine (normalized weights summing to 1.0)
-    ENV_WEIGHT_RAINFALL: float = 0.4375
-    ENV_WEIGHT_TEMPERATURE: float = 0.3125
+    # EDSI v1.2-recall-calibrated (Phase 2.6): recall-protecting
+    # protocol, selection on train 2022-2024 only vs DGHS admissions;
+    # see validation/README.md. Same weights/window as v1.1, HIGH
+    # threshold lowered 85 -> 70 to protect alert recall.
+    # v1.0 was rain .4375/temp .3125/RH .25, 21d window, tiers 30/55/75;
+    # v1.1 (never deployed) tiers were 60/85/95.
+    ENV_WEIGHT_RAINFALL: float = 0.5000
+    ENV_WEIGHT_TEMPERATURE: float = 0.2500
     ENV_WEIGHT_HUMIDITY: float = 0.2500
-    RAINFALL_LAG_DAYS: int = 21
-    MODEL_VERSION: str = "v1-heuristic-1.0"
+    RAINFALL_LAG_DAYS: int = 28
+    MODEL_VERSION: str = "v1.2-recall-calibrated"

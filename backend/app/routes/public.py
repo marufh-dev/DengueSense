@@ -6,8 +6,6 @@ user, or operational error detail is ever included, so the endpoint is
 safe to call without authentication.
 """
 
-from datetime import datetime, timezone
-
 from flask import Blueprint, jsonify
 
 from app.config import Config
@@ -44,11 +42,14 @@ def public_status():
         )
         latest_ingestion = log_rows[0] if log_rows else None
 
+        # Total approved reports ever, matching the per-district counts in
+        # routes/districts.py and the summary page's "(TOTAL)" label. An
+        # earlier version filtered expires_at > now (active only), which
+        # made this counter disagree with the district totals.
         approved = (
             svc.table("crowd_reports")
             .select("id", count="exact")
             .eq("status", "APPROVED")
-            .gt("expires_at", datetime.now(timezone.utc).isoformat())
             .limit(1)
             .execute()
         )
