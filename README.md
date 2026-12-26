@@ -22,9 +22,9 @@ A full-stack, multi-page public health informatics and environmental monitoring 
 
 ## What is DengueSense?
 
-DengueSense is an environmental suitability surveillance and civic action platform tailored for Bangladesh. EDSI is a provisional, explainable heuristic — it is not yet validated against DGHS case data and does not forecast confirmed infections. By shifting public health focus from **reactive post-infection treatment** to **proactive pre-transmission vector habitat suppression**, the platform provides actionable insights for citizens, municipal authorities, and researchers:
+DengueSense is an environmental suitability surveillance and civic action platform tailored for Bangladesh. EDSI is a provisional, explainable heuristic — it has been backtested against DGHS district hospital admissions (see `/validation` and `validation/`) and does not forecast confirmed infections. By shifting public health focus from **reactive post-infection treatment** to **proactive pre-transmission vector habitat suppression**, the platform provides actionable insights for citizens, municipal authorities, and researchers:
 
-1. **Environmental Dengue Suitability Index (EDSI):** A daily, explainable 0–100 heuristic modeled across all 64 validated district boundary polygons (`BGD-ADM2`) derived from 21-day cumulative precipitation, ambient temperatures, and relative humidity.
+1. **Environmental Dengue Suitability Index (EDSI):** A daily, explainable 0–100 heuristic modeled across all 64 validated district boundary polygons (`BGD-ADM2`) derived from 28-day cumulative precipitation, ambient temperatures, and relative humidity.
 2. **Citizen Waterlogging & Hotspot Reporting:** An authenticated community reporting pipeline allowing residents to flag standing water, uncleaned drains, and mosquito breeding clusters with photo documentation, rain tracking, and privacy-preserving GPS fuzzing.
 3. **Multi-Channel Alert Gateway:** Real-time broadcast advisories delivered directly to citizens via **Telegram Bot (`@denguesense_alert_bot`)** and **Email (SMTP / Resend)**, featuring an automated `@userinfobot` helper for zero-friction ID pairing.
 4. **Clinical Triage & Source Reduction:** WHO Group A/B/C symptom triage workflows and interactive weekly community container cleanup protocols.
@@ -42,7 +42,7 @@ Bangladesh experiences recurring, severe dengue outbreaks during and following t
 - **Monsoon Cloud Cover:** Optical earth-observation satellites (e.g., Sentinel-2, Landsat) cannot detect urban street-level waterlogging through persistent monsoon cloud decks.
 - **Information Asymmetry:** Citizens lack real-time district-level environmental risk insights, preventive guidance in their native language, and direct channels to notify authorities of standing water hotspots.
 
-**The Solution:** DengueSense combines daily automated Open-Meteo meteorological telemetry with moderated citizen reports, so suitability and standing-water signals are visible in one public, Bangla/English system. Lead-time performance against DGHS admissions is planned validation work, not a current claim.
+**The Solution:** DengueSense combines daily automated Open-Meteo meteorological telemetry with moderated citizen reports, so suitability and standing-water signals are visible in one public, Bangla/English system. Lead-time performance against DGHS admissions is measured and published on `/validation`, including where EDSI loses to persistence/seasonality baselines.
 
 ---
 
@@ -63,6 +63,7 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 | **`/my-alerts`** | District notification subscription manager for Telegram and Email channels. | Citizen |
 | **`/profile` (Profile)** | User profile dashboard to manage tactical avatars, preferred alert email, and Telegram ID sync. | Authenticated |
 | **`/methodology`** | Scientific documentation on the EDSI mathematical weighting formula and data sources. | Public |
+| **`/validation`** | EDSI backtest vs DGHS admissions: lead-time correlation, outbreak-week AUC vs baselines, tier calibration, limitations. | Public |
 | **`/moderation`** | Verification queue for health officers and moderators to review or reject community reports. | Moderator / Admin |
 | **`/admin`** | Telemetry ingestion runner, user role management (RBAC), and municipal advisory dispatcher. | Admin |
 
@@ -85,11 +86,11 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
    • Privacy Geolocation Fuzzer                                    • Full Bilingual Localization (EN/BN)
 ```
 
-1. **Automated Ingestion:** The ingestion engine queries 21-day historical and forecast weather parameters (mean/max temperature, relative humidity, cumulative precipitation) for all 64 district centroids.
+1. **Automated Ingestion:** The ingestion engine queries historical and forecast weather parameters (mean/max temperature, relative humidity, cumulative precipitation) for all 64 district centroids.
 2. **Mathematical Heuristic Calculation:**
-   $$\text{EDSI} = 0.4375 \times \text{Rainfall} + 0.3125 \times \text{Temperature} + 0.25 \times \text{Humidity}$$
+   $$\text{EDSI} = 100 \times (0.50 \times \text{Rainfall} + 0.25 \times \text{Temperature} + 0.25 \times \text{Humidity})$$ (v1.2-recall-calibrated: weights/window/tiers selected on 2022–2024 DGHS admissions under a recall-protecting protocol, 2025–26 AUC 0.736 vs v1.0 0.719, alert recall 0.770; see `validation/`)
 3. **Spatial Risk Classification:** Normalizes scores to assign each district to an intuitive risk tier:
-   - `LOW` (0–29.9) · `MODERATE` (30.0–54.9) · `HIGH` (55.0–74.9) · `CRITICAL` (75.0–100.0)
+   - `LOW` (0–59.9) · `MODERATE` (60.0–84.9) · `HIGH` (85.0–94.9) · `CRITICAL` (95.0–100.0)
 4. **Community Signal Blending:** Approved citizen waterlogging reports add localized municipal weight to the district's environmental profile.
 5. **Automated Alert Broadcasts:** Dispatches high-risk early warnings via Telegram Bot API (`@denguesense_alert_bot`) and Resend SMTP to subscribed citizens.
 

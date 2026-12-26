@@ -1,0 +1,408 @@
+{
+  "protocol": "train 2022-2024 only; see recalibrate_edsi.py docstring",
+  "train_records": 9856,
+  "candidates_evaluated": 198,
+  "old_v1_0": {
+    "weights": {
+      "rainfall": 0.4375,
+      "temperature": 0.3125,
+      "humidity": 0.25
+    },
+    "rain_lag_days": 21,
+    "tiers": {
+      "MODERATE": 30.0,
+      "HIGH": 55.0,
+      "CRITICAL": 75.0
+    },
+    "train": {
+      "n_district_weeks": 9856,
+      "outbreak_rate": 0.2449,
+      "roc_auc": 0.7412,
+      "pr_auc": 0.432,
+      "precision_at_top10": 0.2364,
+      "alert": {
+        "threshold": 55.0,
+        "alert_rate": 0.605,
+        "precision": 0.3435,
+        "recall": 0.8484
+      }
+    },
+    "train_calibration": {
+      "LOW": {
+        "n": 9658,
+        "share": 0.1406,
+        "mean_admissions_next14d": 14.3,
+        "median_admissions_next14d": 0.0
+      },
+      "MODERATE": {
+        "n": 17403,
+        "share": 0.2534,
+        "mean_admissions_next14d": 45.6,
+        "median_admissions_next14d": 0.0
+      },
+      "HIGH": {
+        "n": 7433,
+        "share": 0.1082,
+        "mean_admissions_next14d": 56.82,
+        "median_admissions_next14d": 0.0
+      },
+      "CRITICAL": {
+        "n": 34178,
+        "share": 0.4977,
+        "mean_admissions_next14d": 155.86,
+        "median_admissions_next14d": 6.0
+      }
+    },
+    "train_lead_spearman": {
+      "14": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.371,
+        "spearman_median_per_district": 0.4184
+      },
+      "21": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.425,
+        "spearman_median_per_district": 0.4709
+      },
+      "28": {
+        "n_district_days": 67328,
+        "spearman_pooled": 0.4675,
+        "spearman_median_per_district": 0.5207
+      }
+    }
+  },
+  "top_candidates_by_train_auc": [
+    {
+      "weights": {
+        "rainfall": 0.75,
+        "temperature": 0.125,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7554,
+      "train_pr_auc": 0.4455,
+      "train_precision_at_top10": 0.2429,
+      "distance_to_original": 0.75
+    },
+    {
+      "weights": {
+        "rainfall": 0.6875,
+        "temperature": 0.125,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.755,
+      "train_pr_auc": 0.4497,
+      "train_precision_at_top10": 0.2409,
+      "distance_to_original": 0.625
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.1875,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7549,
+      "train_pr_auc": 0.4442,
+      "train_precision_at_top10": 0.2416,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.6875,
+        "temperature": 0.1875,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7548,
+      "train_pr_auc": 0.4394,
+      "train_precision_at_top10": 0.2416,
+      "distance_to_original": 0.625
+    },
+    {
+      "weights": {
+        "rainfall": 0.5625,
+        "temperature": 0.1875,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7544,
+      "train_pr_auc": 0.4469,
+      "train_precision_at_top10": 0.239,
+      "distance_to_original": 0.375
+    },
+    {
+      "weights": {
+        "rainfall": 0.5625,
+        "temperature": 0.25,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.754,
+      "train_pr_auc": 0.4394,
+      "train_precision_at_top10": 0.239,
+      "distance_to_original": 0.375
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.125,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.754,
+      "train_pr_auc": 0.4518,
+      "train_precision_at_top10": 0.2364,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7539,
+      "train_pr_auc": 0.4425,
+      "train_precision_at_top10": 0.2338,
+      "distance_to_original": 0.25
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.25,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7537,
+      "train_pr_auc": 0.4349,
+      "train_precision_at_top10": 0.2396,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.1875,
+        "humidity": 0.3125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7531
+    }
+  ],
+  "eligible_within_0_002": [
+    {
+      "weights": {
+        "rainfall": 0.5,
+        "temperature": 0.25,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7539,
+      "train_pr_auc": 0.4425,
+      "train_precision_at_top10": 0.2338,
+      "distance_to_original": 0.25
+    },
+    {
+      "weights": {
+        "rainfall": 0.5625,
+        "temperature": 0.1875,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7544,
+      "train_pr_auc": 0.4469,
+      "train_precision_at_top10": 0.239,
+      "distance_to_original": 0.375
+    },
+    {
+      "weights": {
+        "rainfall": 0.5625,
+        "temperature": 0.25,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.754,
+      "train_pr_auc": 0.4394,
+      "train_precision_at_top10": 0.239,
+      "distance_to_original": 0.375
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.1875,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7549,
+      "train_pr_auc": 0.4442,
+      "train_precision_at_top10": 0.2416,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.25,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7537,
+      "train_pr_auc": 0.4349,
+      "train_precision_at_top10": 0.2396,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.625,
+        "temperature": 0.125,
+        "humidity": 0.25
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.754,
+      "train_pr_auc": 0.4518,
+      "train_precision_at_top10": 0.2364,
+      "distance_to_original": 0.5
+    },
+    {
+      "weights": {
+        "rainfall": 0.6875,
+        "temperature": 0.1875,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7548,
+      "train_pr_auc": 0.4394,
+      "train_precision_at_top10": 0.2416,
+      "distance_to_original": 0.625
+    },
+    {
+      "weights": {
+        "rainfall": 0.6875,
+        "temperature": 0.125,
+        "humidity": 0.1875
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.755,
+      "train_pr_auc": 0.4497,
+      "train_precision_at_top10": 0.2409,
+      "distance_to_original": 0.625
+    },
+    {
+      "weights": {
+        "rainfall": 0.75,
+        "temperature": 0.125,
+        "humidity": 0.125
+      },
+      "rain_lag_days": 28,
+      "train_roc_auc": 0.7554,
+      "train_pr_auc": 0.4455,
+      "train_precision_at_top10": 0.2429,
+      "distance_to_original": 0.75
+    }
+  ],
+  "picked_by_tiebreak": {
+    "weights": {
+      "rainfall": 0.5,
+      "temperature": 0.25,
+      "humidity": 0.25
+    },
+    "rain_lag_days": 28,
+    "train_roc_auc": 0.7539,
+    "train_pr_auc": 0.4425,
+    "train_precision_at_top10": 0.2338,
+    "distance_to_original": 0.25
+  },
+  "guardrail": "new weights/window adopted (train AUC gain >= 0.005)",
+  "chosen_v1_1_candidate": {
+    "weights": {
+      "rainfall": 0.5,
+      "temperature": 0.25,
+      "humidity": 0.25
+    },
+    "rain_lag_days": 28,
+    "tiers": {
+      "MODERATE": 60.0,
+      "HIGH": 85.0,
+      "CRITICAL": 95.0
+    }
+  },
+  "tier_selection": {
+    "quantile_targets": {
+      "MODERATE": 60,
+      "HIGH": 95,
+      "CRITICAL": 100
+    },
+    "chosen": {
+      "MODERATE": 60.0,
+      "HIGH": 85.0,
+      "CRITICAL": 95.0
+    },
+    "train_calibration": {
+      "LOW": {
+        "n": 27333,
+        "share": 0.398,
+        "mean_admissions_next14d": 26.56,
+        "median_admissions_next14d": 0.0
+      },
+      "MODERATE": {
+        "n": 11037,
+        "share": 0.1607,
+        "mean_admissions_next14d": 80.83,
+        "median_admissions_next14d": 0.0
+      },
+      "HIGH": {
+        "n": 15297,
+        "share": 0.2228,
+        "mean_admissions_next14d": 132.33,
+        "median_admissions_next14d": 3.0
+      },
+      "CRITICAL": {
+        "n": 15005,
+        "share": 0.2185,
+        "mean_admissions_next14d": 202.52,
+        "median_admissions_next14d": 18.0
+      }
+    },
+    "train_weekly_alert_rate": 0.4432
+  },
+  "chosen_train": {
+    "n_district_weeks": 9856,
+    "outbreak_rate": 0.2449,
+    "roc_auc": 0.7539,
+    "pr_auc": 0.4425,
+    "precision_at_top10": 0.2338,
+    "alert": {
+      "threshold": 85.0,
+      "alert_rate": 0.4432,
+      "precision": 0.4164,
+      "recall": 0.7535
+    }
+  },
+  "chosen_train_lead_spearman": {
+    "14": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.3968,
+      "spearman_median_per_district": 0.4352
+    },
+    "21": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.4479,
+      "spearman_median_per_district": 0.4855
+    },
+    "28": {
+      "n_district_days": 67328,
+      "spearman_pooled": 0.4871,
+      "spearman_median_per_district": 0.5318
+    }
+  },
+  "analysis_only": {
+    "mean7_temp_rh_old_weights_train_auc": 0.7514,
+    "seasonal_blend_subset_n": 6912,
+    "seasonal_blend_edsi_only_auc_same_subset": 0.784,
+    "seasonal_blend_auc_by_edsi_weight": {
+      "0.25": 0.7913,
+      "0.5": 0.8125,
+      "0.75": 0.8032
+    }
+  }
+}

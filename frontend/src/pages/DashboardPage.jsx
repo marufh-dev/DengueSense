@@ -621,14 +621,14 @@ export default function DashboardPage() {
           <div className="kpi-value tabular-nums">
             {loading ? "…" : summary.HIGH ?? "—"}
           </div>
-          <div className="kpi-sub">EDSI 55.0 – 74.9</div>
+          <div className="kpi-sub">EDSI 85.0 – 94.9</div>
         </div>
         <div className="card kpi-card">
           <div className="kpi-label"><AlertTriangle size={14} /> {t.dashboard.criticalSuitability}</div>
           <div className="kpi-value tabular-nums">
             {loading ? "…" : summary.CRITICAL ?? "—"}
           </div>
-          <div className="kpi-sub">EDSI 75.0 – 100</div>
+          <div className="kpi-sub">EDSI 95.0 – 100</div>
         </div>
         <div className="card kpi-card">
           <div className="kpi-label"><Activity size={14} /> {t.dashboard.activeReportsCount}</div>

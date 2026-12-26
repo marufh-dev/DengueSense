@@ -22,6 +22,7 @@ const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
 const PublicSummaryPage = lazy(() => import("./pages/PublicSummaryPage"));
 const MethodologyPage = lazy(() => import("./pages/MethodologyPage"));
+const ValidationPage = lazy(() => import("./pages/ValidationPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
 
@@ -90,6 +91,7 @@ export default function App() {
               }
             />
             <Route path="/methodology" element={<MethodologyPage />} />
+            <Route path="/validation" element={<ValidationPage />} />
             <Route
               path="/moderation"
               element={

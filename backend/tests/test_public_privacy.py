@@ -48,6 +48,16 @@ TABLES = {
         "is_rain_event": True, "congestion_level": "NONE",
         "priority": "STANDARD", "created_at": "2026-12-25T00:00:00+00:00",
         "expires_at": FUTURE,
+    }, {
+        # Expired but approved: counts toward the public "(TOTAL)" counter
+        # and per-district totals, not toward active-report aggregates.
+        "id": "33333333-3333-3333-3333-333333333333", "district_id": DISTRICT_ID,
+        "report_type": "STAGNANT_WATER", "generalized_lat": 23.82,
+        "generalized_lon": 90.43, "description": "expired detail",
+        "photo_path": "user/expired.jpg", "status": "APPROVED",
+        "is_rain_event": False, "congestion_level": "NONE",
+        "priority": "STANDARD", "created_at": "2026-11-01T00:00:00+00:00",
+        "expires_at": "2026-11-15T00:00:00+00:00",
     }],
     "report_votes": [],
     "ingestion_logs": [{
@@ -194,7 +204,8 @@ def test_public_status_aggregates_only():
         data = res.get_json()
         assert data["districts_count"] == 1
         assert data["risk_summary"]["HIGH"] == 1
-        assert data["approved_reports_count"] == 1
+        # total approved incl. expired, matching district totals/(TOTAL) label
+        assert data["approved_reports_count"] == 2
         assert data["latest_ingestion"]["districts_updated"] == 64
         _assert_no_private_keys(data)
     _run(check)
@@ -220,7 +231,7 @@ def test_anon_district_detail_count_not_reports():
         assert res.status_code == 200
         data = res.get_json()
         assert data["approved_reports"] == []
-        assert data["approved_reports_count"] == 1
+        assert data["approved_reports_count"] == 2
         _assert_no_private_keys(data)
     _run(check)
 

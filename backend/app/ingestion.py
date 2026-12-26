@@ -364,9 +364,9 @@ def recompute_risk_scores(target_date: date | None = None) -> int:
 
     districts = svc.table("districts").select("id").execute().data
     # C2: paginate in 1000-row pages (Supabase's default per-query cap).
-    # The 21-day window needs 64 districts x 22 days = 1408 rows; a
-    # single uncapped query silently returned only the newest 1000, so
-    # rainfall_observation_days came out as 14-15 instead of 21.
+    # The rain window needs 64 districts x (lag+1) days of rows
+    # (v1.1 lag 28 -> 1856 rows); a single uncapped query silently
+    # returned only the newest 1000 (Supabase default cap).
     weather_rows: list[dict[str, Any]] = []
     _page = 0
     while True:
