@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /moderation
+Disallow: /profile
+Disallow: /my-alerts
+Disallow: /submit-report
+Disallow: /reports
+
+Sitemap: https://denguesense-flax.vercel.app/sitemap.xml

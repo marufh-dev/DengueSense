@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Activity, AlertTriangle, CheckCircle2, ChevronRight, Compass, MapPin, Shield, X } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
 import RiskBadge from "../components/RiskBadge";
 import {
   requestDeviceGps,
@@ -17,6 +18,8 @@ const DistrictDrawer = lazy(() => import("../components/DistrictDrawer"));
 
 export default function DashboardPage() {
   const { lang, t } = useLanguage();
+  const { user, token } = useAuth();
+  const [reportsTotal, setReportsTotal] = useState(0);
   const [riskData, setRiskData] = useState(null);
   const [dataHealth, setDataHealth] = useState(null);
   const [reports, setReports] = useState([]);
@@ -213,8 +216,12 @@ export default function DashboardPage() {
     setLoading(true);
     Promise.allSettled([
       apiRequest("/api/districts/risk"),
-      apiRequest("/api/data-health"),
-      apiRequest("/api/reports?limit=10"),
+      apiRequest("/api/data-health", token ? { token } : {}),
+      // Phase 1 privacy: individual reports are signed-in only;
+      // anonymous visitors get the aggregate count.
+      token
+        ? apiRequest("/api/reports?limit=10", { token })
+        : apiRequest("/api/reports"),
     ]).then(([rk, dh, rep]) => {
       const failed = [];
       if (rk.status === "fulfilled") {
@@ -229,6 +236,7 @@ export default function DashboardPage() {
       }
       if (rep.status === "fulfilled") {
         setReports(rep.value.reports || []);
+        setReportsTotal(rep.value.total ?? (rep.value.reports || []).length);
       } else {
         failed.push("community reports");
       }
@@ -248,9 +256,16 @@ export default function DashboardPage() {
           return;
         }
       }
-      detectDeviceLocation(list);
+      if (user) {
+        detectDeviceLocation(list);
+      } else {
+        // Public visitor: no GPS permission prompt on first load.
+        const dhaka = list.find((d) => d.name_en === "Dhaka") || list[0];
+        if (dhaka) handleSelectDistrict(dhaka);
+      }
     });
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
 
   const handleSelectDistrict = (district) => {
     // Retest fix (bug 2): a polygon click can arrive as a stub
@@ -271,7 +286,7 @@ export default function DashboardPage() {
     }
     setSelected(d);
     setDetailLoading(true);
-    apiRequest(`/api/districts/${d.id}`)
+    apiRequest(`/api/districts/${d.id}`, token ? { token } : {})
       .then((res) => setDetail(res))
       .catch(() => setDetail(null))
       .finally(() => setDetailLoading(false));
@@ -618,7 +633,7 @@ export default function DashboardPage() {
         <div className="card kpi-card">
           <div className="kpi-label"><Activity size={14} /> {t.dashboard.activeReportsCount}</div>
           <div className="kpi-value tabular-nums">
-            {loading ? "…" : reports.length}
+            {loading ? "…" : reportsTotal}
           </div>
           <div className="kpi-sub">{t.dashboard.activeReportsSub}</div>
         </div>
@@ -660,6 +675,13 @@ export default function DashboardPage() {
           <h2 style={{ marginTop: 0 }}>{t.dashboard.recentReports}</h2>
           {loading ? (
             <p className="muted-empty">{t.dashboard.loading}</p>
+          ) : !user ? (
+            <p className="muted-empty">
+              {lang === "bn"
+                ? `${reportsTotal}টি অনুমোদিত নাগরিক প্রতিবেদন সক্রিয় আছে। বিস্তারিত দেখতে সাইন ইন করুন।`
+                : `${reportsTotal} approved community reports are active. Sign in to view report details.`}{" "}
+              <Link to="/login">{t.nav.signIn}</Link>
+            </p>
           ) : reports.length === 0 ? (
             <p className="muted-empty">{t.dashboard.noReports}</p>
           ) : (

@@ -10,6 +10,7 @@ from app.routes.data_health import data_health_bp
 from app.routes.districts import districts_bp
 from app.routes.health import health_bp
 from app.routes.moderation import moderation_bp
+from app.routes.public import public_bp
 from app.routes.reports import reports_bp
 from app.routes.admin import admin_bp
 
@@ -40,6 +41,7 @@ def create_app() -> Flask:
         return response
 
     app.register_blueprint(health_bp)
+    app.register_blueprint(public_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(districts_bp)
     app.register_blueprint(reports_bp)

@@ -14,11 +14,13 @@ import {
 } from "recharts";
 import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
 import RiskBadge from "../components/RiskBadge";
 
 export default function DistrictDetailPage() {
   const { id } = useParams();
   const { lang, t } = useLanguage();
+  const { user, token } = useAuth();
   const [days, setDays] = useState(30);
   const [detail, setDetail] = useState(null);
   const [history, setHistory] = useState(null);
@@ -35,11 +37,11 @@ export default function DistrictDetailPage() {
   useEffect(() => {
     setDetailError("");
     setDetailLoading(true);
-    apiRequest(`/api/districts/${id}`)
+    apiRequest(`/api/districts/${id}`, token ? { token } : {})
       .then(setDetail)
       .catch((e) => setDetailError(e.message))
       .finally(() => setDetailLoading(false));
-  }, [id]);
+  }, [id, token]);
 
   useEffect(() => {
     setHistoryError("");
@@ -220,7 +222,14 @@ export default function DistrictDetailPage() {
 
         <div className="card">
           <h3 style={{ marginTop: 0 }}>{t.detail.communityReports}</h3>
-          {approvedReports.length === 0 ? (
+          {!user ? (
+            <p className="muted-empty">
+              {lang === "bn"
+                ? `${detail?.approved_reports_count ?? 0}টি অনুমোদিত প্রতিবেদন আছে। বিস্তারিত দেখতে সাইন ইন করুন।`
+                : `${detail?.approved_reports_count ?? 0} approved reports. Sign in to view report details.`}{" "}
+              <Link to="/login">{t.nav.signIn}</Link>
+            </p>
+          ) : approvedReports.length === 0 ? (
             <p className="muted-empty">{t.detail.noReports}</p>
           ) : (
             <ul className="simple-list">

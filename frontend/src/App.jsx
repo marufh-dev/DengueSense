@@ -52,30 +52,9 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/summary" element={<PublicSummaryPage />} />
 
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute>
-                  <DashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/map"
-              element={
-                <ProtectedRoute>
-                  <MapPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/districts/:id"
-              element={
-                <ProtectedRoute>
-                  <DistrictDetailPage />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/map" element={<MapPage />} />
+            <Route path="/districts/:id" element={<DistrictDetailPage />} />
             <Route
               path="/reports"
               element={
@@ -92,22 +71,8 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/triage"
-              element={
-                <ProtectedRoute>
-                  <TriagePage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/prevention"
-              element={
-                <ProtectedRoute>
-                  <PreventionPage />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/triage" element={<TriagePage />} />
+            <Route path="/prevention" element={<PreventionPage />} />
             <Route
               path="/my-alerts"
               element={
@@ -124,14 +89,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/methodology"
-              element={
-                <ProtectedRoute>
-                  <MethodologyPage />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/methodology" element={<MethodologyPage />} />
             <Route
               path="/moderation"
               element={

@@ -1,36 +1,56 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, AlertTriangle, ArrowRight, Droplets, MapPin, ShieldCheck, Thermometer } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Droplets,
+  Map as MapIcon,
+  ShieldCheck,
+  Thermometer,
+} from "lucide-react";
 import { apiRequest } from "../api/client";
 import RiskBadge from "../components/RiskBadge";
 import { useLanguage } from "../context/LanguageContext";
 
+// Phase 1 public proof: this page is fully public and aggregate-only.
+// It never requests or renders individual community reports.
 export default function PublicSummaryPage() {
   const { lang, setLang } = useLanguage();
   const [districts, setDistricts] = useState([]);
   const [summary, setSummary] = useState({});
-  const [reports, setReports] = useState([]);
+  const [status, setStatus] = useState(null);
   const [selectedDistrictId, setSelectedDistrictId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    Promise.all([
+    Promise.allSettled([
       apiRequest("/api/districts/risk"),
-      apiRequest("/api/reports?limit=50"),
+      apiRequest("/api/public/status"),
     ])
-      .then(([riskRes, repRes]) => {
+      .then(([riskRes, statusRes]) => {
         if (!active) return;
-        const list = (riskRes.districts || []).slice().sort((a, b) => a.name_en.localeCompare(b.name_en));
-        setDistricts(list);
-        setSummary(riskRes.summary || {});
-        setReports(repRes.reports || []);
-        const dhaka = list.find((d) => d.name_en === "Dhaka") || list[0];
-        if (dhaka) setSelectedDistrictId(dhaka.id);
-      })
-      .catch((err) => {
-        if (active) setError(err.message || "Failed to load public summary");
+        if (riskRes.status === "fulfilled") {
+          const list = (riskRes.value.districts || [])
+            .slice()
+            .sort((a, b) => a.name_en.localeCompare(b.name_en));
+          setDistricts(list);
+          setSummary(riskRes.value.summary || {});
+          const dhaka = list.find((d) => d.name_en === "Dhaka") || list[0];
+          if (dhaka) setSelectedDistrictId(dhaka.id);
+        } else {
+          setError(
+            lang === "bn"
+              ? "জেলার তথ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।"
+              : "Could not load district data. Please try again later."
+          );
+        }
+        if (statusRes.status === "fulfilled") {
+          setStatus(statusRes.value);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -38,6 +58,7 @@ export default function PublicSummaryPage() {
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const selectedDistrict = useMemo(
@@ -45,12 +66,26 @@ export default function PublicSummaryPage() {
     [districts, selectedDistrictId]
   );
 
-  const districtReports = useMemo(
-    () => reports.filter((r) => !selectedDistrictId || r.district_id === selectedDistrictId),
-    [reports, selectedDistrictId]
+  const topRiskDistricts = useMemo(
+    () =>
+      districts
+        .filter((d) => d.environmental_score != null)
+        .slice()
+        .sort((a, b) => b.environmental_score - a.environmental_score)
+        .slice(0, 8),
+    [districts]
   );
 
   const highCriticalCount = (summary.HIGH || 0) + (summary.CRITICAL || 0);
+  const ingestion = status?.latest_ingestion;
+  const lastUpdated = ingestion?.completed_at
+    ? new Date(ingestion.completed_at).toLocaleString(
+        lang === "bn" ? "bn-BD" : "en-GB",
+        { timeZone: "Asia/Dhaka" }
+      )
+    : null;
+
+  const bn = lang === "bn";
 
   return (
     <div className="container" style={{ paddingTop: 28, paddingBottom: 48 }}>
@@ -58,15 +93,17 @@ export default function PublicSummaryPage() {
         <div>
           <span className="meta-label" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <Activity size={14} />
-            {lang === "bn" ? "সর্বজনীন জেলা সারসংক্ষেপ" : "PUBLIC DISTRICT RISK & REPORT SUMMARY"}
+            {bn ? "সর্বজনীন জেলা সারসংক্ষেপ" : "PUBLIC DISTRICT SUMMARY — NO SIGN-IN NEEDED"}
           </span>
           <h1 style={{ marginTop: 6 }}>
-            {lang === "bn" ? "ডেঙ্গুসেন্স জেলা ঝুঁকি ও প্রতিবেদন সারসংক্ষেপ" : "DengueSense District Summary"}
+            {bn
+              ? "ডেঙ্গুসেন্স বাংলাদেশ — ৬৪ জেলার সারসংক্ষেপ"
+              : "DengueSense Bangladesh — 64-District Summary"}
           </h1>
           <p className="subtitle">
-            {lang === "bn"
-              ? "লগইন ছাড়াই আপনার জেলার আবহাওয়া-ভিত্তিক ডেঙ্গু ঝুঁকি ও অনুমোদিত নাগরিক প্রতিবেদন দেখুন।"
-              : "View environmental dengue suitability and verified community reports in your district without signing in."}
+            {bn
+              ? "লগইন ছাড়াই সব জেলার আবহাওয়া-ভিত্তিক ডেঙ্গু উপযোগিতা (EDSI) দেখুন। এটি পরিবেশগত উপযোগিতার সূচক — নিশ্চিত রোগীর সংখ্যার পূর্বাভাস নয়।"
+              : "Environmental dengue suitability (EDSI) for every district, no sign-in needed. EDSI is a suitability index — not a validated forecast of confirmed cases."}
           </p>
         </div>
 
@@ -78,11 +115,49 @@ export default function PublicSummaryPage() {
           >
             {lang === "en" ? "বাংলা" : "EN"}
           </button>
+          <Link to="/map" className="btn btn-secondary" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <MapIcon size={15} />
+            {bn ? "ঝুঁকি মানচিত্র" : "Risk Map"}
+          </Link>
           <Link to="/login" className="btn btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            {lang === "bn" ? "সাইন ইন করুন" : "Sign In"}
+            {bn ? "সাইন ইন করুন" : "Sign In"}
             <ArrowRight size={15} />
           </Link>
         </div>
+      </div>
+
+      {/* Status strip: aggregate freshness/health only */}
+      <div
+        className="card"
+        style={{
+          marginTop: 16,
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "8px 24px",
+          alignItems: "center",
+          background: "#fafafb",
+        }}
+        aria-label={bn ? "সিস্টেমের অবস্থা" : "System status"}
+      >
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <CheckCircle2 size={15} color={status?.status === "ok" ? "#15803d" : "#b91c1c"} />
+          <strong>{bn ? "API অবস্থা:" : "API:"}</strong>{" "}
+          {status ? (status.status === "ok" ? (bn ? "সচল" : "Operational") : bn ? "সমস্যা" : "Degraded") : "…"}
+        </span>
+        <span>
+          <strong>{bn ? "সর্বশেষ তথ্য হালনাগাদ:" : "Last data update:"}</strong>{" "}
+          {lastUpdated || status?.latest_score_date || "—"}
+        </span>
+        <span>
+          <strong>{bn ? "হালনাগাদকৃত জেলা:" : "Districts updated:"}</strong>{" "}
+          {ingestion?.districts_updated != null
+            ? `${ingestion.districts_updated} / ${status?.districts_count ?? 64}`
+            : "—"}
+        </span>
+        <span>
+          <strong>{bn ? "তথ্যসহ জেলা:" : "Districts with data:"}</strong>{" "}
+          {status ? `${status.districts_with_data} / ${status.districts_count}` : "…"}
+        </span>
       </div>
 
       {error && (
@@ -97,134 +172,132 @@ export default function PublicSummaryPage() {
         <>
           <div className="kpi-grid" style={{ marginTop: 20 }}>
             <div className="card">
-              <div className="meta-label">{lang === "bn" ? "নজরদারিকৃত জেলা" : "MONITORED DISTRICTS"}</div>
+              <div className="meta-label">{bn ? "নজরদারিকৃত জেলা" : "MONITORED DISTRICTS"}</div>
               <div className="kpi-value">{districts.length} / 64</div>
             </div>
             <div className="card">
-              <div className="meta-label">{lang === "bn" ? "উচ্চ / জরুরি ঝুঁকি" : "HIGH / CRITICAL RISK"}</div>
+              <div className="meta-label">{bn ? "উচ্চ / জরুরি উপযোগিতা" : "HIGH / CRITICAL SUITABILITY"}</div>
               <div className="kpi-value" style={{ color: highCriticalCount > 0 ? "#b91c1c" : "inherit" }}>
                 {highCriticalCount}
               </div>
             </div>
             <div className="card">
-              <div className="meta-label">{lang === "bn" ? "অনুমোদিত নাগরিক প্রতিবেদন" : "VERIFIED REPORTS"}</div>
-              <div className="kpi-value">{reports.length}</div>
+              <div className="meta-label">{bn ? "অনুমোদিত নাগরিক প্রতিবেদন (মোট)" : "APPROVED COMMUNITY REPORTS (TOTAL)"}</div>
+              <div className="kpi-value">{status?.approved_reports_count ?? "—"}</div>
             </div>
           </div>
 
-          <div className="card" style={{ marginTop: 20 }}>
-            <div className="form-group" style={{ maxWidth: 420 }}>
-              <label htmlFor="public-summary-district">
-                {lang === "bn" ? "আপনার জেলা নির্বাচন করুন" : "Select Your District"}
-              </label>
-              <select
-                id="public-summary-district"
-                className="input-field"
-                value={selectedDistrictId}
-                onChange={(e) => setSelectedDistrictId(e.target.value)}
-              >
-                {districts.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {lang === "bn" ? d.name_bn || d.name_en : d.name_en} ({d.division})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {selectedDistrict && (
-              <div style={{ marginTop: 18, paddingTop: 18, borderTop: "1px solid var(--border-subtle)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-                  <div>
-                    <div className="meta-label">
-                      {selectedDistrict.division} · {selectedDistrict.district_code}
-                    </div>
-                    <h2 style={{ margin: "4px 0" }}>
-                      {lang === "bn" ? selectedDistrict.name_bn || selectedDistrict.name_en : selectedDistrict.name_en}
-                    </h2>
-                  </div>
-                  <RiskBadge level={selectedDistrict.risk_level} score={selectedDistrict.environmental_score} />
-                </div>
-
-                <div className="metric-grid" style={{ marginTop: 14 }}>
-                  <div className="card" style={{ background: "#fafafb" }}>
-                    <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                      <Thermometer size={13} />
-                      {lang === "bn" ? "তাপমাত্রা (সবশেষ)" : "LATEST TEMP"}
-                    </div>
-                    <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
-                      {selectedDistrict.score_explanation?.inputs?.latest_temp_c != null
-                        ? `${selectedDistrict.score_explanation.inputs.latest_temp_c} °C`
-                        : "—"}
-                    </div>
-                  </div>
-                  <div className="card" style={{ background: "#fafafb" }}>
-                    <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                      <Droplets size={13} />
-                      {lang === "bn" ? "আর্দ্রতা / ২১ দিনের বৃষ্টি" : "HUMIDITY / 21D RAIN"}
-                    </div>
-                    <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
-                      {selectedDistrict.score_explanation?.inputs?.latest_humidity_pct != null
-                        ? `${selectedDistrict.score_explanation.inputs.latest_humidity_pct}%`
-                        : "—"}{" "}
-                      ·{" "}
-                      {selectedDistrict.score_explanation?.inputs?.cumulative_rainfall_21d_mm != null
-                        ? `${selectedDistrict.score_explanation.inputs.cumulative_rainfall_21d_mm} mm`
-                        : "—"}
-                    </div>
-                  </div>
-                  <div className="card" style={{ background: "#fafafb" }}>
-                    <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                      <AlertTriangle size={13} />
-                      {lang === "bn" ? "জেলার অনুমোদিত প্রতিবেদন" : "DISTRICT APPROVED REPORTS"}
-                    </div>
-                    <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
-                      {selectedDistrict.approved_reports_count ?? districtReports.length}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="card" style={{ marginTop: 20 }}>
-            <h3 style={{ marginTop: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <MapPin size={16} />
-              {lang === "bn" ? "নির্বাচিত জেলার সাম্প্রতিক প্রতিবেদন" : "Recent Verified Reports in Selected District"}
-            </h3>
-
-            {districtReports.length === 0 ? (
-              <p style={{ color: "var(--ink-muted)", marginBottom: 0 }}>
-                {lang === "bn"
-                  ? "এই জেলায় এখনো কোনো অনুমোদিত নাগরিক প্রতিবেদন নেই।"
-                  : "No active approved community reports for this district yet."}
-              </p>
-            ) : (
-              <div style={{ display: "grid", gap: 12, marginTop: 12 }}>
-                {districtReports.map((r) => (
-                  <div
-                    key={r.id}
-                    style={{
-                      padding: 14,
-                      border: "1px solid var(--border-subtle)",
-                      background: "#fafafb",
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-                      <strong className="mono" style={{ fontSize: "0.85rem" }}>
-                        {r.report_type}
-                      </strong>
-                      <span className="meta-label">
-                        {r.district_name} · {new Date(r.created_at).toLocaleDateString()}
+          <div className="two-col-grid" style={{ marginTop: 20 }}>
+            <div className="card">
+              <h2 style={{ marginTop: 0, display: "flex", alignItems: "center", gap: 8 }}>
+                <AlertTriangle size={17} />
+                {bn ? "সর্বোচ্চ উপযোগিতার জেলা" : "Highest-Suitability Districts"}
+              </h2>
+              {topRiskDistricts.length === 0 ? (
+                <p style={{ color: "var(--ink-muted)" }}>
+                  {bn ? "এখনো কোনো জেলার তথ্য নেই।" : "No district data yet."}
+                </p>
+              ) : (
+                <ul className="simple-list">
+                  {topRiskDistricts.map((d) => (
+                    <li key={d.id} className="simple-list-item">
+                      <Link to={`/districts/${d.id}`} style={{ fontWeight: 600 }}>
+                        {bn ? d.name_bn || d.name_en : d.name_en}
+                      </Link>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                        <span className="meta-label">{d.division}</span>
+                        <RiskBadge level={d.risk_level} score={d.environmental_score} />
                       </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p style={{ marginTop: 12 }}>
+                <Link to="/methodology">
+                  {bn ? "EDSI কীভাবে হিসাব হয় জানুন" : "How EDSI is calculated"} →
+                </Link>
+              </p>
+            </div>
+
+            <div className="card">
+              <div className="form-group" style={{ maxWidth: 420 }}>
+                <label htmlFor="public-summary-district">
+                  {bn ? "আপনার জেলা নির্বাচন করুন" : "Select Your District"}
+                </label>
+                <select
+                  id="public-summary-district"
+                  className="input-field"
+                  value={selectedDistrictId}
+                  onChange={(e) => setSelectedDistrictId(e.target.value)}
+                >
+                  {districts.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {bn ? d.name_bn || d.name_en : d.name_en} ({d.division})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {selectedDistrict && (
+                <div style={{ marginTop: 18, paddingTop: 18, borderTop: "1px solid var(--border-subtle)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+                    <div>
+                      <div className="meta-label">
+                        {selectedDistrict.division} · {selectedDistrict.district_code}
+                      </div>
+                      <h2 style={{ margin: "4px 0" }}>
+                        {bn ? selectedDistrict.name_bn || selectedDistrict.name_en : selectedDistrict.name_en}
+                      </h2>
                     </div>
-                    <p style={{ margin: "8px 0 4px", fontSize: "0.92rem" }}>{r.description}</p>
-                    <div className="meta-label">
-                      {lang === "bn" ? "অবস্থান (গোপনীয়তা সুরক্ষিত):" : "Approx. Location:"} {r.latitude}, {r.longitude}
+                    <RiskBadge level={selectedDistrict.risk_level} score={selectedDistrict.environmental_score} />
+                  </div>
+
+                  <div className="metric-grid" style={{ marginTop: 14 }}>
+                    <div className="card" style={{ background: "#fafafb" }}>
+                      <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                        <Thermometer size={13} />
+                        {bn ? "তাপমাত্রা (সবশেষ)" : "LATEST TEMP"}
+                      </div>
+                      <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
+                        {selectedDistrict.score_explanation?.inputs?.latest_temp_c != null
+                          ? `${selectedDistrict.score_explanation.inputs.latest_temp_c} °C`
+                          : "—"}
+                      </div>
+                    </div>
+                    <div className="card" style={{ background: "#fafafb" }}>
+                      <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                        <Droplets size={13} />
+                        {bn ? "আর্দ্রতা / ২১ দিনের বৃষ্টি" : "HUMIDITY / 21D RAIN"}
+                      </div>
+                      <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
+                        {selectedDistrict.score_explanation?.inputs?.latest_humidity_pct != null
+                          ? `${selectedDistrict.score_explanation.inputs.latest_humidity_pct}%`
+                          : "—"}{" "}
+                        ·{" "}
+                        {selectedDistrict.score_explanation?.inputs?.cumulative_rainfall_21d_mm != null
+                          ? `${selectedDistrict.score_explanation.inputs.cumulative_rainfall_21d_mm} mm`
+                          : "—"}
+                      </div>
+                    </div>
+                    <div className="card" style={{ background: "#fafafb" }}>
+                      <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                        <AlertTriangle size={13} />
+                        {bn ? "জেলার অনুমোদিত প্রতিবেদন (মোট)" : "DISTRICT APPROVED REPORTS (TOTAL)"}
+                      </div>
+                      <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
+                        {selectedDistrict.approved_reports_count ?? 0}
+                      </div>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
+
+                  <p style={{ marginTop: 14 }}>
+                    <Link to={`/districts/${selectedDistrict.id}`}>
+                      {bn ? "জেলার বিস্তারিত ও ইতিহাস দেখুন" : "View district detail and history"} →
+                    </Link>
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
 
           <div
@@ -242,17 +315,20 @@ export default function PublicSummaryPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <ShieldCheck size={20} />
               <span>
-                {lang === "bn"
-                  ? "সম্পূর্ণ মানচিত্র, প্রতিবেদন জমা এবং টেলিগ্রাম সতর্কতার জন্য সাইন ইন করুন বা নতুন অ্যাকাউন্ট তৈরি করুন।"
-                  : "Sign in or register to access the interactive map, submit local reports, and enable Telegram/Email alerts."}
+                {bn
+                  ? "জলাবদ্ধতার প্রতিবেদন জমা দিতে ও টেলিগ্রাম/ইমেইল সতর্কতা পেতে সাইন ইন করুন। প্রতিবেদনের বিস্তারিত শুধু সাইন-ইন করা ব্যবহারকারীদের জন্য।"
+                  : "Sign in to submit waterlogging reports and enable Telegram/Email alerts. Report details are visible to signed-in users only."}
               </span>
             </div>
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <Link to="/prevention" className="btn btn-secondary">
+                {bn ? "প্রতিরোধ নির্দেশিকা" : "Prevention Guide"}
+              </Link>
               <Link to="/login" className="btn btn-primary">
-                {lang === "bn" ? "সাইন ইন" : "Sign In"}
+                {bn ? "সাইন ইন" : "Sign In"}
               </Link>
               <Link to="/register" className="btn btn-secondary">
-                {lang === "bn" ? "নিবন্ধন করুন" : "Register"}
+                {bn ? "নিবন্ধন করুন" : "Register"}
               </Link>
             </div>
           </div>
