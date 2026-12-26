@@ -7,6 +7,7 @@ import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -32,6 +33,8 @@ export default function DistrictDetailPage() {
   // Retest fix (bug 3): with no loading flags the page first rendered
   // empty charts while the requests were still in flight.
   const [detailLoading, setDetailLoading] = useState(true);
+  const [forecast, setForecast] = useState(null);
+  const [forecastError, setForecastError] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
 
   useEffect(() => {
@@ -51,6 +54,14 @@ export default function DistrictDetailPage() {
       .catch((e) => setHistoryError(e.message))
       .finally(() => setHistoryLoading(false));
   }, [id, days]);
+
+  useEffect(() => {
+    setForecast(null);
+    setForecastError(false);
+    apiRequest(`/api/districts/${id}/forecast`)
+      .then(setForecast)
+      .catch(() => setForecastError(true));
+  }, [id]);
 
   if (detailError) {
     return (
@@ -130,6 +141,108 @@ export default function DistrictDetailPage() {
           )}
         </p>
       )}
+
+
+      {/* Phase 3: why-high factor bars + 14-day suitability outlook.
+          Outlook failure is isolated: it never replaces the page. */}
+      {(() => {
+        const expl = rk?.score_explanation || {};
+        const contrib =
+          expl.factor_contributions ||
+          (expl.components && expl.weights
+            ? {
+                rainfall: 100 * expl.weights.rainfall * expl.components.rainfall_suitability,
+                temperature: 100 * expl.weights.temperature * expl.components.temperature_suitability,
+                humidity: 100 * expl.weights.humidity * expl.components.humidity_suitability,
+              }
+            : null);
+        const f = t.forecast;
+        const outlook = forecast?.outlook || [];
+        const scored = outlook.filter((o) => o.environmental_score != null);
+        const peak = scored.length
+          ? scored.reduce((a, b) => (b.environmental_score > a.environmental_score ? b : a))
+          : null;
+        const confLabel = { high: f.confHigh, medium: f.confMedium, low: f.confLow };
+        return (
+          <div className="two-col-grid" style={{ marginBottom: 24 }}>
+            <div className="card">
+              <h3 style={{ marginTop: 0 }}>{f.whyHigh}</h3>
+              {contrib ? (
+                <>
+                  {["rainfall", "temperature", "humidity"].map((key) => (
+                    <div key={key} style={{ marginBottom: 10 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between" }}>
+                        <span>{f[key]}</span>
+                        <span className="mono tabular-nums">
+                          {contrib[key].toFixed(1)} {f.points}
+                        </span>
+                      </div>
+                      <div style={{ height: 10, background: "#e4e4e7" }}>
+                        <div
+                          style={{
+                            height: "100%",
+                            width: `${Math.min(100, contrib[key])}%`,
+                            background: "#000000",
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  <p className="meta-label">
+                    {f.topDriver}:{" "}
+                    {f[expl.why_high?.top_driver ||
+                      Object.keys(contrib).reduce((a, b) => (contrib[b] > contrib[a] ? b : a))]}
+                    {" · "}
+                    {f.today}: {rk?.environmental_score ?? "—"} ({rk?.risk_level || "NO DATA"})
+                  </p>
+                </>
+              ) : (
+                <p className="muted-empty">NO DATA</p>
+              )}
+            </div>
+
+            <div className="card">
+              <h3 style={{ marginTop: 0 }}>{f.title}</h3>
+              <p className="meta-label">{f.subtitle}</p>
+              {forecastError ? (
+                <p className="muted-empty">{f.unavailable}</p>
+              ) : !forecast ? (
+                <p className="muted-empty">{f.loading}</p>
+              ) : (
+                <>
+                  <div style={{ width: "100%", height: 220 }}>
+                    <ResponsiveContainer>
+                      <LineChart data={outlook}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" />
+                        <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#000000" }} stroke="#000000" minTickGap={24} />
+                        <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#000000" }} stroke="#000000" />
+                        <Tooltip contentStyle={{ background: "#ffffff", borderColor: "#000000", borderRadius: 0, color: "#000000", boxShadow: "2px 2px 0px #000000", fontFamily: "monospace" }} />
+                        <ReferenceLine y={60} stroke="#a1a1aa" strokeDasharray="4 4" />
+                        <ReferenceLine y={70} stroke="#52525b" strokeDasharray="4 4" />
+                        <ReferenceLine y={95} stroke="#000000" strokeDasharray="4 4" />
+                        <Line type="monotone" dataKey="environmental_score" name="EDSI outlook" stroke="#000000" strokeWidth={2} dot={false} connectNulls />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  {peak && (
+                    <p className="meta-label">
+                      {f.peak}: {peak.environmental_score} ({peak.date}, {peak.risk_level}) ·{" "}
+                      {f.day14}: {scored[scored.length - 1].environmental_score} ·{" "}
+                      {f.confidence}: {confLabel[scored[scored.length - 1].confidence]} ·{" "}
+                      {scored[scored.length - 1].observed_rain_days}/29 {f.observedDays}
+                    </p>
+                  )}
+                  <p className="meta-label">
+                    <a href="https://open-meteo.com" target="_blank" rel="noreferrer">
+                      {f.attribution}
+                    </a>
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="two-col-grid">
         <div className="card">

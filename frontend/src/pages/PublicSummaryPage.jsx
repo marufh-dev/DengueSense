@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { apiRequest } from "../api/client";
 import RiskBadge from "../components/RiskBadge";
+import ForecastStrip from "../components/ForecastStrip";
 import { useLanguage } from "../context/LanguageContext";
 
 // Phase 1 public proof: this page is fully public and aggregate-only.
@@ -303,6 +304,8 @@ export default function PublicSummaryPage() {
               )}
             </div>
           </div>
+
+          <ForecastStrip />
 
           <div
             className="card"

@@ -64,6 +64,19 @@ def rainfall_suitability(cumulative_rain_mm: float | None) -> float | None:
     return 0.90
 
 
+def factor_contributions(s_rain: float, s_temp: float, s_humidity: float) -> dict[str, float]:
+    """Why-high decomposition: points each factor adds to the 0-100 score.
+
+    weight x suitability x 100 per factor; the three sum to the
+    (unrounded, unclamped) environmental score.
+    """
+    return {
+        "rainfall": round(100.0 * Config.ENV_WEIGHT_RAINFALL * s_rain, 2),
+        "temperature": round(100.0 * Config.ENV_WEIGHT_TEMPERATURE * s_temp, 2),
+        "humidity": round(100.0 * Config.ENV_WEIGHT_HUMIDITY * s_humidity, 2),
+    }
+
+
 def classify_risk_level(score: float | None) -> str:
     if score is None:
         return "NO DATA"
@@ -128,6 +141,17 @@ def calculate_environmental_score(
                 "temperature_suitability": s_t,
                 "humidity_suitability": s_h,
                 "rainfall_suitability": s_r,
+            },
+            # Phase 3 why-high: additive points per factor (sum ~= score)
+            # plus the single biggest driver. Additive fields only;
+            # existing consumers are unaffected.
+            "factor_contributions": factor_contributions(s_r, s_t, s_h),
+            "why_high": {
+                "top_driver": max(
+                    factor_contributions(s_r, s_t, s_h),
+                    key=factor_contributions(s_r, s_t, s_h).get,
+                ),
+                "factor_contributions": factor_contributions(s_r, s_t, s_h),
             },
             "inputs": {
                 "latest_temp_c": latest_temp,

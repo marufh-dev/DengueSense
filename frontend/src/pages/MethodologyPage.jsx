@@ -56,6 +56,17 @@ export default function MethodologyPage() {
         </p>
       </div>
 
+      <div className="card" style={{ marginTop: 20 }}>
+        <h2 style={{ marginTop: 0 }}>
+          {bn ? "১৪ দিনের আউটলুক ও কেন-উচ্চ ব্যাখ্যা" : "14-day outlook & why-high"}
+        </h2>
+        <p style={{ lineHeight: 1.6 }}>
+          {bn
+            ? "প্রতিটি জেলার পৃষ্ঠায় আগামী ১৪ দিনের আবহাওয়া-ভিত্তিক EDSI আউটলুক দেখানো হয়: Open-Meteo পূর্বাভাসের তাপমাত্রা/আর্দ্রতা ও ঘূর্ণায়মান ২৮ দিনের বৃষ্টির উইন্ডো (পর্যবেক্ষিত + পূর্বাভাস বৃষ্টি) দিয়ে একই v1.2 স্কোরিং। এটি ডেঙ্গু কেসের পূর্বাভাস নয়; সময় বাড়লে অনিশ্চয়তা বাড়ে এবং আস্থার স্তর দেখানো হয়। কেন-উচ্চ বারগুলো দেখায় বৃষ্টি, তাপমাত্রা ও আর্দ্রতা প্রত্যেকে স্কোরে কত পয়েন্ট যোগ করেছে। পাবলিক API নথি: docs/API.md (রিপোজিটরি)। আবহাওয়ার তথ্য: Open-Meteo.com (CC BY 4.0)।"
+            : "Each district page shows a 14-day weather-based EDSI outlook: the same v1.2 scoring applied to Open-Meteo forecast temperature/humidity and the rolling 28-day rainfall window (observed + forecast rain). It is not a dengue case forecast; uncertainty grows with horizon and a confidence label is shown. Why-high bars show how many points rainfall, temperature, and humidity each add to the score. Each day\u2019s outlook is also locked immutably for prospective scoring on /validation. Public API documentation: docs/API.md in the repository. Weather data by Open-Meteo.com (CC BY 4.0)."}
+        </p>
+      </div>
+
       <div className="card" style={{ marginTop: 24 }}>
         <h2 style={{ marginTop: 0 }}>{t.methodology.sourcesTitle}</h2>
         <div className="table-wrap">

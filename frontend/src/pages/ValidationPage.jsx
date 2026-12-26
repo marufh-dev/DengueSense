@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FlaskConical, Scale, TriangleAlert } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { apiRequest } from "../api/client";
 import results from "../data/validation-results.json";
 
 // Phase 2 validation lab. Every number on this page comes from
@@ -33,6 +34,88 @@ function Bar({ value, max, color }) {
       }}
     >
       <div style={{ width: `${pct}%`, height: "100%", background: color, borderRadius: 5 }} />
+    </div>
+  );
+}
+
+
+// Prospective scorecard: locked daily outlooks vs actual stored EDSI.
+// Live aggregate from GET /api/forecast/scorecard; honest empty state
+// until logging has run and the first target dates mature (14 days).
+function ProspectiveScorecard({ bn }) {
+  const [card, setCard] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    apiRequest("/api/forecast/scorecard")
+      .then((data) => { if (live) setCard(data); })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, []);
+  const started = card && card.status === "ok" && card.snapshots_count > 0;
+  return (
+    <div className="card" style={{ marginTop: 20 }}>
+      <h2 style={{ marginTop: 0 }}>
+        {bn ? "Prospective স্কোরকার্ড: লক করা আউটলুক বনাম প্রকৃত EDSI" : "Prospective scorecard: locked outlooks vs actual EDSI"}
+      </h2>
+      <p style={{ color: "var(--ink-muted)" }}>
+        {bn
+          ? "প্রতিদিনের ingestion-এর পর সেদিনের ১৪ দিনের আউটলুক (৬৪ জেলা) অপরিবর্তনীয়ভাবে লক করা হয় — পরে বদলানো যায় না। লক্ষ্য তারিখ পেরিয়ে গেলে লক করা স্কোর প্রকৃত সংরক্ষিত EDSI-এর সঙ্গে মাপা হয়। DGHS ভর্তির বিপরীতে স্কোরিং আসবে যখন ওই সময়ের ভর্তির তথ্য পাওয়া যাবে।"
+          : "After each daily ingestion, that day's 14-day outlook for all 64 districts is locked immutably — it cannot be edited later. Once a target date passes, the locked score is measured against the actual stored EDSI. Scoring against DGHS admissions follows when admissions data for the period exists."}
+      </p>
+      {!card && !failed && (
+        <p style={{ color: "var(--ink-muted)" }}>{bn ? "লোড হচ্ছে…" : "Loading…"}</p>
+      )}
+      {(failed || (card && !started)) && (
+        <p style={{ color: "var(--ink-muted)" }}>
+          {bn
+            ? "লগিং শুরু হবে deploy ও টেবিল তৈরির পর; প্রথম পরিণত (matured) স্কোর ১৪ দিনে। ততদিন এই অংশ খালি থাকবে — কোনো সংখ্যা বানানো হবে না।"
+            : "Logging starts after deploy and table creation; first matured scores in 14 days. Until then this section stays empty — no numbers are invented."}
+        </p>
+      )}
+      {started && (
+        <>
+          <p style={{ color: "var(--ink-muted)" }}>
+            {bn
+              ? `${card.snapshots_count}টি লক করা পূর্বাভাস · ${card.issued_dates_count}টি ইস্যু তারিখ (${card.first_issued_date} → ${card.last_issued_date}) · ফাঁক ${card.gap_count} দিন · পরিণত জোড়া ${card.matured_pairs}`
+              : `${card.snapshots_count} locked forecasts · ${card.issued_dates_count} issue dates (${card.first_issued_date} → ${card.last_issued_date}) · ${card.gap_count} gap day(s) · ${card.matured_pairs} matured pairs`}
+            {card.overall.mae != null &&
+              (bn
+                ? ` · সামগ্রিক MAE ${card.overall.mae}${card.overall.spearman != null ? `, Spearman ρ ${card.overall.spearman}` : ""}`
+                : ` · overall MAE ${card.overall.mae}${card.overall.spearman != null ? `, Spearman ρ ${card.overall.spearman}` : ""}`)}
+          </p>
+          {card.by_horizon.length > 0 ? (
+            <div className="table-wrap">
+              <table className="data-table validation-table">
+                <thead>
+                  <tr>
+                    <th>{bn ? "হরাইজন" : "Horizon"}</th>
+                    <th>n</th>
+                    <th>MAE</th>
+                    <th>Spearman ρ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {card.by_horizon.map((h) => (
+                    <tr key={h.horizon_days}>
+                      <td>{h.horizon_days}{bn ? " দিন" : "d"}</td>
+                      <td>{h.n}</td>
+                      <td>{h.mae}</td>
+                      <td>{h.spearman ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p style={{ color: "var(--ink-muted)" }}>
+              {bn
+                ? "লগিং চলছে; প্রথম লক্ষ্য তারিখ পরিণত হলেই হরাইজন অনুযায়ী MAE/ρ দেখা যাবে।"
+                : "Logging is running; per-horizon MAE/ρ appears once the first target dates mature."}
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -341,6 +424,8 @@ export default function ValidationPage() {
             : "Disclosure: the 2025–26 test period had already been inspected once for the v1.1 tradeoff decision, so it is not pristine for choosing between protocols. v1.2 selection used 2022–24 train data only and its test evaluation ran once, with no re-tuning after seeing it. Clean future proof will be prospective scoring."}
         </p>
       </div>
+
+      <ProspectiveScorecard bn={bn} />
 
       <div className="two-col-grid" style={{ marginTop: 20 }}>
         <div className="card">
