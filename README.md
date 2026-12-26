@@ -105,6 +105,7 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 - **Full Bilingual Localization:** Seamless instant switching between English and বাংলা across every component and analytic visualizer.
 - **Privacy-Preserving Geolocation:** Community coordinates are truncated to 2 decimal places (~1.1 km area), preventing personal address exposure while preserving epidemiological value.
 - **Free-Tier Operations:** Daily 07:00 Asia/Dhaka ingestion and a 10-minute API keep-alive run via cron-job.org, with UptimeRobot monitoring. GitHub Actions workflows exist in the repo but are currently disabled at the account level, so they are not the production path.
+- **Honest Impact Counters & Weekly Bulletin Draft (Phase 4):** `GET /api/public/impact` counts alert subscribers, delivered alerts, verified reports, locked forecasts and days live directly from system records (zeros shown honestly, no PII); the public summary page shows them. `GET /api/public/bulletin/latest` generates a Bangla+English weekly bulletin draft from real data for human approval — nothing is auto-posted. Outreach drafts live in `docs/outreach/phase4-outreach.md` (drafts only, sent only with owner approval).
 
 ---
 

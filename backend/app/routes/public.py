@@ -10,6 +10,8 @@ from flask import Blueprint, jsonify
 
 from app.config import Config
 from app.db import get_service_client
+from app.impact import build_bulletin, get_impact_counters
+from app.rate_limit import rate_limit
 from app.risk_scores import get_latest_risk_by_district, get_latest_score_date
 
 public_bp = Blueprint("public", __name__)
@@ -77,3 +79,23 @@ def public_status():
             "latest_ingestion": None,
             "model_version": Config.MODEL_VERSION,
         }), 503
+
+
+@public_bp.route("/api/public/impact", methods=["GET"])
+@rate_limit(60, 60, key_prefix="public_impact")
+def public_impact():
+    """Phase 4 aggregate impact counters (live counts, zeros honest)."""
+    try:
+        return jsonify(get_impact_counters(get_service_client())), 200
+    except Exception:
+        return jsonify({"error": "Impact counters temporarily unavailable"}), 503
+
+
+@public_bp.route("/api/public/bulletin/latest", methods=["GET"])
+@rate_limit(60, 60, key_prefix="public_bulletin")
+def public_bulletin_latest():
+    """Weekly bulletin DRAFT from real data; human approval before posting."""
+    try:
+        return jsonify(build_bulletin(get_service_client())), 200
+    except Exception:
+        return jsonify({"error": "Bulletin temporarily unavailable"}), 503
