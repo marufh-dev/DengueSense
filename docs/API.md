@@ -42,6 +42,30 @@ MODERATE 60–69.9, HIGH 70–94.9, CRITICAL ≥95.
 Aggregate system status: district counts, risk-tier totals, latest
 ingestion, model version, total approved reports.
 
+### `GET /api/public/impact`
+Phase 4 aggregate impact counters, counted live from system records
+at request time (60/min/IP): `districts_covered`,
+`alert_subscribers` (distinct active subscribers — no emails/chat
+ids), `alert_subscriptions`, `subscriber_districts`,
+`alerts_delivered` (notification_history rows with status `sent`,
+recorded only on genuine delivery), `verified_reports` (approved
+community reports), `districts_with_verified_reports`,
+`forecasts_locked` (forecast_snapshots rows; 0 with a note before
+the table exists), `days_live`, `ingestion_success_days`,
+`ingestion_streak_days`, `first/latest_ingestion_date`, `basis`,
+`model_version`, `notes`. Zeros are honest zeros — no estimates.
+
+### `GET /api/public/bulletin/latest`
+Weekly bulletin **draft** generated from real data (60/min/IP):
+top-5 highest-suitability districts with tiers and 7-day change
+(when score history exists), biggest 14-day risers, tier counts,
+prevention actions, validation one-liner (AUC 0.736, held-out
+2025–2026 DGHS admissions), impact snapshot, and ready-to-paste
+`text_en` / `text_bn`. Always `status: "draft"` with
+`requires_human_approval: true` — nothing is auto-posted anywhere.
+Missing inputs (no week-ago scores, outlook upstream down) degrade
+to explicit `notes`, never invented numbers.
+
 ### `GET /api/districts`
 All 64 districts. Optional `?division=<name>` filter.
 Returns `{districts: [{id, district_code, name_en, name_bn, division,

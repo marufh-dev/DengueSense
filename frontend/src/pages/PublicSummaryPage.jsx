@@ -22,6 +22,7 @@ export default function PublicSummaryPage() {
   const [districts, setDistricts] = useState([]);
   const [summary, setSummary] = useState({});
   const [status, setStatus] = useState(null);
+  const [impact, setImpact] = useState(null);
   const [selectedDistrictId, setSelectedDistrictId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -31,8 +32,9 @@ export default function PublicSummaryPage() {
     Promise.allSettled([
       apiRequest("/api/districts/risk"),
       apiRequest("/api/public/status"),
+      apiRequest("/api/public/impact"),
     ])
-      .then(([riskRes, statusRes]) => {
+      .then(([riskRes, statusRes, impactRes]) => {
         if (!active) return;
         if (riskRes.status === "fulfilled") {
           const list = (riskRes.value.districts || [])
@@ -51,6 +53,9 @@ export default function PublicSummaryPage() {
         }
         if (statusRes.status === "fulfilled") {
           setStatus(statusRes.value);
+        }
+        if (impactRes.status === "fulfilled") {
+          setImpact(impactRes.value);
         }
       })
       .finally(() => {
@@ -303,6 +308,36 @@ export default function PublicSummaryPage() {
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Phase 4 impact strip: live counts, zeros shown honestly */}
+          <div className="card" style={{ marginTop: 20 }} aria-label={bn ? "প্রভাবের হিসাব" : "Impact counters"}>
+            <h2 style={{ marginTop: 0 }}>
+              {bn ? "DengueSense এখন পর্যন্ত" : "DengueSense so far"}
+            </h2>
+            <div className="kpi-grid">
+              <div>
+                <div className="meta-label">{bn ? "সতর্কতা গ্রাহক" : "ALERT SUBSCRIBERS"}</div>
+                <div className="kpi-value">{impact?.alert_subscribers ?? "—"}</div>
+              </div>
+              <div>
+                <div className="meta-label">{bn ? "যাচাইকৃত নাগরিক প্রতিবেদন" : "VERIFIED COMMUNITY REPORTS"}</div>
+                <div className="kpi-value">{impact?.verified_reports ?? "—"}</div>
+              </div>
+              <div>
+                <div className="meta-label">{bn ? "নজরদারিকৃত জেলা" : "DISTRICTS COVERED"}</div>
+                <div className="kpi-value">{impact?.districts_covered ?? "—"}</div>
+              </div>
+              <div>
+                <div className="meta-label">{bn ? "সচল দিন (প্রতিদিন হালনাগাদ)" : "DAYS LIVE (DAILY UPDATES)"}</div>
+                <div className="kpi-value">{impact?.days_live ?? "—"}</div>
+              </div>
+            </div>
+            <p style={{ color: "var(--ink-muted)", marginBottom: 0 }}>
+              {bn
+                ? `পৌঁছে দেওয়া সতর্কতা: ${impact?.alerts_delivered ?? "—"} · লক করা পূর্বাভাস: ${impact?.forecasts_locked ?? "—"} · সব সংখ্যাই সিস্টেমের রেকর্ড থেকে সরাসরি গণনা — কোনো অনুমান নয়, শূন্য মানে শূন্যই।`
+                : `Alerts delivered: ${impact?.alerts_delivered ?? "—"} · Forecasts locked for prospective scoring: ${impact?.forecasts_locked ?? "—"} · Every number is a live count from system records — no estimates, zero means zero.`}
+            </p>
           </div>
 
           <ForecastStrip />
