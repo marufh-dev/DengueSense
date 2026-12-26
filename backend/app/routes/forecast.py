@@ -77,7 +77,7 @@ def district_forecast(district_id: str):
 @forecast_bp.route("/api/forecast/summary", methods=["GET"])
 @rate_limit(60, 60, key_prefix="forecast_summary")
 def forecast_summary():
-    """Top rising districts over the next 14 days (one upstream call)."""
+    """Top rising districts over the next 14 days (chunked upstream calls, 16 locations each)."""
     svc = get_service_client()
     districts = (
         svc.table("districts").select(DISTRICT_FIELDS).order("name_en").execute().data or []

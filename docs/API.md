@@ -18,8 +18,8 @@ MODERATE 60–69.9, HIGH 70–94.9, CRITICAL ≥95.
 
 - Forecast endpoints: 60 requests/minute per IP (HTTP 429 beyond that).
 - Outlooks are computed on request and cached server-side for 6 hours;
-  the all-district summary is a single upstream weather call per cache
-  window. Please cache responses on your side too and do not poll
+  the all-district summary is 4 chunked upstream weather calls
+  (16 locations each) per cache window. Please cache responses on your side too and do not poll
   faster than hourly — scores change at most daily (07:00 Asia/Dhaka
   ingestion) and outlooks at most every 6 hours.
 - Weather data by [Open-Meteo.com](https://open-meteo.com) under
@@ -129,7 +129,7 @@ Example day object (real shape; values illustrative):
 
 ### `GET /api/forecast/summary`
 Top 10 districts by projected EDSI change at day 14 vs the current
-score, computed for all 64 districts in one upstream weather call per
+score, computed for all 64 districts in chunked upstream weather calls (16 locations each) per
 6-hour cache window:
 
 ```json

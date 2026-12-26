@@ -94,9 +94,8 @@ def _mock_payload(n=1):
 
 def test_cache_and_stale_on_error():
     forecast._cache.clear()
-    resp = MagicMock()
+    resp = MagicMock(status_code=200, text="")
     resp.json.return_value = _mock_payload()
-    resp.raise_for_status.return_value = None
     with patch.object(forecast.requests, "get", return_value=resp) as mock_get:
         data, stale = get_forecast_weather([(23.81, 90.41)], TODAY)
         assert stale is False and len(data[0]["days"]) == 14
@@ -122,19 +121,78 @@ def test_unavailable_without_cache():
             pass
 
 
-def test_multi_location_single_request():
+def test_multi_location_chunked_requests():
     forecast._cache.clear()
-    resp = MagicMock()
-    resp.json.return_value = _mock_payload(n=64)
-    resp.raise_for_status.return_value = None
     locations = [(23.0 + i * 0.01, 90.0) for i in range(64)]
-    with patch.object(forecast.requests, "get", return_value=resp) as mock_get:
+
+    def fake_get(url, params=None, headers=None, timeout=None):
+        n = len(params["latitude"].split(","))
+        assert n <= 16  # ingestion-proven batch size
+        assert params["forecast_days"] == 15
+        assert "start_date" not in params and "end_date" not in params
+        assert headers["User-Agent"].startswith("DengueSense/")
+        resp = MagicMock(status_code=200, text="")
+        resp.json.return_value = _mock_payload(n=n)
+        return resp
+
+    with patch.object(forecast.requests, "get", side_effect=fake_get) as mock_get:
         data, stale = get_forecast_weather(locations, TODAY)
-        assert mock_get.call_count == 1
+        assert mock_get.call_count == 4  # 64 locations / 16 per request
         assert len(data) == 64 and stale is False
-        params = mock_get.call_args.kwargs["params"]
-        assert params["start_date"] == "2026-12-27"
-        assert params["end_date"] == "2027-01-09"
+        assert all(len(d["days"]) == 14 for d in data)
+    forecast._cache.clear()
+
+
+def test_retry_429_then_success():
+    forecast._cache.clear()
+    limited = MagicMock(status_code=429, text="rate limited")
+    limited.headers = {"Retry-After": "1"}
+    ok = MagicMock(status_code=200, text="")
+    ok.json.return_value = _mock_payload()
+    with patch.object(forecast.requests, "get", side_effect=[limited, ok]) as mock_get, \
+         patch.object(forecast.time, "sleep") as mock_sleep:
+        data, stale = get_forecast_weather([(23.81, 90.41)], TODAY)
+        assert stale is False and len(data[0]["days"]) == 14
+        assert mock_get.call_count == 2
+        mock_sleep.assert_called_once_with(1.0)
+    forecast._cache.clear()
+
+
+def test_persistent_503_unavailable_and_logged(caplog):
+    import logging
+
+    forecast._cache.clear()
+    down = MagicMock(status_code=503, text="upstream down")
+    down.headers = {}
+    with patch.object(forecast.requests, "get", return_value=down) as mock_get, \
+         patch.object(forecast.time, "sleep"), \
+         caplog.at_level(logging.WARNING, logger="app.forecast"):
+        try:
+            get_forecast_weather([(23.81, 90.41)], TODAY)
+            raise AssertionError("expected ForecastUnavailable")
+        except ForecastUnavailable:
+            pass
+        assert mock_get.call_count == forecast.MAX_ATTEMPTS
+    assert "HTTP 503" in caplog.text
+    forecast._cache.clear()
+
+
+def test_forecast_days_slice_drops_today():
+    # forecast_days=15 returns today + t+1..t+14; only t+1..t+14 kept.
+    forecast._cache.clear()
+    loc = {"daily": {
+        "time": [(TODAY + timedelta(days=h)).isoformat() for h in range(15)],
+        "temperature_2m_mean": [28.0] * 15,
+        "relative_humidity_2m_mean": [86.0] * 15,
+        "precipitation_sum": [5.0] * 15,
+    }}
+    resp = MagicMock(status_code=200, text="")
+    resp.json.return_value = loc
+    with patch.object(forecast.requests, "get", return_value=resp):
+        data, _ = get_forecast_weather([(23.81, 90.41)], TODAY)
+        dates = [d["date"] for d in data[0]["days"]]
+        assert dates[0] == "2026-12-27" and dates[-1] == "2027-01-09"
+        assert len(dates) == 14
     forecast._cache.clear()
 
 

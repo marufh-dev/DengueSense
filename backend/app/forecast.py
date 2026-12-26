@@ -2,11 +2,14 @@
 
 Compute-on-request, no tables/cron: Open-Meteo forecast (free,
 non-commercial, CC BY 4.0) per district centroid, cached in memory
-6h with stale-on-error. Multi-location requests are supported, so the
-all-64 summary is ONE upstream call per cache window; a single-district
+6h with stale-on-error. Locations are chunked 16/request (same batch
+size daily ingestion uses successfully from Render), so the all-64
+summary is 4 upstream calls per cache window; a single-district
 outlook is one call. Worst-case upstream budget if every district page
-is viewed every cache window: 64 + 1 calls / 6h ~= 260/day, far under
-Open-Meteo's free fair-use limit (10,000/day, 600/min).
+is viewed every cache window: 64 + 4 calls / 6h ~= 272/day, far under
+Open-Meteo's free fair-use limit (10,000/day, 600/min). Upstream
+failures are retried with backoff and logged with status/exception
+class so the cause is visible in server logs.
 
 Outlook EDSI uses the exact v1.2 scoring: rain summed over the rolling
 t-28..t window (observed stored rainfall for past days + forecast
@@ -16,6 +19,7 @@ silently zero-filled. This is a weather-suitability outlook, NOT a
 dengue case forecast; uncertainty grows with horizon.
 """
 
+import logging
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -33,10 +37,18 @@ from app.risk_engine import (
     temperature_suitability,
 )
 
+logger = logging.getLogger(__name__)
+
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 DHAKA_TZ = ZoneInfo("Asia/Dhaka")
 CACHE_TTL_SECONDS = 6 * 3600
 HORIZON_DAYS = 14
+LOCATIONS_PER_REQUEST = 16  # same batch size ingestion uses from Render
+MAX_ATTEMPTS = 3
+# Identify the app per Open-Meteo fair-use guidance; the default
+# python-requests UA on a shared cloud egress IP is likelier to be
+# rate-limited/blocked, and gives upstream no way to contact us.
+USER_AGENT = "DengueSense/1.2 (+https://denguesense-flax.vercel.app)"
 DISCLAIMER = (
     "Weather-based environmental suitability outlook (EDSI v1.2), not a "
     "dengue case forecast. Uncertainty grows with horizon; see /validation "
@@ -52,35 +64,118 @@ class ForecastUnavailable(Exception):
     pass
 
 
-def _fetch_open_meteo(locations: list[tuple[float, float]], today: date) -> list[dict[str, Any]]:
-    """One multi-location request for t+1..t+14. Returns per-location daily dicts."""
+def _fetch_chunk(locations: list[tuple[float, float]], today: date) -> list[dict[str, Any]]:
+    """One multi-location request (<=16) covering t+1..t+14.
+
+    Uses forecast_days (today + 14 more = 15 daily rows, sliced by date
+    below) instead of start_date/end_date: forecast_days is the param
+    shape daily ingestion already uses successfully against this same
+    endpoint from Render, so the outlook rides the proven-working
+    request pattern. Retries 429/5xx/network errors with backoff,
+    mirroring ingestion._request_with_retry (kept local to avoid
+    forecast -> ingestion -> db import coupling). Every failure is
+    logged with status/exception class before raising.
+    """
     params = {
         "latitude": ",".join(str(lat) for lat, _ in locations),
         "longitude": ",".join(str(lon) for _, lon in locations),
         "daily": "temperature_2m_mean,relative_humidity_2m_mean,precipitation_sum",
-        "start_date": (today + timedelta(days=1)).isoformat(),
-        "end_date": (today + timedelta(days=HORIZON_DAYS)).isoformat(),
+        "forecast_days": HORIZON_DAYS + 1,
         "timezone": "Asia/Dhaka",
     }
-    resp = requests.get(FORECAST_URL, params=params, timeout=20)
-    resp.raise_for_status()
-    payload = resp.json()
+    headers = {"User-Agent": USER_AGENT}
+    delay = 1.5
+    last_exc: Exception | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            resp = requests.get(FORECAST_URL, params=params, headers=headers, timeout=30)
+        except requests.RequestException as exc:
+            last_exc = exc
+            logger.warning(
+                "Open-Meteo forecast request error attempt %d/%d locations=%d: %s: %s",
+                attempt, MAX_ATTEMPTS, len(locations), type(exc).__name__, exc,
+            )
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(delay)
+                delay *= 2
+            continue
+        if resp.status_code == 429 or resp.status_code >= 500:
+            logger.warning(
+                "Open-Meteo forecast HTTP %d attempt %d/%d locations=%d body=%r",
+                resp.status_code, attempt, MAX_ATTEMPTS, len(locations),
+                (resp.text or "")[:200],
+            )
+            last_exc = ForecastUnavailable(f"Open-Meteo HTTP {resp.status_code}")
+            if attempt < MAX_ATTEMPTS:
+                wait = delay
+                if resp.status_code == 429:
+                    try:
+                        wait = min(float(resp.headers.get("Retry-After", delay * 2)), 10.0)
+                    except (TypeError, ValueError):
+                        wait = delay * 2
+                time.sleep(wait)
+                delay *= 2
+            continue
+        if resp.status_code != 200:
+            logger.error(
+                "Open-Meteo forecast HTTP %d locations=%d body=%r",
+                resp.status_code, len(locations), (resp.text or "")[:200],
+            )
+            raise ForecastUnavailable(f"Open-Meteo HTTP {resp.status_code}")
+        try:
+            payload = resp.json()
+        except ValueError as exc:
+            logger.error("Open-Meteo forecast non-JSON response locations=%d", len(locations))
+            raise ForecastUnavailable("Open-Meteo returned non-JSON response") from exc
+        break
+    else:
+        logger.error(
+            "Open-Meteo forecast failed after %d attempts locations=%d: %s",
+            MAX_ATTEMPTS, len(locations), last_exc,
+        )
+        raise ForecastUnavailable(f"Open-Meteo forecast unavailable: {last_exc}") from last_exc
     if isinstance(payload, dict):
         payload = [payload]
     if len(payload) != len(locations):
+        logger.error(
+            "Open-Meteo forecast location count mismatch: got %d want %d",
+            len(payload), len(locations),
+        )
         raise ForecastUnavailable("Open-Meteo returned unexpected location count")
+    first, last = today + timedelta(days=1), today + timedelta(days=HORIZON_DAYS)
     out = []
     for loc in payload:
         daily = loc.get("daily") or {}
         days = []
         for i, dstr in enumerate(daily.get("time") or []):
+            try:
+                d = date.fromisoformat(dstr)
+            except ValueError:
+                continue
+            if not (first <= d <= last):
+                continue
             days.append({
                 "date": dstr,
                 "temp_mean": (daily.get("temperature_2m_mean") or [None] * 99)[i],
                 "humidity_mean": (daily.get("relative_humidity_2m_mean") or [None] * 99)[i],
                 "rainfall_mm": (daily.get("precipitation_sum") or [None] * 99)[i],
             })
+        days.sort(key=lambda x: x["date"])
+        if len(days) != HORIZON_DAYS:
+            logger.error(
+                "Open-Meteo forecast day count mismatch: got %d want %d (range %s..%s)",
+                len(days), HORIZON_DAYS, first, last,
+            )
+            raise ForecastUnavailable("Open-Meteo returned unexpected day count")
         out.append({"days": days, "fetched_at": datetime.now(DHAKA_TZ).isoformat()})
+    return out
+
+
+def _fetch_open_meteo(locations: list[tuple[float, float]], today: date) -> list[dict[str, Any]]:
+    """Forecast weather for any number of locations, chunked 16/request."""
+    out: list[dict[str, Any]] = []
+    for i in range(0, len(locations), LOCATIONS_PER_REQUEST):
+        out.extend(_fetch_chunk(locations[i : i + LOCATIONS_PER_REQUEST], today))
     return out
 
 
@@ -105,7 +200,15 @@ def get_forecast_weather(
         with _lock:
             entry = _cache.get(key)
         if entry:
+            logger.warning(
+                "Open-Meteo forecast refresh failed, serving stale cache "
+                "locations=%d: %s: %s", len(locations), type(exc).__name__, exc,
+            )
             return entry["data"], True
+        logger.error(
+            "Open-Meteo forecast unavailable, no cache locations=%d: %s: %s",
+            len(locations), type(exc).__name__, exc,
+        )
         raise ForecastUnavailable(str(exc)) from exc
     with _lock:
         # Bound cache size (district entries + summary entry).
