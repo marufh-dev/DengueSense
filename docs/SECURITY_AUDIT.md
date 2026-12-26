@@ -9,7 +9,7 @@
 | **Git Secret Scan** | `git ls-files` | Pass — only `.env.example` tracked; `.env` is gitignored |
 | **Production Bundle Scan** | `frontend/dist/` | Pass — zero `service_role` / SMTP / Telegram secrets; zero `.map` source maps |
 | **Frontend Dependency Audit** | `npm audit --omit=dev --audit-level=high` | Pass — `0` high/critical vulnerabilities |
-| **RLS Verification** | Unauthenticated `anon` client against Supabase | Pass — public tables readable; private tables (`alert_subscriptions`, `user_profiles`, `moderation_audit_history`) return 0 rows; anon insert to `crowd_reports` rejected |
+| **RLS Verification (historical, at audit time)** | Unauthenticated `anon` client against Supabase | At that time: public tables readable; private tables returned 0 rows; anon insert rejected. Policy posture must be re-verified after any Supabase security-advisor warning — this row is not a current guarantee. |
 | **API Auth & RBAC Tests** | `pytest backend/tests/test_risk_engine_and_api.py` | Pass (`7/7`) — `401` on all protected routes without JWT; `403` when citizen calls `/api/moderation/reports`; `404` on unowned/missing alert delete |
 | **Security Headers** | Flask `after_request` | Pass — `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`, and `Cache-Control: no-store` on `/api/auth`, `/api/alerts`, `/api/moderation` |
 

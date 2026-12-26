@@ -9,8 +9,8 @@
    - Modular Blueprints (`health`, `districts`, `reports`, `moderation`, `alerts`, `data_health`).
    - Server-side JWT verification & role enforcement (`citizen`, `moderator`, `admin`) via Supabase Auth + `user_profiles`.
    - Explainable V1 Environmental Dengue Suitability Engine (`risk_engine.py`).
-3. **Supabase PostgreSQL + PostGIS (`supabase/migrations/`):**
-   - Version-controlled SQL migrations, spatial GIST indexes, and Row Level Security (RLS) on all tables.
-   - Private `report-photos` Storage bucket with signed URLs.
-4. **Data Ingestion Pipeline (`scripts/` & `.github/workflows/`):**
-   - Daily Open-Meteo Weather & Air Quality ingestion across all 64 district centroids in `Asia/Dhaka` timezone.
+3. **Supabase PostgreSQL + PostGIS:**
+   - Spatial GIST indexes; schema/policy SQL kept under `docs/sql/` and `data/`.
+   - Private `report-photos` Storage bucket with short-lived signed URLs (signed-in only).
+4. **Data Ingestion Pipeline (`scripts/` + cron-job.org):**
+   - Daily 07:00 Asia/Dhaka Open-Meteo Weather & Air Quality ingestion across all 64 district centroids, triggered via the secret-protected cron endpoint. GitHub Actions workflows are present but currently disabled at the account level.

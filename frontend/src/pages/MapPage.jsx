@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
 
 // Lazy-load heavy map components
 const BangladeshMap = lazy(() => import("../components/BangladeshMap"));
@@ -8,6 +9,7 @@ const DistrictDrawer = lazy(() => import("../components/DistrictDrawer"));
 
 export default function MapPage() {
   const { t, lang } = useLanguage();
+  const { token } = useAuth();
   const [districts, setDistricts] = useState([]);
   const [reports, setReports] = useState([]);
   const [division, setDivision] = useState("ALL");
@@ -26,7 +28,10 @@ export default function MapPage() {
     setLoadingData(true);
     Promise.allSettled([
       apiRequest("/api/districts/risk"),
-      apiRequest("/api/reports?limit=50"),
+      // Phase 1 privacy: report pins are signed-in only.
+      token
+        ? apiRequest("/api/reports?limit=50", { token })
+        : Promise.resolve({ reports: [] }),
     ]).then(([rk, rep]) => {
       const failed = [];
       if (rk.status === "fulfilled") {
@@ -44,7 +49,8 @@ export default function MapPage() {
       }
       setLoadingData(false);
     });
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
 
   const divisions = useMemo(() => {
     return ["ALL", ...Array.from(new Set(districts.map((d) => d.division))).sort()];
@@ -74,7 +80,7 @@ export default function MapPage() {
     setError("");
     setSelected(district);
     setLoading(true);
-    apiRequest(`/api/districts/${district.id}`)
+    apiRequest(`/api/districts/${district.id}`, token ? { token } : {})
       .then(setDetail)
       .catch(() => setDetail(null))
       .finally(() => setLoading(false));

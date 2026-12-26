@@ -17,14 +17,14 @@
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 - `ALLOWED_ORIGINS=https://denguesense-flax.vercel.app,http://localhost:5173`
 
-### GitHub Actions (`.github/workflows/daily_ingest.yml` & `keepalive.yml`)
-- Required secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
-- Optional free Gmail SMTP secrets: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER`, `SMTP_PASSWORD` (16-char App Password), `SMTP_FROM`
-- Optional Telegram secret: `TELEGRAM_BOT_TOKEN`
+### Production scheduling (cron-job.org + UptimeRobot)
+- Daily ingestion: cron-job.org calls the secret-protected `POST /api/cron/daily-ingest` at 07:00 Asia/Dhaka.
+- Keep-alive: cron-job.org pings `/api/health` every 10 minutes; UptimeRobot monitors the API and website every 5 minutes.
+- GitHub Actions workflows (`.github/workflows/`) exist in the repo but are currently disabled at the account level — they are not the production path. Do not create duplicate jobs.
 
 ## Maintenance
 - **Manual Ingestion / Backfill:**
   ```bash
   .venv/bin/python scripts/ingest_weather.py --days 7 --notify
   ```
-- **Keep Render Free Tier Warm:** `.github/workflows/keepalive.yml` pings `/api/health` every 10 minutes (requires GitHub Actions enabled on the account, or configure free UptimeRobot monitoring on `https://denguesense-api.onrender.com/api/health`).
+- **Keep Render Free Tier Warm:** cron-job.org pings `/api/health` every 10 minutes; UptimeRobot provides independent uptime alerts.

@@ -49,16 +49,27 @@ export default function Navbar() {
     "User";
   const firstName = rawDisplayName.trim().split(/\s+/)[0] || "User";
 
-  const navItems = [
-    { to: "/", label: t.nav.dashboard },
-    { to: "/map", label: t.nav.map },
-    { to: "/reports", label: t.nav.reports },
-    { to: "/submit-report", label: t.nav.submit },
-    { to: "/triage", label: t.nav.triage },
-    { to: "/prevention", label: t.nav.prevention },
-    { to: "/my-alerts", label: t.nav.alerts },
-    { to: "/methodology", label: t.nav.methodology },
-  ];
+  // Phase 1: public proof routes are visible without sign-in; report
+  // submission, alerts, and community detail stay signed-in only.
+  const navItems = user
+    ? [
+        { to: "/", label: t.nav.dashboard },
+        { to: "/map", label: t.nav.map },
+        { to: "/reports", label: t.nav.reports },
+        { to: "/submit-report", label: t.nav.submit },
+        { to: "/triage", label: t.nav.triage },
+        { to: "/prevention", label: t.nav.prevention },
+        { to: "/my-alerts", label: t.nav.alerts },
+        { to: "/methodology", label: t.nav.methodology },
+      ]
+    : [
+        { to: "/", label: t.nav.dashboard },
+        { to: "/map", label: t.nav.map },
+        { to: "/summary", label: lang === "bn" ? "সারসংক্ষেপ" : "Summary" },
+        { to: "/triage", label: t.nav.triage },
+        { to: "/prevention", label: t.nav.prevention },
+        { to: "/methodology", label: t.nav.methodology },
+      ];
 
   if (user && (role === "moderator" || role === "admin")) {
     navItems.push({ to: "/moderation", label: t.nav.moderation });
@@ -71,12 +82,12 @@ export default function Navbar() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <NavLink to={user ? "/" : "/login"} className="brand" onClick={() => setOpen(false)}>
+        <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
           <Activity size={18} color="var(--accent-primary)" />
           <span>{t.brand}</span>
         </NavLink>
 
-        {user && (
+        {(
           <nav className="nav-links" aria-label="Primary navigation">
             {navItems.map((item) => (
               <NavLink
@@ -131,7 +142,14 @@ export default function Navbar() {
             </div>
           )}
 
-          {user && (
+          {!user && (
+            <>
+              <NavLink to="/login" className="btn btn-secondary">{t.nav.signIn}</NavLink>
+              <NavLink to="/register" className="btn btn-primary">{t.nav.register}</NavLink>
+            </>
+          )}
+
+          {(
             <button
               type="button"
               className="btn btn-ghost mobile-menu-btn"
@@ -145,7 +163,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {user && open && (
+      {open && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {navItems.map((item) => (
             <NavLink
@@ -158,23 +176,36 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          <NavLink
-            to="/profile"
-            className="btn btn-secondary"
-            onClick={() => setOpen(false)}
-          >
-            <CurrentAvatar size={14} /> {firstName} ({role})
-          </NavLink>
+          {user ? (
+            <NavLink
+              to="/profile"
+              className="btn btn-secondary"
+              onClick={() => setOpen(false)}
+            >
+              <CurrentAvatar size={14} /> {firstName} ({role})
+            </NavLink>
+          ) : (
+            <>
+              <NavLink to="/login" className="btn btn-secondary" onClick={() => setOpen(false)}>
+                {t.nav.signIn}
+              </NavLink>
+              <NavLink to="/register" className="btn btn-primary" onClick={() => setOpen(false)}>
+                {t.nav.register}
+              </NavLink>
+            </>
+          )}
           <button type="button" className="btn btn-secondary" onClick={toggleLang}>
             <Languages size={14} /> {lang === "en" ? "বাংলায় দেখুন" : "Switch to English"}
           </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => { handleSignOut(); setOpen(false); }}
-          >
-            {t.nav.signOut} ({role})
-          </button>
+          {user && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => { handleSignOut(); setOpen(false); }}
+            >
+              {t.nav.signOut} ({role})
+            </button>
+          )}
         </nav>
       )}
     </header>

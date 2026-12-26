@@ -59,10 +59,37 @@ def _pin_within_district(
 def list_reports():
     """Return paginated approved community reports (plus own reports if authenticated).
 
-    Public responses expose generalized coordinates only (never raw residential coords).
+    Phase 1 privacy gate: anonymous callers receive aggregates only
+    (total + counts by type) — never individual descriptions,
+    coordinates, or photo flags. Report-level rows require sign-in;
+    signed-in responses expose generalized coordinates only (never raw
+    residential coords).
     """
     svc = get_service_client()
     user = get_optional_user()
+    if not user:
+        if request.args.get("mine", "").lower() == "true":
+            return jsonify({"error": "Authentication required"}), 401
+        rows = (
+            svc.table("crowd_reports")
+            .select("report_type")
+            .eq("status", "APPROVED")
+            .gt("expires_at", datetime.now(timezone.utc).isoformat())
+            .execute()
+            .data
+            or []
+        )
+        by_type: dict[str, int] = {}
+        for row in rows:
+            by_type[row["report_type"]] = by_type.get(row["report_type"], 0) + 1
+        return jsonify({
+            "reports": [],
+            "total": len(rows),
+            "by_type": by_type,
+            "aggregate_only": True,
+            "page": 1,
+            "limit": 0,
+        }), 200
     district_id = request.args.get("district_id", "").strip()
     report_type = request.args.get("report_type", "").strip()
     priority = request.args.get("priority", "").strip().upper()
@@ -352,7 +379,14 @@ def vote_report(report_id: str):
 
 @reports_bp.route("/api/reports/<report_id>/photo", methods=["GET"])
 def get_report_photo(report_id: str):
-    """Return a short-lived signed URL only if report is APPROVED or requester is owner/moderator."""
+    """Return a short-lived signed URL to signed-in users only.
+
+    Phase 1 privacy gate: photos are never served anonymously, even for
+    approved reports. Signed-in users may view approved report photos;
+    pending/rejected photos stay owner/moderator/admin only.
+    """
+    if not get_optional_user():
+        return jsonify({"error": "Authentication required"}), 401
     try:
         uuid.UUID(str(report_id))
     except (ValueError, TypeError):

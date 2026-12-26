@@ -12,12 +12,17 @@ A full-stack, multi-page public health informatics and environmental monitoring 
 - **Live Web Application:** [https://denguesense-flax.vercel.app](https://denguesense-flax.vercel.app)
 - **Live REST API:** [https://denguesense-api.onrender.com/api/health](https://denguesense-api.onrender.com/api/health)
 - **GitHub Repository:** [https://github.com/marufh-dev/DengueSense](https://github.com/marufh-dev/DengueSense)
+- **Public Summary (no sign-in):** [https://denguesense-flax.vercel.app/summary](https://denguesense-flax.vercel.app/summary)
+
+![DengueSense Bangladesh public district summary](docs/assets/public-summary.png)
+
+![DengueSense Bangladesh 64-district risk map](docs/assets/risk-map.png)
 
 ---
 
 ## What is DengueSense?
 
-DengueSense is a predictive environmental surveillance and civic action ecosystem tailored for Bangladesh. By shifting public health focus from **reactive post-infection treatment** to **proactive pre-transmission vector habitat suppression**, the platform provides actionable insights for citizens, municipal authorities, and researchers:
+DengueSense is an environmental suitability surveillance and civic action platform tailored for Bangladesh. EDSI is a provisional, explainable heuristic — it is not yet validated against DGHS case data and does not forecast confirmed infections. By shifting public health focus from **reactive post-infection treatment** to **proactive pre-transmission vector habitat suppression**, the platform provides actionable insights for citizens, municipal authorities, and researchers:
 
 1. **Environmental Dengue Suitability Index (EDSI):** A daily, explainable 0–100 heuristic modeled across all 64 validated district boundary polygons (`BGD-ADM2`) derived from 21-day cumulative precipitation, ambient temperatures, and relative humidity.
 2. **Citizen Waterlogging & Hotspot Reporting:** An authenticated community reporting pipeline allowing residents to flag standing water, uncleaned drains, and mosquito breeding clusters with photo documentation, rain tracking, and privacy-preserving GPS fuzzing.
@@ -37,7 +42,7 @@ Bangladesh experiences recurring, severe dengue outbreaks during and following t
 - **Monsoon Cloud Cover:** Optical earth-observation satellites (e.g., Sentinel-2, Landsat) cannot detect urban street-level waterlogging through persistent monsoon cloud decks.
 - **Information Asymmetry:** Citizens lack real-time district-level environmental risk insights, preventive guidance in their native language, and direct channels to notify authorities of standing water hotspots.
 
-**The Solution:** DengueSense combines daily automated Open-Meteo meteorological telemetry with ground-truth citizen reports. This provides early indicators **7 to 10 days before** *Aedes aegypti* mosquito larvae complete their aquatic cycle and emerge as adult vectors.
+**The Solution:** DengueSense combines daily automated Open-Meteo meteorological telemetry with moderated citizen reports, so suitability and standing-water signals are visible in one public, Bangla/English system. Lead-time performance against DGHS admissions is planned validation work, not a current claim.
 
 ---
 
@@ -50,7 +55,8 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 | **`/` (Dashboard)** | 64-District suitability KPI metrics, interactive Leaflet risk map, GPS auto-location, and local weather telemetry. | Public / Citizen |
 | **`/map` (Risk Map)** | Dedicated full-screen interactive choropleth map with administrative division filtering. | Public / Citizen |
 | **`/districts/:id`** | Historical climate analytics, 30/90-day temperature/rainfall charts, and air quality indices (PM2.5). | Public / Citizen |
-| **`/reports` (Community)** | Real-time feed of approved citizen waterlogging reports with privacy-fuzzed coordinates. | Public / Citizen |
+| **`/summary` (Public Summary)** | National picture, highest-suitability districts, system status, and aggregate report totals. | Public |
+| **`/reports` (Community)** | Feed of approved citizen waterlogging reports with privacy-fuzzed coordinates. Report details are signed-in only. | Citizen |
 | **`/submit-report`** | Citizen submission form with interactive coordinate picker, photo upload, and rainfall verification. | Citizen |
 | **`/triage` (Triage)** | Clinical symptom assessment tool categorizing cases based on WHO Group A/B/C warning signs. | Public |
 | **`/prevention`** | Interactive weekly source-reduction checklist and vector biology educational guide. | Public |
@@ -96,7 +102,7 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 - **100% Device-Responsive UI:** Fluid typography, custom horizontal scrollbars, and touch-optimized navigation across desktop, tablet, and mobile viewports.
 - **Full Bilingual Localization:** Seamless instant switching between English and বাংলা across every component and analytic visualizer.
 - **Privacy-Preserving Geolocation:** Community coordinates are truncated to 2 decimal places (~1.1 km area), preventing personal address exposure while preserving epidemiological value.
-- **High Availability & Zero Sleep:** Automated keepalive workflow pings the Render backend, Vercel frontend, and Supabase endpoints to prevent free-tier instances from spinning down.
+- **Free-Tier Operations:** Daily 07:00 Asia/Dhaka ingestion and a 10-minute API keep-alive run via cron-job.org, with UptimeRobot monitoring. GitHub Actions workflows exist in the repo but are currently disabled at the account level, so they are not the production path.
 
 ---
 
@@ -104,10 +110,10 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 
 - **Frontend:** React 19, Vite 6, React Router 7, Leaflet / React Leaflet, Recharts, Lucide React
 - **Backend:** Python 3.11+, Flask REST API, Gunicorn, `supabase-py`, `requests`
-- **Database & Storage:** Supabase PostgreSQL with PostGIS extensions, Row Level Security (RLS), Supabase Storage
+- **Database & Storage:** Supabase PostgreSQL with PostGIS extensions, Supabase Storage (private report-photo bucket, signed URLs), server-side JWT/RBAC in Flask
 - **Notification Services:** Telegram Bot API (`@denguesense_alert_bot`), Resend HTTP API & SMTP
 - **Geospatial & Climate Data:** Open-Meteo Historical & Forecast Weather APIs, geoBoundaries ADM2 Polygons
-- **Hosting & Infrastructure:** Vercel (Frontend SPA), Render (Flask REST Service), GitHub Actions (Keepalive CI)
+- **Hosting & Infrastructure:** Vercel (Frontend SPA), Render (Flask REST Service), cron-job.org (ingestion + keep-alive), UptimeRobot (monitoring)
 
 ---
 
@@ -160,8 +166,11 @@ npm run dev
 
 ### 3. Running Automated Tests
 ```bash
-# Execute full backend test suite (unit tests, risk heuristic, security RBAC)
-./.venv/bin/pytest backend/tests/test_risk_engine_and_api.py -v
+# Offline unit/privacy tests (no live database needed)
+./.venv/bin/pytest backend/tests/test_public_privacy.py backend/tests/test_audit_fixes.py backend/tests/test_retest_fixes.py -v
+# Note: test_risk_engine_and_api.py also contains live integration tests
+# that create/delete test users in Supabase — run those only against a
+# database you own and are prepared to modify.
 ```
 
 ---

@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from flask import Blueprint, jsonify, request
+from app.auth import get_optional_user
 from app.config import Config
 from app.db import get_service_client
 from app.risk_scores import get_latest_risk_by_district
@@ -129,22 +130,41 @@ def get_district_detail(district_id: str):
         .limit(1)
         .execute()
     )
-    reports_res = (
-        svc.table("crowd_reports")
-        .select("id, report_type, generalized_lat, generalized_lon, description, status, is_rain_event, congestion_level, priority, created_at, expires_at")
-        .eq("district_id", district_id)
-        .eq("status", "APPROVED")
-        .order("created_at", desc=True)
-        .limit(20)
-        .execute()
-    )
+    # Phase 1 privacy gate: individual community reports (description +
+    # generalized coordinates) are signed-in only. Anonymous callers get
+    # the aggregate count, never report-level fields.
+    user = get_optional_user()
+    if user:
+        reports_res = (
+            svc.table("crowd_reports")
+            .select("id, report_type, generalized_lat, generalized_lon, description, status, is_rain_event, congestion_level, priority, created_at, expires_at")
+            .eq("district_id", district_id)
+            .eq("status", "APPROVED")
+            .order("created_at", desc=True)
+            .limit(20)
+            .execute()
+        )
+        approved_reports = reports_res.data or []
+        approved_reports_count = len(approved_reports)
+    else:
+        count_res = (
+            svc.table("crowd_reports")
+            .select("id", count="exact")
+            .eq("district_id", district_id)
+            .eq("status", "APPROVED")
+            .limit(1)
+            .execute()
+        )
+        approved_reports = []
+        approved_reports_count = count_res.count or 0
 
     return jsonify({
         "district": d_res.data,
         "latest_risk": risk_res.data[0] if risk_res.data else None,
         "latest_weather": weather_res.data[0] if weather_res.data else None,
         "latest_air_quality": aq_res.data[0] if aq_res.data else None,
-        "approved_reports": reports_res.data,
+        "approved_reports": approved_reports,
+        "approved_reports_count": approved_reports_count,
     }), 200
 
 
