@@ -335,11 +335,13 @@ def build_bulletin(svc: Any, today: date | None = None) -> dict[str, Any]:
     return bulletin
 
 
-def _fmt_change(item: dict) -> str:
+def _fmt_change(item: dict, bn: bool = False) -> str:
     change = item.get("change_7d")
     if change is None:
         return ""
     sign = "+" if change > 0 else ""
+    if bn:
+        return f" (৭ দিন আগের তুলনায় {sign}{change})"
     return f" ({sign}{change} vs 7 days ago)"
 
 
@@ -365,7 +367,7 @@ def _render_text(b: dict, lang: str) -> str:
     for i, item in enumerate(b["top5_risk_districts"], 1):
         name = item["name_bn"] if bn and item.get("name_bn") else item["name_en"]
         lines.append(
-            f"{i}. {name} — {item['score']}/100 ({item['risk_level']}){_fmt_change(item)}"
+            f"{i}. {name} — {item['score']}/100 ({item['risk_level']}){_fmt_change(item, bn)}"
         )
     if not b["top5_risk_districts"]:
         lines.append("—" if not bn else "এখনো কোনো তথ্য নেই।")
@@ -376,9 +378,12 @@ def _render_text(b: dict, lang: str) -> str:
     if b["biggest_risers_14d"]:
         for item in b["biggest_risers_14d"]:
             name = item["name_bn"] if bn and item.get("name_bn") else item["name_en"]
+            peak = (
+                f"(সর্বোচ্চ {item['peak_score']}, {item['peak_date']})" if bn
+                else f"(peak {item['peak_score']} on {item['peak_date']})"
+            )
             lines.append(
-                f"• {name}: {item['current_score']} → {item['day14_score']} "
-                f"(peak {item['peak_score']} on {item['peak_date']})"
+                f"• {name}: {item['current_score']} → {item['day14_score']} {peak}"
             )
     else:
         lines.append("Outlook unavailable this week." if not bn
