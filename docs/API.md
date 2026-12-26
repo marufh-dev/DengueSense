@@ -24,6 +24,14 @@ MODERATE 60–69.9, HIGH 70–94.9, CRITICAL ≥95.
   ingestion) and outlooks at most every 6 hours.
 - Weather data by [Open-Meteo.com](https://open-meteo.com) under
   CC BY 4.0; attribution is required if you redistribute it.
+- Upstream routing note (2026-12-26): the API host's shared egress IP
+  exhausted Open-Meteo's free daily quota through other tenants
+  (HTTP 429 "Daily API request limit exceeded"), so forecast weather
+  fetches route through a Vercel serverless proxy
+  (`frontend/api/weather-proxy.js`, Bangladesh-bounds + 16-location
+  validated, 6h edge cache). Backend default proxy URL is in
+  `backend/app/forecast.py`; override with `FORECAST_PROXY_URL`
+  (empty string = direct Open-Meteo, e.g. local dev).
 - Validation dataset: "Daily District-Level Dengue Dataset of
   Bangladesh" (Kaggle, CC BY-SA 4.0), DGHS-sourced admissions; see
   `validation/README.md` for citation and cross-checks.

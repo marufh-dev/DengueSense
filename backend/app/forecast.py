@@ -20,6 +20,7 @@ dengue case forecast; uncertainty grows with horizon.
 """
 
 import logging
+import os
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -40,6 +41,19 @@ from app.risk_engine import (
 logger = logging.getLogger(__name__)
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+# Render's shared egress IP exhausts Open-Meteo's free daily quota via
+# other tenants (HTTP 429 "Daily API request limit exceeded", Render
+# logs 2026-12-26), so forecast fetches route through the Vercel
+# weather-proxy function (different egress + 6h edge cache) by default
+# -- no Render env change needed. Override with FORECAST_PROXY_URL;
+# set it to "" to fetch Open-Meteo directly (local dev).
+DEFAULT_FORECAST_PROXY_URL = "https://denguesense-flax.vercel.app/api/weather-proxy"
+
+
+def _forecast_endpoint() -> tuple[str, bool]:
+    """(url, via_proxy). Env unset -> proxy default; "" -> direct."""
+    proxy = os.getenv("FORECAST_PROXY_URL", DEFAULT_FORECAST_PROXY_URL).strip()
+    return (proxy, True) if proxy else (FORECAST_URL, False)
 DHAKA_TZ = ZoneInfo("Asia/Dhaka")
 CACHE_TTL_SECONDS = 6 * 3600
 HORIZON_DAYS = 14
@@ -76,19 +90,24 @@ def _fetch_chunk(locations: list[tuple[float, float]], today: date) -> list[dict
     forecast -> ingestion -> db import coupling). Every failure is
     logged with status/exception class before raising.
     """
+    url, via_proxy = _forecast_endpoint()
     params = {
         "latitude": ",".join(str(lat) for lat, _ in locations),
         "longitude": ",".join(str(lon) for _, lon in locations),
-        "daily": "temperature_2m_mean,relative_humidity_2m_mean,precipitation_sum",
-        "forecast_days": HORIZON_DAYS + 1,
-        "timezone": "Asia/Dhaka",
     }
+    if not via_proxy:
+        # Proxy fixes these server-side; direct mode sends them itself.
+        params.update({
+            "daily": "temperature_2m_mean,relative_humidity_2m_mean,precipitation_sum",
+            "forecast_days": HORIZON_DAYS + 1,
+            "timezone": "Asia/Dhaka",
+        })
     headers = {"User-Agent": USER_AGENT}
     delay = 1.5
     last_exc: Exception | None = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            resp = requests.get(FORECAST_URL, params=params, headers=headers, timeout=30)
+            resp = requests.get(url, params=params, headers=headers, timeout=30)
         except requests.RequestException as exc:
             last_exc = exc
             logger.warning(
@@ -99,7 +118,7 @@ def _fetch_chunk(locations: list[tuple[float, float]], today: date) -> list[dict
                 time.sleep(delay)
                 delay *= 2
             continue
-        if resp.status_code == 429 or resp.status_code >= 500:
+        if resp.status_code in (429, 502) or resp.status_code >= 500:
             logger.warning(
                 "Open-Meteo forecast HTTP %d attempt %d/%d locations=%d body=%r",
                 resp.status_code, attempt, MAX_ATTEMPTS, len(locations),

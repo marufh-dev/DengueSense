@@ -128,8 +128,11 @@ def test_multi_location_chunked_requests():
     def fake_get(url, params=None, headers=None, timeout=None):
         n = len(params["latitude"].split(","))
         assert n <= 16  # ingestion-proven batch size
-        assert params["forecast_days"] == 15
-        assert "start_date" not in params and "end_date" not in params
+        # Default route is the Vercel weather proxy (Render egress IP
+        # quota exhausted); proxy fixes daily/forecast_days/timezone
+        # server-side, so the backend sends ONLY lat/lon.
+        assert url == forecast.DEFAULT_FORECAST_PROXY_URL
+        assert set(params) == {"latitude", "longitude"}
         assert headers["User-Agent"].startswith("DengueSense/")
         resp = MagicMock(status_code=200, text="")
         resp.json.return_value = _mock_payload(n=n)
@@ -233,3 +236,32 @@ def test_forecast_route_public_and_graceful_503():
         assert res.status_code == 503
         assert res.get_json()["outlook"] == []
     assert client.get("/api/districts/not-a-uuid/forecast").status_code == 404
+
+
+def test_proxy_env_override_and_direct_mode(monkeypatch):
+    forecast._cache.clear()
+    seen = {}
+
+    def fake_get(url, params=None, headers=None, timeout=None):
+        seen.update(url=url, params=params)
+        resp = MagicMock(status_code=200, text="")
+        resp.json.return_value = _mock_payload()
+        return resp
+
+    # Empty env = direct Open-Meteo with full param shape (local dev).
+    monkeypatch.setenv("FORECAST_PROXY_URL", "")
+    with patch.object(forecast.requests, "get", side_effect=fake_get):
+        get_forecast_weather([(23.81, 90.41)], TODAY)
+    assert seen["url"] == forecast.FORECAST_URL
+    assert seen["params"]["forecast_days"] == 15
+    assert seen["params"]["timezone"] == "Asia/Dhaka"
+    assert "temperature_2m_mean" in seen["params"]["daily"]
+
+    # Custom proxy URL honored, lat/lon only.
+    forecast._cache.clear()
+    monkeypatch.setenv("FORECAST_PROXY_URL", "https://example.test/api/weather-proxy")
+    with patch.object(forecast.requests, "get", side_effect=fake_get):
+        get_forecast_weather([(23.81, 90.41)], TODAY)
+    assert seen["url"] == "https://example.test/api/weather-proxy"
+    assert set(seen["params"]) == {"latitude", "longitude"}
+    forecast._cache.clear()
