@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -20,27 +21,73 @@ ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
+# Render's shared egress IP exhausts Open-Meteo's free daily quota via
+# other tenants (HTTP 429 "Daily API request limit exceeded", proven
+# 2026-12-26; forecast outlook fixed via weather-proxy PR #7). Route
+# ingestion's archive/forecast/air-quality calls through the Vercel
+# open-meteo-proxy function (different egress + edge cache, allowlisted
+# mode/params, Bangladesh bounds) by default -- no Render env change
+# needed. Override with OPEN_METEO_PROXY_URL; set it to "" to fetch
+# Open-Meteo directly (local dev). Mirrors forecast.py's pattern.
+DEFAULT_OPEN_METEO_PROXY_URL = "https://denguesense-flax.vercel.app/api/open-meteo-proxy"
+USER_AGENT = "DengueSense/1.2 (+https://denguesense-flax.vercel.app)"
 
-def _request_with_retry(url: str, params: dict[str, Any], max_retries: int = 3) -> Any:
+
+def _open_meteo_endpoint(mode: str, direct_url: str, params: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """(url, params) for one ingestion Open-Meteo call.
+
+    Proxy mode sends a fixed mode enum (archive|forecast|air) and drops
+    timezone (proxy fixes Asia/Dhaka server-side); direct mode is the
+    original URL + params unchanged.
+    """
+    proxy = os.getenv("OPEN_METEO_PROXY_URL", DEFAULT_OPEN_METEO_PROXY_URL).strip()
+    if not proxy:
+        return direct_url, params
+    proxied = {k: v for k, v in params.items() if k != "timezone"}
+    proxied["mode"] = mode
+    return proxy, proxied
+
+
+def _request_with_retry(
+    url: str, params: dict[str, Any], max_retries: int = 3, mode: str = "open-meteo"
+) -> Any:
     """HTTP GET with timeout, exponential backoff, and 429 rate-limit handling."""
     delay = 1.5
     for attempt in range(max_retries):
         try:
-            resp = requests.get(url, params=params, timeout=30)
+            resp = requests.get(
+                url, params=params, headers={"User-Agent": USER_AGENT}, timeout=30
+            )
             if resp.status_code == 429:
                 wait = float(resp.headers.get("Retry-After", delay * 2))
-                logger.warning("Rate limited by %s; sleeping %.1fs", url, wait)
+                logger.warning(
+                    "Open-Meteo %s HTTP 429 attempt %d/%d; sleeping %.1fs body=%r",
+                    mode, attempt + 1, max_retries, wait, (resp.text or "")[:200],
+                )
                 time.sleep(wait)
                 delay *= 2
                 continue
+            if resp.status_code >= 400:
+                logger.warning(
+                    "Open-Meteo %s HTTP %d attempt %d/%d body=%r",
+                    mode, resp.status_code, attempt + 1, max_retries,
+                    (resp.text or "")[:200],
+                )
             resp.raise_for_status()
             return resp.json()
         except requests.RequestException as exc:
             if attempt == max_retries - 1:
+                logger.warning("Open-Meteo %s failed after %d attempts: %s", mode, max_retries, exc)
                 raise
-            logger.warning("Request error (%s), retrying in %.1fs: %s", url, delay, exc)
+            logger.warning(
+                "Open-Meteo %s request error attempt %d/%d, retrying in %.1fs: %s",
+                mode, attempt + 1, max_retries, delay, exc,
+            )
             time.sleep(delay)
             delay *= 2
+    # All attempts rate-limited: fail loudly instead of returning None
+    # into payload parsing.
+    raise requests.HTTPError(f"Open-Meteo {mode} HTTP 429 after {max_retries} attempts")
 
 
 def _chunk(items: list[Any], size: int) -> list[list[Any]]:
@@ -121,17 +168,15 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
             for batch in _chunk(districts, 16):
                 lats = ",".join(str(d["centroid_lat"]) for d in batch)
                 lons = ",".join(str(d["centroid_lon"]) for d in batch)
-                payload = _request_with_retry(
-                    ARCHIVE_URL,
-                    {
-                        "latitude": lats,
-                        "longitude": lons,
-                        "start_date": start_date.isoformat(),
-                        "end_date": archive_end.isoformat(),
-                        "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max,soil_moisture_0_to_7cm_mean",
-                        "timezone": "Asia/Dhaka",
-                    },
-                )
+                _url, _params = _open_meteo_endpoint("archive", ARCHIVE_URL, {
+                    "latitude": lats,
+                    "longitude": lons,
+                    "start_date": start_date.isoformat(),
+                    "end_date": archive_end.isoformat(),
+                    "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max,soil_moisture_0_to_7cm_mean",
+                    "timezone": "Asia/Dhaka",
+                })
+                payload = _request_with_retry(_url, _params, mode="archive")
                 results = payload if isinstance(payload, list) else [payload]
                 rows = []
                 for dist, item in zip(batch, results):
@@ -170,18 +215,16 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
         for batch in _chunk(districts, 16):
             lats = ",".join(str(d["centroid_lat"]) for d in batch)
             lons = ",".join(str(d["centroid_lon"]) for d in batch)
-            payload = _request_with_retry(
-                FORECAST_URL,
-                {
-                    "latitude": lats,
-                    "longitude": lons,
-                    "past_days": 7,
-                    "forecast_days": 1,
-                    "current": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
-                    "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max",
-                    "timezone": "Asia/Dhaka",
-                },
-            )
+            _url, _params = _open_meteo_endpoint("forecast", FORECAST_URL, {
+                "latitude": lats,
+                "longitude": lons,
+                "past_days": 7,
+                "forecast_days": 1,
+                "current": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
+                "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max",
+                "timezone": "Asia/Dhaka",
+            })
+            payload = _request_with_retry(_url, _params, mode="forecast")
             results = payload if isinstance(payload, list) else [payload]
             rows = []
             for dist, item in zip(batch, results):
@@ -255,17 +298,15 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
                 for batch in _chunk(districts, 16):
                     lats = ",".join(str(d["centroid_lat"]) for d in batch)
                     lons = ",".join(str(d["centroid_lon"]) for d in batch)
-                    payload = _request_with_retry(
-                        AIR_QUALITY_URL,
-                        {
-                            "latitude": lats,
-                            "longitude": lons,
-                            "past_days": 5,
-                            "forecast_days": 1,
-                            "hourly": "pm2_5,pm10,european_aqi,us_aqi",
-                            "timezone": "Asia/Dhaka",
-                        },
-                    )
+                    _url, _params = _open_meteo_endpoint("air", AIR_QUALITY_URL, {
+                        "latitude": lats,
+                        "longitude": lons,
+                        "past_days": 5,
+                        "forecast_days": 1,
+                        "hourly": "pm2_5,pm10,european_aqi,us_aqi",
+                        "timezone": "Asia/Dhaka",
+                    })
+                    payload = _request_with_retry(_url, _params, mode="air")
                     results = payload if isinstance(payload, list) else [payload]
                     aq_rows = []
                     for dist, item in zip(batch, results):

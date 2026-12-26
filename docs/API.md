@@ -31,7 +31,13 @@ MODERATE 60–69.9, HIGH 70–94.9, CRITICAL ≥95.
   (`frontend/api/weather-proxy.js`, Bangladesh-bounds + 16-location
   validated, 6h edge cache). Backend default proxy URL is in
   `backend/app/forecast.py`; override with `FORECAST_PROXY_URL`
-  (empty string = direct Open-Meteo, e.g. local dev).
+  (empty string = direct Open-Meteo, e.g. local dev). Daily ingestion
+  (archive + forecast + air-quality) routes the same way through
+  `frontend/api/open-meteo-proxy.js` — fixed mode enum
+  (`archive|forecast|air`, never a client-supplied host), allowlisted
+  parameters/variables, Bangladesh bounds, 16-location cap, edge cache
+  (archive 24h, forecast/air 1h); override with
+  `OPEN_METEO_PROXY_URL` (empty string = direct).
 - Validation dataset: "Daily District-Level Dengue Dataset of
   Bangladesh" (Kaggle, CC BY-SA 4.0), DGHS-sourced admissions; see
   `validation/README.md` for citation and cross-checks.
