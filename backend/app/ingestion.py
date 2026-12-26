@@ -308,6 +308,13 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
         # 4. Recompute daily risk scores for today_dhaka
         recompute_risk_scores(today_dhaka)
 
+        # 5. Lock today's 14-day outlook for prospective scoring.
+        # Failure-isolated: snapshot problems never fail ingestion.
+        from app.forecast_snapshots import lock_forecast_snapshots
+
+        snapshot_status = lock_forecast_snapshots(svc, today_dhaka)
+        logger.info("Forecast snapshot status: %s", snapshot_status)
+
         missing = [d["name_en"] for d in districts if d["id"] not in updated_district_ids]
         status = "success" if not missing and not errors else "partial"
         svc.table("ingestion_logs").update({
@@ -325,6 +332,7 @@ def ingest_weather(days_back: int = 7, include_air_quality: bool = True) -> dict
             "records_upserted": total_records,
             "missing_districts": missing,
             "errors": errors,
+            "forecast_snapshots": snapshot_status,
         }
 
     except Exception as exc:

@@ -6,6 +6,7 @@ import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
 import { useAuth } from "../context/AuthContext";
 import RiskBadge from "../components/RiskBadge";
+import ForecastStrip from "../components/ForecastStrip";
 import {
   requestDeviceGps,
   matchDistrictByCoordinates,
@@ -669,6 +670,8 @@ export default function DashboardPage() {
           </Suspense>
         </div>
       </section>
+
+      <ForecastStrip />
 
       <section className="two-col-grid" style={{ marginTop: 24 }}>
         <div className="card">

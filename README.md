@@ -64,6 +64,7 @@ DengueSense is structured into dedicated, multi-page routes with route-level cod
 | **`/profile` (Profile)** | User profile dashboard to manage tactical avatars, preferred alert email, and Telegram ID sync. | Authenticated |
 | **`/methodology`** | Scientific documentation on the EDSI mathematical weighting formula and data sources. | Public |
 | **`/validation`** | EDSI backtest vs DGHS admissions: lead-time correlation, outbreak-week AUC vs baselines, tier calibration, limitations. | Public |
+| **14-day outlook** | Per-district weather-based EDSI outlook (Open-Meteo forecast, rolling 28-day rain window) with why-high factor contributions and confidence labels; not a case forecast. Public API documented in [`docs/API.md`](docs/API.md). | Public |
 | **`/moderation`** | Verification queue for health officers and moderators to review or reject community reports. | Moderator / Admin |
 | **`/admin`** | Telemetry ingestion runner, user role management (RBAC), and municipal advisory dispatcher. | Admin |
 
