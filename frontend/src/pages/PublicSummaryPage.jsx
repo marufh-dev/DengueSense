@@ -14,6 +14,7 @@ import { apiRequest } from "../api/client";
 import RiskBadge from "../components/RiskBadge";
 import ForecastStrip from "../components/ForecastStrip";
 import { useLanguage } from "../context/LanguageContext";
+import { districtPath, tierForScore } from "../lib/edsi";
 
 // Phase 1 public proof: this page is fully public and aggregate-only.
 // It never requests or renders individual community reports.
@@ -82,7 +83,9 @@ export default function PublicSummaryPage() {
     [districts]
   );
 
-  const highCriticalCount = (summary.HIGH || 0) + (summary.CRITICAL || 0);
+  const highCriticalCount = districts.length
+    ? districts.filter((d) => ["HIGH", "CRITICAL"].includes(tierForScore(d.environmental_score))).length
+    : (summary.HIGH || 0) + (summary.CRITICAL || 0);
   const ingestion = status?.latest_ingestion;
   const lastUpdated = ingestion?.completed_at
     ? new Date(ingestion.completed_at).toLocaleString(
@@ -207,7 +210,7 @@ export default function PublicSummaryPage() {
                 <ul className="simple-list">
                   {topRiskDistricts.map((d) => (
                     <li key={d.id} className="simple-list-item">
-                      <Link to={`/districts/${d.id}`} style={{ fontWeight: 600 }}>
+                      <Link to={districtPath(d)} style={{ fontWeight: 600 }}>
                         {bn ? d.name_bn || d.name_en : d.name_en}
                       </Link>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -301,7 +304,7 @@ export default function PublicSummaryPage() {
                   </div>
 
                   <p style={{ marginTop: 14 }}>
-                    <Link to={`/districts/${selectedDistrict.id}`}>
+                    <Link to={districtPath(selectedDistrict)}>
                       {bn ? "জেলার বিস্তারিত ও ইতিহাস দেখুন" : "View district detail and history"} →
                     </Link>
                   </p>
@@ -335,8 +338,8 @@ export default function PublicSummaryPage() {
             </div>
             <p style={{ color: "var(--ink-muted)", marginBottom: 0 }}>
               {bn
-                ? `পৌঁছে দেওয়া সতর্কতা: ${impact?.alerts_delivered ?? "—"} · লক করা পূর্বাভাস: ${impact?.forecasts_locked ?? "—"} · সব সংখ্যাই সিস্টেমের রেকর্ড থেকে সরাসরি গণনা — কোনো অনুমান নয়, শূন্য মানে শূন্যই।`
-                : `Alerts delivered: ${impact?.alerts_delivered ?? "—"} · Forecasts locked for prospective scoring: ${impact?.forecasts_locked ?? "—"} · Every number is a live count from system records — no estimates, zero means zero.`}
+                ? `রেকর্ড করা সতর্কতা বিজ্ঞপ্তি: ${impact?.alerts_delivered ?? "—"} (সিমুলেটেড এন্ট্রি বাইরে পাঠানো হয়নি) · লক করা পূর্বাভাস: ${impact?.forecasts_locked ?? "—"} · সব সংখ্যাই সিস্টেমের রেকর্ড থেকে সরাসরি গণনা — কোনো অনুমান নয়, শূন্য মানে শূন্যই।`
+                : `Alert notifications recorded: ${impact?.alerts_delivered ?? "—"} (simulated entries were not delivered externally) · Forecasts locked for prospective scoring: ${impact?.forecasts_locked ?? "—"} · Every number is a live count from system records — no estimates, zero means zero.`}
             </p>
           </div>
 

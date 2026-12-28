@@ -295,8 +295,8 @@ export default function ProfilePage() {
 
             <p style={{ margin: "0 0 12px", fontSize: "0.84rem", color: "var(--ink-secondary)", lineHeight: 1.5 }}>
               {lang === "bn"
-                ? "এখানে আপনার ইমেইল এবং টেলিগ্রাম আইডি যুক্ত করুন যাতে আমাদের অটোমেটেড অ্যালার্ট ইঞ্জিন সরাসরি জরুরি বার্তা পাঠাতে পারে।"
-                : "Configure your alert dispatch destinations. When high-risk advisories are triggered, notifications are delivered directly to your verified inbox and Telegram."}
+                ? "এখানে আপনার ইমেইল এবং টেলিগ্রাম আইডি যুক্ত করুন। বাহ্যিক ডেলিভারি চালু থাকলে সতর্কতা পাঠানো হতে পারে; ‘সিমুলেটেড’ এন্ট্রি শুধু অ্যাপে রেকর্ড করা হয়, টেলিগ্রাম/এসএমএস/ইমেইলে পাঠানো হয় না।"
+                : "Configure your alert destinations. Alerts may be sent externally when delivery is configured; entries marked simulated are recorded in-app only and are not delivered via Telegram, SMS, or email."}
             </p>
 
             <div className="form-group">

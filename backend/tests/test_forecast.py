@@ -235,7 +235,11 @@ def test_forecast_route_public_and_graceful_503():
         res = client.get(f"/api/districts/{district['id']}/forecast")
         assert res.status_code == 503
         assert res.get_json()["outlook"] == []
-    assert client.get("/api/districts/not-a-uuid/forecast").status_code == 404
+    # Unknown slug (not a UUID, not a district name) is a clean 404.
+    empty_svc = MagicMock()
+    empty_svc.table.return_value.select.return_value.execute.return_value.data = []
+    with patch.object(routes, "get_service_client", return_value=empty_svc):
+        assert client.get("/api/districts/not-a-district/forecast").status_code == 404
 
 
 def test_proxy_env_override_and_direct_mode(monkeypatch):

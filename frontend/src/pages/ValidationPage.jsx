@@ -182,7 +182,7 @@ export default function ValidationPage() {
 
       <div className="kpi-grid" style={{ marginTop: 20 }}>
         <div className="card">
-          <div className="meta-label">{bn ? "২৮ দিনের লিডে সম্পর্ক (Spearman ρ)" : "SPEARMAN ρ AT 28-DAY LEAD"}</div>
+          <div className="meta-label">{bn ? "v1.2 · ২৮ দিনের লিডে সম্পর্ক (Spearman ρ)" : "v1.2 · SPEARMAN ρ AT 28-DAY LEAD"}</div>
           <div className="kpi-value">{v12Test.test_lead_spearman["28"].spearman_pooled}</div>
           <p style={{ color: "var(--ink-muted)", margin: "6px 0 0" }}>
             {bn
@@ -191,7 +191,7 @@ export default function ValidationPage() {
           </p>
         </div>
         <div className="card">
-          <div className="meta-label">{bn ? "প্রাদুর্ভাব-সপ্তাহ AUC (পরীক্ষা ২০২৫–২৬)" : "OUTBREAK-WEEK AUC (TEST 2025–26)"}</div>
+          <div className="meta-label">{bn ? "v1.2 · প্রাদুর্ভাব-সপ্তাহ AUC (পরীক্ষা ২০২৫–২৬)" : "v1.2 · OUTBREAK-WEEK AUC (TEST 2025–26)"}</div>
           <div className="kpi-value">{v12Test.test.roc_auc}</div>
           <p style={{ color: "var(--ink-muted)", margin: "6px 0 0" }}>
             {bn
@@ -200,7 +200,7 @@ export default function ValidationPage() {
           </p>
         </div>
         <div className="card">
-          <div className="meta-label">{bn ? "HIGH/CRITICAL সতর্কতা" : "HIGH/CRITICAL ALERT"}</div>
+          <div className="meta-label">{bn ? "v1.2 · HIGH/CRITICAL সতর্কতা" : "v1.2 · HIGH/CRITICAL ALERT"}</div>
           <div className="kpi-value">
             {Math.round(v12Test.test.alert.recall * 100)}% {bn ? "রিকল" : "recall"}
           </div>
@@ -221,11 +221,11 @@ export default function ValidationPage() {
 
       <div className="two-col-grid" style={{ marginTop: 20 }}>
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>{bn ? "লিড-টাইম: আজকের EDSI, পরের ভর্তি" : "Lead time: today's EDSI, later admissions"}</h2>
+          <h2 style={{ marginTop: 0 }}>{bn ? "লিড-টাইম (EDSI v1.0): আজকের EDSI, পরের ভর্তি" : "Lead time (EDSI v1.0): today's EDSI, later admissions"}</h2>
           <p style={{ color: "var(--ink-muted)" }}>
             {bn
-              ? "প্রতিটি জেলা-দিনে EDSI-এর সঙ্গে t+lag থেকে শুরু হওয়া ৭ দিনের ভর্তির Spearman সম্পর্ক। আবহাওয়ার উইন্ডো ফলাফলের আগেই শেষ হয়।"
-              : "Spearman correlation between EDSI on each district-day and admissions over the 7 days starting t+lag. The weather window ends before the outcome window."}
+              ? "এই টেবিলটি মূল v1.0 সূত্রের লিড-টাইম বিশ্লেষণ; উপরের শিরোনাম সংখ্যাগুলো বর্তমান v1.2-এর। প্রতিটি জেলা-দিনে v1.0 EDSI-এর সঙ্গে t+lag থেকে শুরু হওয়া ৭ দিনের ভর্তির Spearman সম্পর্ক। আবহাওয়ার উইন্ডো ফলাফলের আগেই শেষ হয়।"
+              : "This table is the original v1.0 lead-time analysis; the headline figures above are the current v1.2. Spearman correlation between v1.0 EDSI on each district-day and admissions over the 7 days starting t+lag. The weather window ends before the outcome window."}
           </p>
           <div className="table-wrap">
             <table className="data-table validation-table">
@@ -290,8 +290,8 @@ export default function ValidationPage() {
           </div>
           <p style={{ color: "var(--ink-muted)" }}>
             {bn
-              ? `সৎ পাঠ: EDSI শুধু-বৃষ্টিপাতকে হারায়, কিন্তু সাম্প্রতিক ভর্তি (পারসিস্টেন্স) ও ঋতুগত ধাঁচের কাছে হারে। শীর্ষ-১০ জেলা বাছাইয়ে EDSI-এর precision ${v11Test.test.precision_at_top10} — ভিত্তি হার ${test.outbreak_rate}-এর কাছাকাছি, অর্থাৎ জেলার মধ্যে র‍্যাংকিংয়ে EDSI এখনো দুর্বল।`
-              : `Honest read: EDSI beats rainfall-only but loses to recent admissions (persistence) and seasonality. Its precision@top-10 districts is ${v11Test.test.precision_at_top10}, near the ${test.outbreak_rate} base rate — cross-district ranking is still weak.`}
+              ? `সৎ পাঠ: EDSI শুধু-বৃষ্টিপাতকে হারায়, কিন্তু সাম্প্রতিক ভর্তি (পারসিস্টেন্স) ও ঋতুগত ধাঁচের কাছে হারে। শীর্ষ-১০ জেলা বাছাইয়ে v1.1-এর precision ${v11Test.test.precision_at_top10} — ভিত্তি হার ${test.outbreak_rate}-এর কাছাকাছি, অর্থাৎ জেলার মধ্যে র‍্যাংকিংয়ে EDSI এখনো দুর্বল।`
+              : `Honest read: EDSI beats rainfall-only but loses to recent admissions (persistence) and seasonality. v1.1's precision@top-10 districts is ${v11Test.test.precision_at_top10}, near the ${test.outbreak_rate} base rate — cross-district ranking is still weak.`}
           </p>
         </div>
       </div>

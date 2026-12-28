@@ -1,5 +1,6 @@
-import { Suspense, lazy } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Suspense, lazy, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { useLanguage } from "./context/LanguageContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -26,7 +27,40 @@ const ValidationPage = lazy(() => import("./pages/ValidationPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
 
+const ROUTE_TITLES = {
+  "/": ["Dashboard", "ড্যাশবোর্ড"],
+  "/map": ["Risk Map", "ঝুঁকি মানচিত্র"],
+  "/summary": ["Public Summary", "সর্বজনীন সারসংক্ষেপ"],
+  "/reports": ["Community Reports", "কমিউনিটি রিপোর্ট"],
+  "/submit-report": ["Submit Report", "রিপোর্ট জমা দিন"],
+  "/triage": ["Dengue Triage", "ডেঙ্গু ট্রায়াজ"],
+  "/prevention": ["Prevention", "সাপ্তাহিক প্রতিরোধ"],
+  "/my-alerts": ["My Alerts", "আমার সতর্কতা"],
+  "/profile": ["Profile", "প্রোফাইল"],
+  "/methodology": ["Methodology", "তথ্য ও পদ্ধতি"],
+  "/validation": ["Validation", "যাচাইকরণ"],
+  "/moderation": ["Moderation", "মডারেশন"],
+  "/admin": ["Admin", "প্রশাসন"],
+  "/login": ["Sign In", "সাইন ইন"],
+  "/register": ["Register", "নিবন্ধন"],
+  "/404": ["Page Not Found", "পৃষ্ঠা পাওয়া যায়নি"],
+  "/500": ["Something Went Wrong", "কিছু ভুল হয়েছে"],
+};
+
 export default function App() {
+  const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  useEffect(() => {
+    const bn = lang === "bn";
+    let entry = ROUTE_TITLES[pathname];
+    if (!entry && pathname.startsWith("/districts/")) {
+      const slug = decodeURIComponent(pathname.split("/")[2] || "");
+      const name = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      entry = [name || "District", name || "জেলা"];
+    }
+    if (!entry) entry = ROUTE_TITLES["/404"];
+    document.title = `${entry[bn ? 1 : 0]} — DengueSense Bangladesh`;
+  }, [pathname, lang]);
   return (
     <div
       style={{

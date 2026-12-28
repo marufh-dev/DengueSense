@@ -930,8 +930,27 @@ html[lang="bn"] {
 @media (max-width: 899px) {
   .nav-links,
   .nav-user-actions,
-  .nav-auth {
+  .nav-auth,
+  .nav-auth-public {
     display: none !important;
+  }
+  .topbar-inner {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .nav-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .mobile-menu-btn {
+    flex: 0 0 auto;
   }
   .mobile-menu-btn {
     display: inline-flex !important;

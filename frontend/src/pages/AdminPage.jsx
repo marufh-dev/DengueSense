@@ -172,9 +172,13 @@ export default function AdminPage() {
       const live = stats.live_sent ?? 0;
       const reachedDistricts = (stats.districts || []).join(", ") || "targeted area";
       const recipients = stats.recipients_count ?? 0;
-      let customMsg = `${t.admin.dispatchCustomSuccess}: ${sent} notifications dispatched`;
+      const simulated = stats.simulated ?? Math.max(0, sent - live);
+      let customMsg = `${t.admin.dispatchCustomSuccess}: ${sent} notifications recorded`;
       if (live > 0) {
-        customMsg += ` (${live} delivered live via Telegram & Email)`;
+        customMsg += ` (${live} reported sent live via Telegram/Email)`;
+      }
+      if (simulated > 0) {
+        customMsg += ` (${simulated} simulated — recorded in-app only, not delivered via Telegram/SMS/email)`;
       }
       customMsg += ` to ${recipients} active subscribers across [${reachedDistricts}].`;
       setSuccess(customMsg);
@@ -222,10 +226,10 @@ export default function AdminPage() {
       const simulated = res.stats?.simulated ?? 0;
       let msg = `${t.admin.dispatchSuccess} (${sent} notifications generated`;
       if (live > 0) {
-        msg += ` · ${live} delivered live via Telegram & Email`;
-        if (simulated > 0) msg += `, ${simulated} simulated`;
+        msg += ` · ${live} reported sent live via Telegram/Email`;
+        if (simulated > 0) msg += `, ${simulated} simulated (in-app only, not delivered externally)`;
       } else if (simulated > 0) {
-        msg += ` · recorded in user alert history; configure SMTP/Telegram for external delivery`;
+        msg += ` · simulated: recorded in user alert history only, not delivered via Telegram/SMS/email; configure SMTP/Telegram for external delivery`;
       }
       msg += `)`;
       setSuccess(msg);

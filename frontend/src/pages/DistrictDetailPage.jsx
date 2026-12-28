@@ -17,6 +17,7 @@ import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
 import { useAuth } from "../context/AuthContext";
 import RiskBadge from "../components/RiskBadge";
+import { normalizeTier } from "../lib/edsi";
 
 export default function DistrictDetailPage() {
   const { id } = useParams();
@@ -72,6 +73,12 @@ export default function DistrictDetailPage() {
   }
 
   const d = detail?.district;
+  useEffect(() => {
+    if (d) {
+      const name = lang === "bn" ? d.name_bn || d.name_en : d.name_en;
+      document.title = `${name} — DengueSense Bangladesh`;
+    }
+  }, [d, lang]);
   const rk = detail?.latest_risk;
   const weather = history?.weather_history || [];
   const aq = history?.air_quality_history || [];
@@ -193,7 +200,7 @@ export default function DistrictDetailPage() {
                     {f[expl.why_high?.top_driver ||
                       Object.keys(contrib).reduce((a, b) => (contrib[b] > contrib[a] ? b : a))]}
                     {" · "}
-                    {f.today}: {rk?.environmental_score ?? "—"} ({rk?.risk_level || "NO DATA"})
+                    {f.today}: {rk?.environmental_score ?? "—"} ({normalizeTier(rk?.risk_level, rk?.environmental_score)})
                   </p>
                 </>
               ) : (
@@ -226,7 +233,7 @@ export default function DistrictDetailPage() {
                   </div>
                   {peak && (
                     <p className="meta-label">
-                      {f.peak}: {peak.environmental_score} ({peak.date}, {peak.risk_level}) ·{" "}
+                      {f.peak}: {peak.environmental_score} ({peak.date}, {normalizeTier(peak.risk_level, peak.environmental_score)}) ·{" "}
                       {f.day14}: {scored[scored.length - 1].environmental_score} ·{" "}
                       {f.confidence}: {confLabel[scored[scored.length - 1].confidence]} ·{" "}
                       {scored[scored.length - 1].observed_rain_days}/29 {f.observedDays}

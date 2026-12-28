@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from flask import Blueprint, g, jsonify, request
 from app.auth import get_optional_user, require_auth
 from app.db import get_service_client
+from app.district_lookup import resolve_district
 from app.rate_limit import rate_limit
 
 reports_bp = Blueprint("reports", __name__)
@@ -24,6 +25,20 @@ MAX_PHOTO_BYTES = 5 * 1024 * 1024  # 5 MB
 # border pins and rounded (generalized) coordinates.
 _PIN_BUFFER_KM = 30.0
 _PIN_MAX_DISTANCE_KM = 75.0  # fallback when the district has no area
+_PIN_DISTANCE_CAP_KM = 90.0  # largest district needs ~74 km; cap bad area data
+# Plausible Bangladesh envelope (actual extent ~20.6-26.6N, 88.0-92.7E,
+# with a small margin for border/coastal pins and rounded coords).
+_BD_LAT_RANGE = (20.3, 26.8)
+_BD_LON_RANGE = (87.9, 92.8)
+
+
+def _coordinates_within_bangladesh(lat: float, lon: float) -> bool:
+    return (
+        math.isfinite(lat)
+        and math.isfinite(lon)
+        and _BD_LAT_RANGE[0] <= lat <= _BD_LAT_RANGE[1]
+        and _BD_LON_RANGE[0] <= lon <= _BD_LON_RANGE[1]
+    )
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -46,12 +61,21 @@ def _pin_within_district(
 ) -> bool:
     if centroid_lat is None or centroid_lon is None:
         return True  # cannot validate without a centroid; do not block
+    try:
+        centroid_lat, centroid_lon = float(centroid_lat), float(centroid_lon)
+    except (TypeError, ValueError):
+        return True
+    if not (math.isfinite(centroid_lat) and math.isfinite(centroid_lon)):
+        return True
     allowed = _PIN_MAX_DISTANCE_KM
     if area_sq_km:
         try:
-            allowed = math.sqrt(float(area_sq_km) / math.pi) + _PIN_BUFFER_KM
+            area = float(area_sq_km)
+            if math.isfinite(area) and area > 0:
+                allowed = math.sqrt(area / math.pi) + _PIN_BUFFER_KM
         except (TypeError, ValueError):
             pass
+    allowed = min(allowed, _PIN_DISTANCE_CAP_KM)
     return _haversine_km(lat, lon, centroid_lat, centroid_lon) <= allowed
 
 
@@ -192,19 +216,17 @@ def create_report():
     except (TypeError, ValueError):
         return jsonify({"error": "Valid latitude and longitude are required"}), 400
 
-    if not (20.3 <= lat <= 26.8 and 87.9 <= lon <= 92.8):
+    if not _coordinates_within_bangladesh(lat, lon):
         return jsonify({"error": "Coordinates must be within Bangladesh"}), 400
 
-    # Verify district exists
-    dist = (
-        svc.table("districts")
-        .select("id, name_en, centroid_lat, centroid_lon, area_sq_km")
-        .eq("id", district_id)
-        .maybe_single()
-        .execute()
+    # Verify district exists. Accepts a UUID or a name slug; an
+    # unresolvable id is a clean 400, never a PostgREST UUID-cast 500.
+    district = resolve_district(
+        svc, district_id, "id, name_en, centroid_lat, centroid_lon, area_sq_km"
     )
-    if not dist or not dist.data:
+    if not district:
         return jsonify({"error": "Invalid district_id"}), 400
+    district_id = district["id"]
 
     # C7: the pin must lie inside the selected district. Previously only
     # "inside Bangladesh" was checked, so a Bagerhat-area pin could be
@@ -212,14 +234,14 @@ def create_report():
     if not _pin_within_district(
         lat,
         lon,
-        dist.data.get("centroid_lat"),
-        dist.data.get("centroid_lon"),
-        dist.data.get("area_sq_km"),
+        district.get("centroid_lat"),
+        district.get("centroid_lon"),
+        district.get("area_sq_km"),
     ):
         return jsonify({
             "error": (
                 "The pin is outside the selected district "
-                f"({dist.data.get('name_en')}). Please place the pin inside "
+                f"({district.get('name_en')}). Please place the pin inside "
                 "that district, or select the district the pin falls in."
             )
         }), 400

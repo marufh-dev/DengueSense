@@ -1,4 +1,5 @@
 import { useLanguage } from "../context/LanguageContext";
+import { normalizeTier } from "../lib/edsi";
 
 const LEVEL_CLASS = {
   LOW: "badge-low",
@@ -10,8 +11,9 @@ const LEVEL_CLASS = {
 
 export default function RiskBadge({ level = "NO DATA", score = null }) {
   const { t } = useLanguage();
-  const cls = LEVEL_CLASS[level] || "badge-nodata";
-  const label = t.risk[level] || level;
+  const tier = normalizeTier(level, score);
+  const cls = LEVEL_CLASS[tier] || "badge-nodata";
+  const label = t.risk[tier] || tier;
   return (
     <span className={`badge ${cls}`}>
       <span>{label}</span>

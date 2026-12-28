@@ -1,22 +1,18 @@
 """Districts, environmental suitability risk, and historical weather routes."""
 
-import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from flask import Blueprint, jsonify, request
 from app.auth import get_optional_user
 from app.config import Config
 from app.db import get_service_client
-from app.risk_scores import get_latest_risk_by_district
+from app.district_lookup import resolve_district
+from app.risk_scores import get_latest_risk_by_district, normalize_risk_row
 
-
-def _is_valid_uuid(value: str) -> bool:
-    """True if value parses as a UUID (district ids are UUIDs)."""
-    try:
-        uuid.UUID(str(value))
-        return True
-    except (ValueError, TypeError):
-        return False
+_DISTRICT_FIELDS = (
+    "id, district_code, name_en, name_bn, division, "
+    "centroid_lat, centroid_lon, area_sq_km"
+)
 
 districts_bp = Blueprint("districts", __name__)
 DHAKA_TZ = ZoneInfo("Asia/Dhaka")
@@ -91,20 +87,13 @@ def list_districts_risk():
 
 @districts_bp.route("/api/districts/<district_id>", methods=["GET"])
 def get_district_detail(district_id: str):
-    # C4: a non-UUID id (e.g. "dhaka") made PostgREST raise on the UUID
-    # column and Flask returned 500. Unknown/non-UUID ids are 404.
-    if not _is_valid_uuid(district_id):
-        return jsonify({"error": "District not found"}), 404
+    # UUID or name slug (/api/districts/dhaka); unknown ids are 404,
+    # never a PostgREST UUID-cast 500 (C4).
     svc = get_service_client()
-    d_res = (
-        svc.table("districts")
-        .select("id, district_code, name_en, name_bn, division, centroid_lat, centroid_lon, area_sq_km")
-        .eq("id", district_id)
-        .maybe_single()
-        .execute()
-    )
-    if not d_res or not d_res.data:
+    district = resolve_district(svc, district_id, _DISTRICT_FIELDS)
+    if not district:
         return jsonify({"error": "District not found"}), 404
+    district_id = district["id"]  # resolved UUID for downstream queries
 
     risk_res = (
         svc.table("daily_risk_scores")
@@ -159,8 +148,9 @@ def get_district_detail(district_id: str):
         approved_reports_count = count_res.count or 0
 
     return jsonify({
-        "district": d_res.data,
-        "latest_risk": risk_res.data[0] if risk_res.data else None,
+        "district": district,
+        # Tier re-derived from the score (60/70/95), not the stored label.
+        "latest_risk": normalize_risk_row(risk_res.data[0]) if risk_res.data else None,
         "latest_weather": weather_res.data[0] if weather_res.data else None,
         "latest_air_quality": aq_res.data[0] if aq_res.data else None,
         "approved_reports": approved_reports,
@@ -189,12 +179,11 @@ def _dedupe_weather_by_date(rows: list[dict]) -> list[dict]:
 
 @districts_bp.route("/api/districts/<district_id>/history", methods=["GET"])
 def get_district_history(district_id: str):
-    if not _is_valid_uuid(district_id):
-        return jsonify({"error": "District not found"}), 404
     svc = get_service_client()
-    d_res = svc.table("districts").select("id, name_en").eq("id", district_id).maybe_single().execute()
-    if not d_res or not d_res.data:
+    district = resolve_district(svc, district_id, "id, name_en")
+    if not district:
         return jsonify({"error": "District not found"}), 404
+    district_id = district["id"]
 
     try:
         days = int(request.args.get("days", "30"))
@@ -238,11 +227,11 @@ def get_district_history(district_id: str):
         return {"first": min(dates), "last": max(dates), "days": len(dates)} if dates else None
 
     return jsonify({
-        "district": d_res.data,
+        "district": district,
         "days": days,
         "weather_history": weather,
         "air_quality_history": aq,
-        "risk_history": risk,
+        "risk_history": [normalize_risk_row(r) for r in (risk or [])],
         # Retest fix (bug 4): tell the frontend the actual coverage, so a
         # 30/90-day request over sparse data (risk scores exist only for
         # the days ingestion ran) never silently reads as a full range.
