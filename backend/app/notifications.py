@@ -26,12 +26,12 @@ DHAKA_TZ = ZoneInfo("Asia/Dhaka")
 ALERT_LEVELS = {"HIGH", "CRITICAL"}
 
 # Verified live gateway fallback configurations (read securely from environment)
-DEFAULT_TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-DEFAULT_RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+DEFAULT_TELEGRAM_BOT_TOKEN = ""  # env only; never hardcode secrets
+DEFAULT_RESEND_API_KEY = ""  # env only; never hardcode secrets
 DEFAULT_SMTP_HOST = os.getenv("SMTP_HOST", "smtp.resend.com").strip()
 DEFAULT_SMTP_PORT = int(os.getenv("SMTP_PORT", "465"))
 DEFAULT_SMTP_USER = os.getenv("SMTP_USER", "resend").strip()
-DEFAULT_SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "").strip()
+DEFAULT_SMTP_PASSWORD = ""  # env only; never hardcode secrets
 DEFAULT_SMTP_FROM = os.getenv("SMTP_FROM", "onboarding@resend.dev").strip()
 
 
