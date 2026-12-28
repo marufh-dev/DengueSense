@@ -1,6 +1,35 @@
 import { useEffect, useMemo, useState } from "react";
 import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
 import { useLanguage } from "../context/LanguageContext";
+import { normalizeTier } from "../lib/edsi";
+
+// Fit the whole country in view (audit 2026-12-28: fixed zoom 7 cropped
+// the north/south on narrow mobile screens). Refit on resize until the
+// user pans/zooms themselves.
+const BD_BOUNDS = [
+  [20.55, 88.0],
+  [26.65, 92.7],
+];
+function FitBangladesh({ disabled }) {
+  const map = useMap();
+  useEffect(() => {
+    if (disabled) return undefined;
+    let interacted = false;
+    const fit = () => {
+      if (!interacted) map.fitBounds(BD_BOUNDS, { padding: [8, 8], animate: false });
+    };
+    const mark = () => { interacted = true; };
+    fit();
+    map.on("dragstart", mark);
+    const onResize = () => { map.invalidateSize(); fit(); };
+    window.addEventListener("resize", onResize);
+    return () => {
+      map.off("dragstart", mark);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [map, disabled]);
+  return null;
+}
 
 function MapUpdater({ center, zoom }) {
   const map = useMap();
@@ -127,7 +156,7 @@ export default function BangladeshMap({
 
   const styleFeature = (feature) => {
     const d = resolveDistrict(feature);
-    const level = d?.risk_level || "NO DATA";
+    const level = normalizeTier(d?.risk_level, d?.environmental_score);
     const isSelected = d && d.id === selectedDistrictId;
 
     return {
@@ -146,7 +175,7 @@ export default function BangladeshMap({
       lang === "bn"
         ? d?.name_bn || props.name_bn || d?.name_en
         : d?.name_en || props.name_en;
-    const level = d?.risk_level || "NO DATA";
+    const level = normalizeTier(d?.risk_level, d?.environmental_score);
     const levelLabel = t.risk[level] || level;
     const scoreText =
       d?.environmental_score !== null && d?.environmental_score !== undefined
@@ -172,9 +201,10 @@ export default function BangladeshMap({
   return (
     <div className="map-wrapper" style={{ height }}>
       <MapContainer
-        center={[23.75, 90.35]}
+        center={[23.6, 90.35]}
         zoom={7}
-        minZoom={6}
+        zoomSnap={0.25}
+        minZoom={5}
         maxZoom={14}
         style={{ height: "100%", width: "100%", background: "#f8fafc" }}
       >
@@ -183,6 +213,7 @@ export default function BangladeshMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <FitBangladesh disabled={Boolean(userLocation)} />
         {/* Only center on userLocation if it is strictly within Bangladesh */}
         {userLocation &&
           userLocation.lat >= 20.5 &&
@@ -204,7 +235,7 @@ export default function BangladeshMap({
             className="alert-banner alert-error"
             style={{ position: "absolute", top: 12, left: 12, right: 12, zIndex: 500, marginBottom: 0 }}
           >
-            District boundaries could not be loaded. Please refresh the page.
+            {lang === "bn" ? "জেলার সীমানা লোড করা যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিফ্রেশ করুন।" : "District boundaries could not be loaded. Please refresh the page."}
           </div>
         )}
         {/* Device GPS Location Marker - Only displayed within Bangladesh */}
@@ -237,9 +268,9 @@ export default function BangladeshMap({
               >
                 <Popup autoPanPadding={[40, 40]} maxWidth={260}>
                   <div style={{ fontFamily: "monospace", fontSize: 12 }}>
-                    <strong>[DEVICE GPS LOCATION]</strong>
+                    <strong>{lang === "bn" ? "[ডিভাইসের জিপিএস অবস্থান]" : "[DEVICE GPS LOCATION]"}</strong>
                     <div style={{ marginTop: 4 }}>
-                      District: <strong>{userLocation.districtName}</strong>
+                      {lang === "bn" ? "জেলা" : "District"}: <strong>{userLocation.districtName}</strong>
                     </div>
                     <div style={{ color: "#71717a", fontSize: 11, marginTop: 2 }}>
                       {userLocation.lat.toFixed(4)}° N, {userLocation.lon.toFixed(4)}° E
@@ -270,7 +301,7 @@ export default function BangladeshMap({
               <strong>{t.submit.types[r.report_type] || r.report_type}</strong>
               {r.priority === "HIGH_WATERLOGGING_ALERT" && (
                 <div style={{ color: "#0369a1", fontWeight: 600, fontSize: 11, marginTop: 2 }}>
-                  HIGH WATERLOGGING ALERT
+                  {lang === "bn" ? "জরুরি জলাবদ্ধতা সংকেত" : "HIGH WATERLOGGING ALERT"}
                 </div>
               )}
               <div style={{ fontSize: 12, marginTop: 4 }}>{r.description}</div>

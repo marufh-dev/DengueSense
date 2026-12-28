@@ -107,7 +107,7 @@ export default function TriagePage() {
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span className="badge badge-high" style={{ background: "rgba(2, 132, 199, 0.15)", color: "#0284c7" }}>
-              WHO 2009 Clinical Aid
+              {t.triage.whoBadge}
             </span>
           </div>
           <h1 style={{ marginTop: 6 }}>{t.triage.title}</h1>
@@ -156,12 +156,18 @@ export default function TriagePage() {
                 <label className="meta-label">{t.triage.plateletCount}</label>
                 <input
                   type="number"
+                  min="0"
+                  step="1"
                   placeholder={t.triage.plateletPlaceholder}
                   className="input-field"
                   value={platelets}
                   onChange={(e) => setPlatelets(e.target.value)}
                   style={{ width: "100%", marginTop: 4 }}
+                  aria-describedby="platelet-hint"
                 />
+                <small id="platelet-hint" style={{ display: "block", marginTop: 4, fontSize: "0.78rem", lineHeight: 1.4, color: pltNum !== null && pltNum > 1000 ? "#b91c1c" : "var(--ink-secondary)" }}>
+                  {pltNum !== null && pltNum > 1000 ? t.triage.plateletTooHigh : t.triage.plateletHint}
+                </small>
               </div>
             </div>
 
@@ -209,7 +215,7 @@ export default function TriagePage() {
               <h3 style={{ margin: 0, fontSize: "0.95rem", color: "var(--risk-high-text, #ea580c)", display: "flex", alignItems: "center", gap: 6 }}>
                 <AlertTriangle size={15} /> {t.triage.warningsSection}
               </h3>
-              <span className="badge badge-high" style={{ fontSize: "0.72rem" }}>Hospital Observation</span>
+              <span className="badge badge-high" style={{ fontSize: "0.72rem" }}>{t.triage.hospitalObservation}</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
               {Object.keys(warnings).map((k) => (
@@ -231,7 +237,7 @@ export default function TriagePage() {
               <h3 style={{ margin: 0, fontSize: "0.95rem", color: "var(--color-critical, #dc2626)", display: "flex", alignItems: "center", gap: 6 }}>
                 <AlertOctagon size={15} /> {t.triage.severeSection}
               </h3>
-              <span className="badge badge-critical" style={{ fontSize: "0.72rem" }}>Emergency Resuscitation</span>
+              <span className="badge badge-critical" style={{ fontSize: "0.72rem" }}>{t.triage.emergencyResuscitation}</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
               {Object.keys(severe).map((k) => (
@@ -277,22 +283,18 @@ export default function TriagePage() {
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
                   <span style={{ fontSize: "1.5rem", fontWeight: 800, color: groupColor }}>
-                    Does not meet probable-dengue criteria
+                    {t.triage.notProbableTitle}
                   </span>
                 </div>
                 <p style={{ fontSize: "0.9rem", marginTop: 10, lineHeight: 1.5, color: "var(--ink-primary)" }}>
-                  Probable dengue requires fever plus at least two of the listed symptoms
-                  (headache, eye pain, muscle/joint pain, rash, nausea). Based on the
-                  answers above, this assessment does not meet those criteria, so no
-                  dengue action plan applies. Monitor for fever or new symptoms and
-                  seek medical advice if they develop.
+                  {t.triage.notProbableBody}
                 </p>
               </>
             ) : (
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
                   <span style={{ fontSize: "1.75rem", fontWeight: 800, color: groupColor }}>
-                    Group {group}
+                    {`${t.triage.groupLabel} ${group}`}
                   </span>
                   <span style={{ fontSize: "1rem", fontWeight: 700, color: groupColor }}>
                     — {t.triage.groups[group].title}

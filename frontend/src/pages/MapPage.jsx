@@ -158,7 +158,7 @@ export default function MapPage() {
                 style={{ height: "620px", display: "flex", alignItems: "center", justifyContent: "center" }}
               >
                 <span className="mono" style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
-                  LOADING NATIONAL RISK MAP...
+                  {lang === "bn" ? "জাতীয় ঝুঁকি মানচিত্র লোড হচ্ছে…" : "LOADING NATIONAL RISK MAP…"}
                 </span>
               </div>
             }

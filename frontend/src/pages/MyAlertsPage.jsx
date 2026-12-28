@@ -4,6 +4,21 @@ import { apiRequest } from "../api/client";
 import TelegramHelper, { extractTelegramId } from "../components/TelegramHelper";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
+import { normalizeTier, tierForScore } from "../lib/edsi";
+
+// Derive the displayed tier from the score in the record/message so a
+// stale label (e.g. EDSI 66 shown as HIGH) is corrected to MODERATE.
+function notificationTier(n) {
+  const score = n.environmental_score ?? n.score ?? n.edsi_score ??
+    (String(n.message || "").match(/EDSI[^0-9]*(\d+(?:\.\d+)?)/i)?.[1]);
+  return score != null ? tierForScore(score) : normalizeTier(n.risk_level, null);
+}
+function notificationMessage(n) {
+  const tier = notificationTier(n);
+  const msg = String(n.message || "");
+  if (!n.risk_level || n.risk_level === tier) return msg;
+  return msg.replace(new RegExp(`\\b${n.risk_level}\\b`, "i"), tier);
+}
 
 export default function MyAlertsPage() {
   const { user, token } = useAuth();
@@ -322,6 +337,7 @@ export default function MyAlertsPage() {
           )}
 
           <h3 style={{ marginTop: 20 }}>{t.alerts.historyTitle}</h3>
+          <p className="meta-label" style={{ marginTop: 0 }}>{t.alerts.simulatedNote}</p>
           {notifications.length === 0 ? (
             <p className="muted-empty">{t.alerts.noNotifs}</p>
           ) : (
@@ -330,9 +346,9 @@ export default function MyAlertsPage() {
                 <li key={n.id} className="simple-list-item">
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <strong>{n.risk_level}</strong>
+                      <strong>{notificationTier(n)}</strong>
                       <span className="badge" style={{ fontSize: "0.72rem", padding: "2px 6px", display: "inline-flex", alignItems: "center", gap: 4 }}>
-                        {n.channel === "telegram" ? <><Send size={11} /> Telegram</> : <><Mail size={11} /> Email</>}
+                        {n.channel === "telegram" ? <><Send size={11} /> Telegram</> : n.channel === "sms" ? <>SMS</> : <><Mail size={11} /> Email</>}
                       </span>
                       <span className="badge badge-low" style={{
                         fontSize: "0.7rem",
@@ -340,10 +356,10 @@ export default function MyAlertsPage() {
                         background: n.status === "sent" ? "rgba(22, 163, 74, 0.15)" : "rgba(2, 132, 199, 0.15)",
                         color: n.status === "sent" ? "#16a34a" : "#0284c7"
                       }}>
-                        {n.status === "sent" ? "Delivered" : "Simulated"}
+                        {n.status === "sent" ? t.alerts.recordedBadge : t.alerts.simulatedBadge}
                       </span>
                     </div>
-                    <div className="meta-label" style={{ marginTop: 4 }}>{n.message}</div>
+                    <div className="meta-label" style={{ marginTop: 4 }}>{notificationMessage(n)}</div>
                   </div>
                   <span className="mono meta-label">{n.alert_date}</span>
                 </li>

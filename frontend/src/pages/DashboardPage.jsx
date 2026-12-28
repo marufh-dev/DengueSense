@@ -6,6 +6,7 @@ import { apiRequest } from "../api/client";
 import { useLanguage } from "../context/LanguageContext";
 import { useAuth } from "../context/AuthContext";
 import RiskBadge from "../components/RiskBadge";
+import { tierForScore } from "../lib/edsi";
 import ForecastStrip from "../components/ForecastStrip";
 import {
   requestDeviceGps,
@@ -257,13 +258,10 @@ export default function DashboardPage() {
           return;
         }
       }
-      if (user) {
-        detectDeviceLocation(list);
-      } else {
-        // Public visitor: no GPS permission prompt on first load.
-        const dhaka = list.find((d) => d.name_en === "Dhaka") || list[0];
-        if (dhaka) handleSelectDistrict(dhaka);
-      }
+      // GPS only after an explicit user action (audit 2026-12-28):
+      // no auto-detect / permission prompt / warning on load.
+      const dhaka = list.find((d) => d.name_en === "Dhaka") || list[0];
+      if (dhaka) handleSelectDistrict(dhaka);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
@@ -293,9 +291,20 @@ export default function DashboardPage() {
       .finally(() => setDetailLoading(false));
   };
 
-  const summary = riskData?.summary || {};
   const districts = riskData?.districts || [];
-  const withData = districts.filter((d) => d.risk_level !== "NO DATA").length;
+  // Canonical tiers from scores (LOW<60 MOD 60–69.9 HIGH 70–94.9
+  // CRITICAL>=95); do not trust a stale summary/risk_level.
+  const summary = districts.length
+    ? districts.reduce(
+        (acc, d) => {
+          const tier = tierForScore(d.environmental_score);
+          if (tier !== "NO DATA") acc[tier] = (acc[tier] || 0) + 1;
+          return acc;
+        },
+        { LOW: 0, MODERATE: 0, HIGH: 0, CRITICAL: 0 }
+      )
+    : riskData?.summary || {};
+  const withData = districts.filter((d) => d.environmental_score != null).length;
   const latestLog = dataHealth?.latest_log;
 
   return (
@@ -306,25 +315,8 @@ export default function DashboardPage() {
           <p className="subtitle">{t.dashboard.subtitle}</p>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            onClick={() => detectDeviceLocation()}
-            disabled={locating}
-            className="btn btn-secondary"
-            style={{ height: 32, padding: "0 10px", fontSize: "11px" }}
-            title={t.dashboard.detectLocation}
-          >
-            <MapPin size={13} />
-            <span>
-              {locating
-                ? t.dashboard.locating.toUpperCase()
-                : userLocation
-                ? userLocation.districtName.toUpperCase()
-                : t.dashboard.detectLocation.toUpperCase()}
-            </span>
-          </button>
           {latestLog && (
-            <div className="freshness-pill">
+            <div className="freshness-pill" style={lang === "bn" ? { textTransform: "none", fontFamily: "inherit" } : undefined}>
               <CheckCircle2 size={14} color="#000000" />
               <span>
                 {t.dashboard.lastIngest}:{" "}
@@ -374,22 +366,20 @@ export default function DashboardPage() {
             />
             <div>
               <strong>
-                [{userLocation.source === "gps"
-                  ? (lang === "bn" ? "সঠিক জিপিএস সংযুক্ত" : "PRECISE GPS LOCKED")
-                  : (lang === "bn" ? "জেলা নির্বাচিত" : "DISTRICT SELECTED")}]:{" "}
+                [{userLocation.source === "gps" ? t.dashboard.gpsLocked : t.dashboard.districtSelected}]:{" "}
                 {userLocation.districtName.toUpperCase()}
                 {userLocation.subdistrict ? ` (${userLocation.subdistrict})` : ""}
               </strong>
               <span style={{ color: "var(--ink-secondary)", marginLeft: 8 }}>
                 {userLocation.source === "gps"
-                  ? `(${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · Accuracy ±${userLocation.accuracy || 10}m · Boundary Verified)`
-                  : `(Centroid: ${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · Manual Telemetry Active)`}
+                  ? `(${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · ${t.dashboard.accuracy} ±${userLocation.accuracy || 10}m · ${t.dashboard.boundaryVerified})`
+                  : `(${t.dashboard.centroid}: ${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · ${t.dashboard.manualActive})`}
               </span>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: "11px", color: "var(--ink-secondary)" }}>
-              {lang === "bn" ? "পরিবর্তন:" : "Switch:"}
+              {t.dashboard.switchDistrict}
             </span>
             <select
               id="dashboard-switch-district"
@@ -397,7 +387,7 @@ export default function DashboardPage() {
               onChange={(e) => handleManualLocationChange(e.target.value)}
               className="input-field"
               style={{ height: 26, padding: "0 6px", fontSize: "11px", width: "auto" }}
-              title="Change your active district"
+              title={t.dashboard.switchDistrict}
             >
               {districts.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -410,12 +400,10 @@ export default function DashboardPage() {
               disabled={locating}
               className="btn btn-secondary"
               style={{ height: 26, padding: "0 8px", fontSize: "10.5px" }}
-              title="Acquire live GPS lock"
+              title={t.dashboard.detectGps}
             >
               <MapPin size={11} style={{ marginRight: 4 }} />
-              {locating
-                ? (lang === "bn" ? "জিপিএস খোঁজা হচ্ছে..." : "ACQUIRING GPS...")
-                : (lang === "bn" ? "সঠিক জিপিএস শনাক্ত করুন" : "DETECT PRECISE GPS")}
+              {locating ? t.dashboard.acquiringGps : t.dashboard.detectGps}
             </button>
           </div>
         </div>
@@ -439,8 +427,8 @@ export default function DashboardPage() {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Compass size={16} />
             <div>
-              <strong>[LOCATION NOT DETECTED]:</strong>{" "}
-              <span>Enable device GPS for pinpoint local district telemetry, or choose your district:</span>
+              <strong>[{t.dashboard.locationPromptTitle}]:</strong>{" "}
+              <span>{t.dashboard.locationPrompt}</span>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -452,7 +440,7 @@ export default function DashboardPage() {
               className="input-field"
               style={{ height: 26, padding: "0 6px", fontSize: "11px", width: "auto" }}
             >
-              <option value="" disabled>Select your District...</option>
+              <option value="" disabled>{t.dashboard.selectDistrict}</option>
               {districts.map((d) => (
                 <option key={d.id} value={d.id}>
                   {lang === "bn" ? d.name_bn || d.name_en : d.name_en} ({d.division})
@@ -466,9 +454,7 @@ export default function DashboardPage() {
               style={{ height: 26, padding: "0 8px", fontSize: "10.5px" }}
             >
               <MapPin size={11} style={{ marginRight: 4 }} />
-              {locating
-                ? (lang === "bn" ? "জিপিএস খোঁজা হচ্ছে..." : "ACQUIRING GPS...")
-                : (lang === "bn" ? "সঠিক জিপিএস শনাক্ত করুন" : "DETECT PRECISE GPS")}
+              {locating ? t.dashboard.acquiringGps : t.dashboard.detectGps}
             </button>
           </div>
         </div>
@@ -489,14 +475,7 @@ export default function DashboardPage() {
             fontSize: "11px",
           }}
         >
-          <span>[GPS PERMISSION DISABLED IN BROWSER] Browser location access was denied. You can select your district from the dropdown above anytime.</span>
-          <button
-            onClick={() => detectDeviceLocation()}
-            className="btn btn-secondary"
-            style={{ height: 24, padding: "0 8px", fontSize: "10px" }}
-          >
-            TRY GPS AGAIN
-          </button>
+          <span>{t.dashboard.gpsDenied}</span>
         </div>
       )}
 
@@ -515,14 +494,7 @@ export default function DashboardPage() {
             fontSize: "11px",
           }}
         >
-          <span>[GPS ACQUISITION TIMEOUT] Hardware GPS took longer than expected to resolve satellites. Click below to retry or select your district directly.</span>
-          <button
-            onClick={() => detectDeviceLocation()}
-            className="btn btn-secondary"
-            style={{ height: 24, padding: "0 8px", fontSize: "10px" }}
-          >
-            RETRY GPS
-          </button>
+          <span>{t.dashboard.gpsTimeout}</span>
         </div>
       )}
 
@@ -541,7 +513,7 @@ export default function DashboardPage() {
             fontSize: "11px",
           }}
         >
-          <span>[OUTSIDE BANGLADESH TERRITORY] Your GPS coordinates are outside Bangladesh. Please choose your target district from the dropdown above.</span>
+          <span>{t.dashboard.gpsOutside}</span>
         </div>
       )}
 
@@ -578,7 +550,7 @@ export default function DashboardPage() {
               <Compass size={18} />
             </div>
             <div>
-              <strong style={{ fontSize: "0.92rem", color: "#000000", textTransform: "uppercase", fontFamily: "var(--font-mono)" }}>
+              <strong style={{ fontSize: "0.92rem", color: "#000000", textTransform: lang === "bn" ? "none" : "uppercase", fontFamily: lang === "bn" ? "inherit" : "var(--font-mono)" }}>
                 {t.tour.bannerTitle}
               </strong>
               <p style={{ margin: "2px 0 0", fontSize: "0.8rem", color: "var(--ink-secondary)" }}>
@@ -622,7 +594,7 @@ export default function DashboardPage() {
           <div className="kpi-value tabular-nums">
             {loading ? "…" : summary.HIGH ?? "—"}
           </div>
-          <div className="kpi-sub">EDSI 85.0 – 94.9</div>
+          <div className="kpi-sub">EDSI 70.0 – 94.9</div>
         </div>
         <div className="card kpi-card">
           <div className="kpi-label"><AlertTriangle size={14} /> {t.dashboard.criticalSuitability}</div>
@@ -649,7 +621,7 @@ export default function DashboardPage() {
                 style={{ height: "540px", display: "flex", alignItems: "center", justifyContent: "center" }}
               >
                 <span className="mono" style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
-                  LOADING INTERACTIVE RISK MAP...
+                  {t.dashboard.loadingMap}
                 </span>
               </div>
             }
@@ -741,7 +713,7 @@ export default function DashboardPage() {
                       <td className="tabular-nums mono">
                         {d.environmental_score !== null ? d.environmental_score.toFixed(1) : "—"}
                       </td>
-                      <td><RiskBadge level={d.risk_level} /></td>
+                      <td><RiskBadge level={d.risk_level} score={d.environmental_score} /></td>
                     </tr>
                   )))}
               </tbody>

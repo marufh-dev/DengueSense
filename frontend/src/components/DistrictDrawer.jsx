@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CloudRain, Droplets, Thermometer, Users } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import RiskBadge from "./RiskBadge";
+import { districtPath } from "../lib/edsi";
 
 export default function DistrictDrawer({ district, detail, loading }) {
   const { lang, t } = useLanguage();
@@ -40,7 +41,7 @@ export default function DistrictDrawer({ district, detail, loading }) {
         <RiskBadge level={district.risk_level} score={district.environmental_score} />
       </div>
 
-      {loading && <p style={{ color: "var(--ink-muted)", fontSize: 13 }}>…</p>}
+      {loading && <p style={{ color: "var(--ink-muted)", fontSize: 13 }}>{t.drawer.loading}</p>}
 
       <div className="metric-grid" style={{ marginTop: 16 }}>
         <div className="metric-tile">
@@ -100,7 +101,7 @@ export default function DistrictDrawer({ district, detail, loading }) {
         <span className="meta-label">
           {t.drawer.updated}: <span className="mono">{district.score_date || "—"}</span>
         </span>
-        <Link to={`/districts/${district.id}`} className="btn btn-primary">
+        <Link to={districtPath(district)} className="btn btn-primary">
           {t.drawer.fullAnalytics} <ArrowRight size={15} />
         </Link>
       </div>

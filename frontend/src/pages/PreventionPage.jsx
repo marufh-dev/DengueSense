@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Award, Calendar, CheckCircle2, Circle, Droplets, Flame, Home, Info, Lightbulb, RefreshCw, ShieldCheck, Sparkles, Trash2, Wind } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -25,34 +25,52 @@ export default function PreventionPage() {
     }
   });
 
+  // Streak counts completed weeks only: it starts at 0 and increases
+  // solely when the full checklist is completed (audit 2026-12-28:
+  // checking one item showed "1 Weeks").
   const [streak, setStreak] = useState(() => {
     try {
       const saved = localStorage.getItem("denguesense_prevention_streak");
-      return saved ? parseInt(saved, 10) : 1;
+      const n = saved ? parseInt(saved, 10) : 0;
+      return Number.isFinite(n) && n > 0 ? n : 0;
     } catch {
-      return 1;
+      return 0;
     }
   });
+  // Whether this session's completion already added to the streak, so
+  // unchecking below complete in the same session reverts that increment.
+  const countedThisSession = useRef(false);
+
+  const persistStreak = (n) => {
+    setStreak(n);
+    try {
+      localStorage.setItem("denguesense_prevention_streak", String(n));
+    } catch {}
+  };
 
   useEffect(() => {
     localStorage.setItem("denguesense_prevention_checks", JSON.stringify(checkedItems));
   }, [checkedItems]);
 
   const toggleCheck = (id) => {
-    setCheckedItems((prev) => {
-      const next = { ...prev, [id]: !prev[id] };
-      // If all 8 completed, record streak
-      const totalChecked = CHECKLIST_ITEMS.filter((item) => next[item.id]).length;
-      if (totalChecked === CHECKLIST_ITEMS.length && !prev[id]) {
-        const nextStreak = streak + 1;
-        setStreak(nextStreak);
-        localStorage.setItem("denguesense_prevention_streak", String(nextStreak));
-      }
-      return next;
-    });
+    const next = { ...checkedItems, [id]: !checkedItems[id] };
+    const totalChecked = CHECKLIST_ITEMS.filter((item) => next[item.id]).length;
+    const wasComplete = CHECKLIST_ITEMS.every((item) => checkedItems[item.id]);
+    const isComplete = totalChecked === CHECKLIST_ITEMS.length;
+    if (isComplete && !wasComplete && !countedThisSession.current) {
+      countedThisSession.current = true;
+      persistStreak(streak + 1);
+    } else if (!isComplete && wasComplete && countedThisSession.current) {
+      countedThisSession.current = false;
+      persistStreak(Math.max(0, streak - 1));
+    }
+    setCheckedItems(next);
   };
 
   const handleReset = () => {
+    // Starting a new week keeps the earned streak; the next completion
+    // counts again.
+    countedThisSession.current = false;
     setCheckedItems({});
     localStorage.removeItem("denguesense_prevention_checks");
   };
@@ -67,7 +85,7 @@ export default function PreventionPage() {
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span className="badge badge-low" style={{ background: "rgba(22, 163, 74, 0.15)", color: "#16a34a" }}>
-              7–10 Day Life Cycle Breaker
+              {lang === "bn" ? "৭–১০ দিনের জীবনচক্র ভাঙুন" : "7–10 Day Life Cycle Breaker"}
             </span>
           </div>
           <h1 style={{ marginTop: 6 }}>{t.prevention.title}</h1>
@@ -90,7 +108,7 @@ export default function PreventionPage() {
               {t.prevention.streakLabel}
             </div>
             <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--ink-primary)" }}>
-              {streak} {t.prevention.weeks}
+              {streak} {streak === 1 ? t.prevention.week : t.prevention.weeks}
             </div>
           </div>
         </div>
@@ -214,20 +232,20 @@ export default function PreventionPage() {
               fontSize: "0.78rem"
             }}>
               <div>
-                <strong style={{ display: "block", color: "var(--accent-primary)" }}>Day 1</strong>
-                <span style={{ color: "var(--ink-secondary)" }}>Eggs Hatch</span>
+                <strong style={{ display: "block", color: "var(--accent-primary)" }}>{lang === "bn" ? "১ম দিন" : "Day 1"}</strong>
+                <span style={{ color: "var(--ink-secondary)" }}>{lang === "bn" ? "ডিম ফোটে" : "Eggs Hatch"}</span>
               </div>
               <div>
-                <strong style={{ display: "block", color: "var(--accent-primary)" }}>Days 2–5</strong>
-                <span style={{ color: "var(--ink-secondary)" }}>Larvae in Water</span>
+                <strong style={{ display: "block", color: "var(--accent-primary)" }}>{lang === "bn" ? "২–৫ দিন" : "Days 2–5"}</strong>
+                <span style={{ color: "var(--ink-secondary)" }}>{lang === "bn" ? "পানিতে লার্ভা" : "Larvae in Water"}</span>
               </div>
               <div>
-                <strong style={{ display: "block", color: "#f97316" }}>Days 6–7</strong>
-                <span style={{ color: "var(--ink-secondary)" }}>Pupae Stage</span>
+                <strong style={{ display: "block", color: "#f97316" }}>{lang === "bn" ? "৬–৭ দিন" : "Days 6–7"}</strong>
+                <span style={{ color: "var(--ink-secondary)" }}>{lang === "bn" ? "পিউপা পর্যায়" : "Pupae Stage"}</span>
               </div>
               <div>
-                <strong style={{ display: "block", color: "#dc2626" }}>Day 8+</strong>
-                <span style={{ color: "var(--ink-secondary)" }}>Flying Mosquito</span>
+                <strong style={{ display: "block", color: "#dc2626" }}>{lang === "bn" ? "৮+ দিন" : "Day 8+"}</strong>
+                <span style={{ color: "var(--ink-secondary)" }}>{lang === "bn" ? "উড়ন্ত মশা" : "Flying Mosquito"}</span>
               </div>
             </div>
 

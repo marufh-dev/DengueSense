@@ -78,10 +78,19 @@ def factor_contributions(s_rain: float, s_temp: float, s_humidity: float) -> dic
 
 
 def classify_risk_level(score: float | None) -> str:
+    """EDSI v1.2 tier for a score: MODERATE >=60, HIGH >=70,
+    CRITICAL >=95, else LOW. Missing/non-finite scores are NO DATA
+    (never silently LOW)."""
     if score is None:
         return "NO DATA"
+    try:
+        value = float(score)
+    except (TypeError, ValueError):
+        return "NO DATA"
+    if value != value or value in (float("inf"), float("-inf")):
+        return "NO DATA"
     for threshold, label in RISK_THRESHOLDS:
-        if score >= threshold:
+        if value >= threshold:
             return label
     return "LOW"
 

@@ -7,7 +7,6 @@ no cached copy returns 503 with an empty outlook so district pages
 degrade gracefully instead of crashing.
 """
 
-import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -15,6 +14,7 @@ from flask import Blueprint, jsonify
 
 from app.config import Config
 from app.db import get_service_client
+from app.district_lookup import resolve_district
 from app.forecast import (
     ATTRIBUTION,
     DISCLAIMER,
@@ -37,18 +37,12 @@ _observed_rain = observed_rain_by_district
 @forecast_bp.route("/api/districts/<district_id>/forecast", methods=["GET"])
 @rate_limit(60, 60, key_prefix="forecast")
 def district_forecast(district_id: str):
-    try:
-        uuid.UUID(str(district_id))
-    except (ValueError, TypeError):
-        return jsonify({"error": "District not found"}), 404
+    # UUID or name slug (/api/districts/dhaka/forecast).
     svc = get_service_client()
-    d_res = (
-        svc.table("districts").select(DISTRICT_FIELDS)
-        .eq("id", district_id).maybe_single().execute()
-    )
-    if not d_res or not d_res.data:
+    district = resolve_district(svc, district_id, DISTRICT_FIELDS)
+    if not district:
         return jsonify({"error": "District not found"}), 404
-    district = d_res.data
+    district_id = district["id"]
     today = datetime.now(DHAKA_TZ).date()
     try:
         weather, stale = get_forecast_weather(
@@ -77,7 +71,14 @@ def district_forecast(district_id: str):
 @forecast_bp.route("/api/forecast/summary", methods=["GET"])
 @rate_limit(60, 60, key_prefix="forecast_summary")
 def forecast_summary():
-    """Top rising districts over the next 14 days (chunked upstream calls, 16 locations each)."""
+    """14-day outlook summary (chunked upstream calls, 16 locations each).
+
+    ``rising`` contains ONLY districts whose day-14 score is above
+    today's (delta_14d > 0) -- when suitability is falling everywhere
+    it is empty, never a list of fallers mislabelled as rising. The
+    additive ``outlook`` field carries the top districts by delta
+    regardless of sign so clients can still show a falling outlook.
+    """
     svc = get_service_client()
     districts = (
         svc.table("districts").select(DISTRICT_FIELDS).order("name_en").execute().data or []
@@ -89,7 +90,7 @@ def forecast_summary():
         )
     except ForecastUnavailable:
         return jsonify({
-            "rising": [], "model_version": Config.MODEL_VERSION,
+            "rising": [], "outlook": [], "model_version": Config.MODEL_VERSION,
             "disclaimer": DISCLAIMER, "attribution": ATTRIBUTION,
             "error": "Forecast temporarily unavailable",
         }), 503
@@ -97,12 +98,14 @@ def forecast_summary():
     latest_risk = get_latest_risk_by_district(svc)
     items = []
     for district, loc_weather in zip(districts, weather):
-        outlook = compute_outlook(observed.get(district["id"], {}), loc_weather["days"], today)
-        scored = [o for o in outlook if o["environmental_score"] is not None]
+        district_outlook = compute_outlook(observed.get(district["id"], {}), loc_weather["days"], today)
+        scored = [o for o in district_outlook if o["environmental_score"] is not None]
         if not scored:
             continue
         current = (latest_risk.get(district["id"]) or {}).get("environmental_score")
-        day14 = scored[-1]
+        # Exact horizon-14 only: an earlier day's score is never
+        # labelled day14/delta_14d when day 14 itself has no data.
+        day14 = next((o for o in scored if o.get("horizon_days") == 14), None)
         peak = max(scored, key=lambda o: o["environmental_score"])
         items.append({
             "district_id": district["id"],
@@ -110,24 +113,26 @@ def forecast_summary():
             "name_bn": district["name_bn"],
             "division": district["division"],
             "current_score": current,
-            "day14_score": day14["environmental_score"],
-            "day14_risk_level": day14["risk_level"],
+            "day14_score": day14["environmental_score"] if day14 else None,
+            "day14_risk_level": day14["risk_level"] if day14 else None,
             "delta_14d": round(day14["environmental_score"] - current, 2)
-            if current is not None else None,
+            if day14 and current is not None else None,
             "peak_score": peak["environmental_score"],
             "peak_date": peak["date"],
-            "top_driver_day14": day14["top_driver"],
-            "confidence_day14": day14["confidence"],
+            "top_driver_day14": day14["top_driver"] if day14 else None,
+            "confidence_day14": day14["confidence"] if day14 else None,
         })
-    rising = sorted(
+    outlook = sorted(
         [i for i in items if i["delta_14d"] is not None],
         key=lambda i: i["delta_14d"], reverse=True,
     )[:10]
+    rising = [i for i in outlook if i["delta_14d"] > 0]
     return jsonify({
         "generated_at": weather[0]["fetched_at"] if weather else None,
         "stale": stale,
         "districts_count": len(items),
         "rising": rising,
+        "outlook": outlook,
         "model_version": Config.MODEL_VERSION,
         "disclaimer": DISCLAIMER,
         "attribution": ATTRIBUTION,

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Compass, MapPin } from "lucide-react";
+import { Compass, MapPin } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -66,9 +66,9 @@ export default function NotFoundPage() {
 
         {/* Action Buttons */}
         <div className="error-cta-group">
-          <Link to={user ? "/" : "/login"} className="btn btn-primary">
+          <Link to="/" className="btn btn-primary">
             <Compass size={15} />
-            <span>{user ? (t.errors?.backDashboard || "Back to Dashboard") : (t.errors?.signIn || "Sign In")}</span>
+            <span>{user ? (t.errors?.backDashboard || "Back to Dashboard") : (t.errors?.backHome || "Back home")}</span>
           </Link>
           <Link to="/map" className="btn btn-secondary">
             <MapPin size={15} />
@@ -76,11 +76,6 @@ export default function NotFoundPage() {
           </Link>
         </div>
 
-        {/* Minimal Underline Link (devaryan reference style) */}
-        <Link to="/" className="error-back-link">
-          <ArrowLeft size={14} />
-          <span>{t.errors?.backHome || "Back home"}</span>
-        </Link>
       </div>
     </div>
   );

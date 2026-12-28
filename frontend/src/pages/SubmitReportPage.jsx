@@ -1,10 +1,20 @@
 import { useEffect, useState } from "react";
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import L from "leaflet";
 import { CloudRain, Compass, Upload } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { requestDeviceGps, matchDistrictByCoordinates } from "../lib/geoUtils";
+
+// divIcon pin: Leaflet's default marker PNGs are not bundled by Vite and
+// rendered as broken images (audit 2026-12-28). No external image needed.
+const pinIcon = L.divIcon({
+  className: "report-pin-icon",
+  html: '<span style="display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#14080e;border:2px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.45)"></span>',
+  iconSize: [18, 18],
+  iconAnchor: [9, 16],
+});
 
 function PinPicker({ position, onChange }) {
   useMapEvents({
@@ -12,7 +22,7 @@ function PinPicker({ position, onChange }) {
       onChange([e.latlng.lat, e.latlng.lng]);
     },
   });
-  return position ? <Marker position={position} /> : null;
+  return position ? <Marker position={position} icon={pinIcon} /> : null;
 }
 
 function MapViewUpdater({ center, zoom }) {
@@ -288,7 +298,7 @@ export default function SubmitReportPage() {
               onClick={handleUseLocation}
               disabled={locating}
             >
-              <Compass size={14} /> {locating ? "LOCATING..." : t.submit.useLocation}
+              <Compass size={14} /> {locating ? (lang === "bn" ? "অবস্থান খোঁজা হচ্ছে…" : "LOCATING…") : t.submit.useLocation}
             </button>
           </div>
           <div className="map-wrapper" style={{ height: 380 }}>

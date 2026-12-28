@@ -199,7 +199,11 @@ def test_bulletin_shape_and_draft_gate():
     assert b["top5_risk_districts"][0]["name_en"] == "Dhaka"
     assert b["top5_risk_districts"][0]["change_7d"] == 11.5
     assert b["week_ago_date"] == "2026-12-19"
-    assert len(b["biggest_risers_14d"]) == 2
+    # biggest_risers holds ONLY positive deltas; the full top-by-delta
+    # list (incl. falling Dhaka) lives in outlook_14d.
+    assert len(b["outlook_14d"]) == 2
+    assert all(i["delta_14d"] > 0 for i in b["biggest_risers_14d"])
+    assert len(b["biggest_risers_14d"]) == 1
     assert b["validation"]["outbreak_auc"] == 0.736
     assert "AUC 0.736" in b["text_en"]
     assert "ঢাকা" in b["text_bn"]
@@ -216,6 +220,7 @@ def test_bulletin_degrades_without_forecast_or_history():
                side_effect=ForecastUnavailable("down")):
         b = build_bulletin(_FakeSvc(tables), today=TODAY)
     assert b["biggest_risers_14d"] == []
+    assert b["outlook_14d"] == []
     assert any("outlook" in n for n in b["notes"])
     assert any("no stored scores" in n for n in b["notes"])
     assert "Outlook unavailable" in b["text_en"]

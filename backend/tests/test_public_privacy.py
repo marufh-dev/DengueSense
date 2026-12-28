@@ -203,7 +203,10 @@ def test_public_status_aggregates_only():
         assert res.status_code == 200
         data = res.get_json()
         assert data["districts_count"] == 1
-        assert data["risk_summary"]["HIGH"] == 1
+        # Fixture score 61.5 with a stale stored "HIGH" label: tier is
+        # re-derived from the score (60/70/95), so it counts MODERATE.
+        assert data["risk_summary"]["MODERATE"] == 1
+        assert data["risk_summary"]["HIGH"] == 0
         # total approved incl. expired, matching district totals/(TOTAL) label
         assert data["approved_reports_count"] == 2
         assert data["latest_ingestion"]["districts_updated"] == 64

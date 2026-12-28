@@ -101,9 +101,12 @@ export default function TelegramHelper({ telegramChatId, onSelectId, token }) {
         token,
         body: { telegram_chat_id: idToTest },
       });
+      const simulated = res.simulated || res.status === "simulated" || res.delivered === false;
       setFeedback({
-        type: "success",
-        text: res.message || "Test alert ping sent! Check your Telegram app.",
+        type: simulated ? "error" : "success",
+        text: simulated
+          ? "Simulated only: no Telegram message was delivered. External delivery is not configured."
+          : res.message || "Test request accepted. Check your Telegram app to confirm receipt.",
       });
     } catch (err) {
       setFeedback({

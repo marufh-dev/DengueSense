@@ -196,14 +196,22 @@ def get_impact_counters(svc: Any, today: date | None = None) -> dict[str, Any]:
     }
 
 
-def _risers(svc: Any, districts: list[dict], latest_risk: dict, today: date) -> tuple[list[dict], str | None]:
-    """Top-5 risers over the next 14 days, reusing the forecast engine."""
+def _risers(
+    svc: Any, districts: list[dict], latest_risk: dict, today: date
+) -> tuple[list[dict], list[dict], str | None]:
+    """(risers, outlook, note) over the next 14 days, forecast engine.
+
+    ``risers`` holds ONLY positive day-14 deltas (empty when
+    suitability is falling everywhere); ``outlook`` is the top-5 by
+    delta regardless of sign, so the bulletin text can still report a
+    falling outlook honestly instead of claiming it is unavailable.
+    """
     try:
         weather, _stale = get_forecast_weather(
             [(d["centroid_lat"], d["centroid_lon"]) for d in districts], today
         )
     except ForecastUnavailable:
-        return [], "14-day outlook temporarily unavailable (upstream weather)"
+        return [], [], "14-day outlook temporarily unavailable (upstream weather)"
     observed = observed_rain_by_district(svc, None, today)
     items = []
     for district, loc_weather in zip(districts, weather):
@@ -228,7 +236,8 @@ def _risers(svc: Any, districts: list[dict], latest_risk: dict, today: date) -> 
             "peak_date": peak["date"],
         })
     items.sort(key=lambda i: i["delta_14d"], reverse=True)
-    return items[:5], None
+    outlook = items[:5]
+    return [i for i in outlook if i["delta_14d"] > 0], outlook, None
 
 
 def _scores_on(svc: Any, score_date: str) -> dict[str, float]:
@@ -300,7 +309,7 @@ def build_bulletin(svc: Any, today: date | None = None) -> dict[str, Any]:
     else:
         change_note = "no stored scores yet"
 
-    risers, riser_note = _risers(svc, districts, latest_risk, today)
+    risers, outlook_14d, riser_note = _risers(svc, districts, latest_risk, today)
     impact = get_impact_counters(svc, today)
 
     bulletin = {
@@ -315,6 +324,7 @@ def build_bulletin(svc: Any, today: date | None = None) -> dict[str, Any]:
         "tier_counts": tier_counts,
         "top5_risk_districts": top5,
         "biggest_risers_14d": risers,
+        "outlook_14d": outlook_14d,
         "prevention_actions": PREVENTION_ACTIONS,
         "validation": VALIDATION,
         "impact": {
@@ -374,7 +384,10 @@ def _render_text(b: dict, lang: str) -> str:
         lines.append("—" if not bn else "এখনো কোনো তথ্য নেই।")
 
     lines.append("")
-    _deltas = [(i.get("delta_14d") or 0) for i in b["biggest_risers_14d"]]
+    _outlook = b.get("outlook_14d")
+    if _outlook is None:
+        _outlook = b["biggest_risers_14d"]
+    _deltas = [(i.get("delta_14d") or 0) for i in _outlook]
     if _deltas and all(d > 0 for d in _deltas):
         heading = ("আগামী ১৪ দিনে সবচেয়ে বেশি বাড়তে পারে:" if bn
                    else "Biggest risers over the next 14 days:")
@@ -384,8 +397,8 @@ def _render_text(b: dict, lang: str) -> str:
     else:  # empty, mixed, or flat — neutral, never claim a direction
         heading = "আগামী ১৪ দিনের আউটলুক:" if bn else "14-day outlook:"
     lines.append(heading)
-    if b["biggest_risers_14d"]:
-        for item in b["biggest_risers_14d"]:
+    if _outlook:
+        for item in _outlook:
             name = item["name_bn"] if bn and item.get("name_bn") else item["name_en"]
             peak = (
                 f"(সর্বোচ্চ {item['peak_score']}, {item['peak_date']})" if bn

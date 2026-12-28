@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Activity, Eye, EyeOff } from "lucide-react";
 import { apiRequest } from "../api/client";
@@ -7,8 +7,8 @@ import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function RegisterPage() {
-  const { signUp } = useAuth();
-  const { t } = useLanguage();
+  const { signUp, user, loading: authLoading } = useAuth();
+  const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
@@ -17,11 +17,26 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
+
+  // Already signed in: no need to register again.
+  useEffect(() => {
+    if (!authLoading && user) navigate("/", { replace: true });
+  }, [authLoading, user, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
+    if (password !== confirmPassword) {
+      setError(t.auth.passwordMismatch);
+      return;
+    }
+    if (!termsAccepted) {
+      setError(t.auth.termsRequired);
+      return;
+    }
     setSubmitting(true);
     try {
       // Register via backend Admin API (auto-confirmed, bypasses Supabase's 30/hr signup limit)
@@ -94,7 +109,7 @@ export default function RegisterPage() {
                 type="text"
                 required
                 minLength={2}
-                placeholder="Your name"
+                placeholder={lang === "bn" ? "আপনার নাম" : "Your name"}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
               />
@@ -127,7 +142,7 @@ export default function RegisterPage() {
                   type={showPw ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  minLength={6}
+                  minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -143,6 +158,33 @@ export default function RegisterPage() {
               </div>
             </div>
 
+            <div className="auth02-field">
+              <label className="auth02-label" htmlFor="reg-confirm-password">
+                {t.auth.confirmPassword}
+              </label>
+              <input
+                className="auth02-input"
+                id="reg-confirm-password"
+                type={showPw ? "text" : "password"}
+                autoComplete="new-password"
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
+            </div>
+
+            <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13, lineHeight: 1.45, cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                required
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+                style={{ marginTop: 2 }}
+              />
+              <span>{t.auth.termsLabel}</span>
+            </label>
+
             <button className="auth02-submit" type="submit" disabled={submitting}>
               {submitting ? t.auth.creating : t.auth.regBtn}
             </button>
@@ -157,7 +199,7 @@ export default function RegisterPage() {
         </p>
         <p className="auth02-foot" style={{ marginTop: 8 }}>
           <Link className="auth02-link" to="/summary">
-            View Public District Risk &amp; Report Summary →
+            {lang === "bn" ? "সর্বজনীন জেলা ঝুঁকি ও রিপোর্ট সারসংক্ষেপ দেখুন →" : "View Public District Risk & Report Summary →"}
           </Link>
         </p>
       </section>

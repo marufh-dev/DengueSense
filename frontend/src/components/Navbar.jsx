@@ -145,10 +145,10 @@ export default function Navbar() {
           )}
 
           {!user && (
-            <>
+            <div className="nav-auth-public">
               <NavLink to="/login" className="btn btn-secondary">{t.nav.signIn}</NavLink>
               <NavLink to="/register" className="btn btn-primary">{t.nav.register}</NavLink>
-            </>
+            </div>
           )}
 
           {(
