@@ -210,9 +210,10 @@ def _risers(svc: Any, districts: list[dict], latest_risk: dict, today: date) -> 
         outlook = compute_outlook(observed.get(district["id"], {}), loc_weather["days"], today)
         scored = [o for o in outlook if o["environmental_score"] is not None]
         current = (latest_risk.get(district["id"]) or {}).get("environmental_score")
-        if not scored or current is None:
+        # Exact horizon-14 only: never label an earlier day's score day14.
+        day14 = next((o for o in scored if o.get("horizon_days") == 14), None)
+        if day14 is None or current is None:
             continue
-        day14 = scored[-1]
         peak = max(scored, key=lambda o: o["environmental_score"])
         items.append({
             "district_id": district["id"],
@@ -373,8 +374,16 @@ def _render_text(b: dict, lang: str) -> str:
         lines.append("—" if not bn else "এখনো কোনো তথ্য নেই।")
 
     lines.append("")
-    lines.append("আগামী ১৪ দিনে সবচেয়ে বেশি বাড়তে পারে:" if bn
-                 else "Biggest risers over the next 14 days:")
+    _deltas = [(i.get("delta_14d") or 0) for i in b["biggest_risers_14d"]]
+    if _deltas and all(d > 0 for d in _deltas):
+        heading = ("আগামী ১৪ দিনে সবচেয়ে বেশি বাড়তে পারে:" if bn
+                   else "Biggest risers over the next 14 days:")
+    elif _deltas and all(d < 0 for d in _deltas):
+        heading = ("আগামী ১৪ দিনের আউটলুক (উপযোগিতা কমছে):" if bn
+                   else "14-day outlook (suitability falling):")
+    else:  # empty, mixed, or flat — neutral, never claim a direction
+        heading = "আগামী ১৪ দিনের আউটলুক:" if bn else "14-day outlook:"
+    lines.append(heading)
     if b["biggest_risers_14d"]:
         for item in b["biggest_risers_14d"]:
             name = item["name_bn"] if bn and item.get("name_bn") else item["name_en"]
