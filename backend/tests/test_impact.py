@@ -234,3 +234,30 @@ def test_public_impact_and_bulletin_routes():
         assert res.status_code == 200
         assert res.get_json()["requires_human_approval"] is True
         _assert_no_pii(res.get_json())
+
+
+def _bulletin_with_deltas(deltas):
+    from app.impact import _render_text, PREVENTION_ACTIONS, VALIDATION
+    b = {
+        "date": "2026-12-28", "districts_covered": 64,
+        "latest_score_date": "2026-12-28", "top5_risk_districts": [],
+        "biggest_risers_14d": [{
+            "name_en": f"D{i}", "name_bn": None, "current_score": 50.0,
+            "day14_score": 50.0 + d, "delta_14d": d,
+            "peak_score": 55.0, "peak_date": "2027-01-10",
+        } for i, d in enumerate(deltas)],
+        "prevention_actions": PREVENTION_ACTIONS, "validation": VALIDATION,
+    }
+    return _render_text(b, "en"), _render_text(b, "bn")
+
+
+def test_bulletin_heading_matches_delta_direction():
+    en, bn = _bulletin_with_deltas([-5.0, -1.0])
+    assert "14-day outlook (suitability falling):" in en
+    assert "উপযোগিতা কমছে" in bn and "বাড়তে পারে" not in bn
+    en, bn = _bulletin_with_deltas([5.0, 1.0])
+    assert "Biggest risers" in en and "বাড়তে পারে" in bn
+    for deltas in ([5.0, -1.0], [0.0], []):  # mixed / flat / empty = neutral
+        en, bn = _bulletin_with_deltas(deltas)
+        assert "14-day outlook:" in en and "falling" not in en
+        assert "আগামী ১৪ দিনের আউটলুক:" in bn
