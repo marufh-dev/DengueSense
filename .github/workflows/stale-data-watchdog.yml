@@ -6,7 +6,8 @@ name: Ingestion Freshness Watchdog
 # non-run is visible in the Actions tab and in /api/data-health.
 on:
   schedule:
-    # 02:30 UTC daily, after the 01:00 UTC ingestion run
+    # 02:30 UTC daily (08:30 Asia/Dhaka), after the 07:00 Asia/Dhaka
+    # cron-job.org primary ingestion and the 08:00 Asia/Dhaka GitHub backup.
     - cron: "30 2 * * *"
   workflow_dispatch:
 

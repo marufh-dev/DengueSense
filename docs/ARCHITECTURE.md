@@ -13,4 +13,4 @@
    - Spatial GIST indexes; schema/policy SQL kept under `docs/sql/` and `data/`.
    - Private `report-photos` Storage bucket with short-lived signed URLs (signed-in only).
 4. **Data Ingestion Pipeline (`scripts/` + cron-job.org):**
-   - Daily 07:00 Asia/Dhaka Open-Meteo Weather & Air Quality ingestion across all 64 district centroids, triggered via the secret-protected cron endpoint. GitHub Actions workflows are present but currently disabled at the account level.
+   - Daily 07:00 Asia/Dhaka Open-Meteo Weather & Air Quality ingestion across all 64 district centroids, triggered via the secret-protected cron endpoint. GitHub Actions is the backup path only (08:00 Asia/Dhaka, gated on today's ingestion not having landed yet), so the two schedulers never ingest the same day twice.
