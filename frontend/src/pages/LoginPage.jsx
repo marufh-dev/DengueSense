@@ -73,7 +73,7 @@ export default function LoginPage() {
       if (authErr) throw authErr;
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.message || "Sign in failed");
+      setError(/failed to fetch|network/i.test(err.message||"") ? (lang==="bn" ? "নেটওয়ার্কে সমস্যা — সংযোগ যাচাই করে আবার চেষ্টা করুন।" : "Network problem — check your connection and try again.") : (err.message || "Sign in failed"));
     } finally {
       setSubmitting(false);
     }
