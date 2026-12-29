@@ -2,14 +2,19 @@ name: Daily Environmental Ingestion
 
 on:
   schedule:
-    # Run daily at 01:00 UTC (07:00 Asia/Dhaka)
-    - cron: "0 1 * * *"
+    # Backup only: cron-job.org is primary at 07:00 Asia/Dhaka.
+    # Run daily at 02:00 UTC (08:00 Asia/Dhaka) if today was not already ingested.
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       days_back:
         description: "Number of days to backfill"
         required: false
         default: "7"
+
+concurrency:
+  group: daily-ingestion
+  cancel-in-progress: false
 
 jobs:
   ingest:
@@ -18,16 +23,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check whether today was already ingested
+        id: gate
+        if: github.event_name == 'schedule'
+        run: python3 scripts/check_today_ingested.py
+
       - name: Set up Python
+        if: steps.gate.outputs.already_ingested != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Install backend dependencies
+        if: steps.gate.outputs.already_ingested != 'true'
         run: pip install -r backend/requirements.txt
 
       - name: Run Open-Meteo ingestion & risk score update
+        if: steps.gate.outputs.already_ingested != 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
