@@ -1,9 +1,8 @@
 name: Keep Platform Active & Prevent Sleeping
 
 on:
-  schedule:
-    # Run every 10 minutes to prevent Render free-tier spin-down
-    - cron: "*/10 * * * *"
+  # Manual only: cron-job.org / UptimeRobot are the primary keepalive pingers.
+  # Do not add a GitHub Actions schedule here.
   workflow_dispatch:
 
 jobs:
