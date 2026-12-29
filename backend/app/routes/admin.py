@@ -6,6 +6,7 @@ from flask import Blueprint, g, jsonify, request
 from app.auth import require_role
 from app.config import Config
 from app.db import get_service_client
+from app.district_lookup import is_uuid
 from app.ingestion import ingest_weather
 from app.risk_scores import get_latest_risk_by_district
 from app.notifications import (
@@ -25,17 +26,18 @@ def get_admin_overview():
     svc = get_service_client()
 
     # Total users
-    users_res = svc.table("user_profiles").select("id", count="exact").execute()
-    total_users = users_res.count or len(users_res.data or [])
+    users_res = svc.table("user_profiles").select("id", count="exact").limit(1).execute()
+    total_users = users_res.count or 0
 
     # Total reports
-    reports_res = svc.table("crowd_reports").select("id, status", count="exact").execute()
-    total_reports = reports_res.count or len(reports_res.data or [])
-    pending_reports = sum(1 for r in (reports_res.data or []) if r.get("status") == "PENDING")
+    reports_res = svc.table("crowd_reports").select("id", count="exact").limit(1).execute()
+    total_reports = reports_res.count or 0
+    pending_res = svc.table("crowd_reports").select("id", count="exact").eq("status", "PENDING").limit(1).execute()
+    pending_reports = pending_res.count or 0
 
     # Active alert subscriptions
     subs_res = svc.table("alert_subscriptions").select("id", count="exact").eq("is_active", True).execute()
-    active_subs = subs_res.count or len(subs_res.data or [])
+    active_subs = subs_res.count or 0
 
     # Ingestion logs
     logs = (
@@ -75,13 +77,14 @@ def get_admin_overview():
 @require_role("admin")
 def list_admin_users():
     svc = get_service_client()
-    profiles = (
-        svc.table("user_profiles")
-        .select("id, display_name, role, created_at, updated_at")
-        .order("created_at", desc=False)
-        .execute()
-        .data
-    ) or []
+    profiles = []
+    for page in range(10):
+        batch = (svc.table("user_profiles")
+            .select("id, display_name, role, created_at, updated_at")
+            .order("created_at", desc=False)
+            .range(page*1000, (page+1)*1000-1).execute().data) or []
+        profiles.extend(batch)
+        if len(batch) < 1000: break
 
     # Map auth email
     email_map = {}
@@ -118,6 +121,8 @@ def update_user_role(user_id: str):
     body = request.get_json(silent=True) or {}
     new_role = str(body.get("role", "")).strip().lower()
 
+    if not is_uuid(user_id):
+        return jsonify({"error": "User profile not found."}), 404
     if new_role not in VALID_ROLES:
         return jsonify({"error": f"Invalid role. Must be one of: {', '.join(sorted(VALID_ROLES))}"}), 400
 
@@ -175,6 +180,8 @@ def alert_recipients_preview():
     # always failed and dropped the district filter entirely.
     district_id_raw = request.args.get("district_id")
     district_id = district_id_raw.strip() if district_id_raw and district_id_raw.strip() else None
+    if district_id and not is_uuid(district_id):
+        return jsonify({"error": "Invalid district_id"}), 400
     try:
         preview = get_advisory_recipients_preview(target_type=target_type, district_id=district_id)
         return jsonify({"success": True, "preview": preview}), 200
@@ -193,6 +200,8 @@ def trigger_custom_alert_dispatch():
         # C6: keep the UUID string untouched (Number()/int() on a UUID
         # yields NaN/None and silently drops the district filter).
         district_id = str(district_id).strip() or None
+        if district_id and not is_uuid(district_id):
+            return jsonify({"error": "Invalid district_id"}), 400
     risk_level = str(body.get("risk_level", "HIGH")).strip().upper()
     headline = str(body.get("headline", "")).strip()
     custom_message = str(body.get("custom_message", "")).strip()

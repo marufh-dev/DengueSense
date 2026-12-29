@@ -3,6 +3,7 @@
 import os
 import sys
 import uuid
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -10,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app import create_app
 from app.config import Config
 from app.db import get_anon_client, get_service_client
+LIVE = pytest.mark.skipif(not (os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_SERVICE_ROLE_KEY")), reason="live Supabase env not configured")
 from app.risk_engine import (
     calculate_community_signal,
     calculate_environmental_score,
@@ -64,6 +66,7 @@ def test_community_signal_excludes_suspected_dengue():
     assert classify_risk_level(None) == "NO DATA"
 
 
+@LIVE
 def test_api_public_endpoints():
     app = create_app()
     client = app.test_client()
@@ -103,6 +106,7 @@ def test_api_security_unauthenticated_rejected():
     assert client.get("/api/admin/users").status_code == 401
 
 
+@LIVE
 def test_authenticated_citizen_reporting_and_rbac():
     svc = get_service_client()
     anon = get_anon_client()
@@ -194,6 +198,7 @@ def test_authenticated_citizen_reporting_and_rbac():
         svc.auth.admin.delete_user(uid)
 
 
+@LIVE
 def test_auth_registration_and_validation():
     from unittest.mock import patch
 
