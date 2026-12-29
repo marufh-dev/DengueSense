@@ -27,6 +27,7 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError("");
     setSuccess("");
     if (password !== confirmPassword) {
@@ -39,7 +40,7 @@ export default function RegisterPage() {
     }
     setSubmitting(true);
     try {
-      // Register via backend Admin API (auto-confirmed, bypasses Supabase's 30/hr signup limit)
+      // Register with email verification; no auto-confirm.
       const res = await apiRequest("/api/auth/register", {
         method: "POST",
         body: {
@@ -50,8 +51,11 @@ export default function RegisterPage() {
       });
       const registered = Boolean(res && res.status === "success");
 
+      if (registered && res.verification_required) {
+        setSuccess(t.auth.regSuccess);
+        return;
+      }
       if (registered) {
-        // Automatically authenticate user so they enter dashboard without confirmation block
         const { error: loginErr } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,

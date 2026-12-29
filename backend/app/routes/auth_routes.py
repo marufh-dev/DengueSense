@@ -3,8 +3,8 @@
 import logging
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_auth
-from app.db import get_service_client
-from app.notifications import send_email_message
+from app.db import get_anon_client, get_service_client
+from app.district_lookup import is_uuid
 from app.rate_limit import rate_limit
 
 logger = logging.getLogger("denguesense.auth")
@@ -86,6 +86,8 @@ def update_profile():
     if avatar_id not in VALID_AVATARS:
         avatar_id = "avatar-shield"
     preferred_district_id = data.get("preferred_district_id")
+    if preferred_district_id and not is_uuid(str(preferred_district_id)):
+        return jsonify({"error": "Invalid preferred_district_id"}), 400
     preferred_email = str(data.get("preferred_email", "")).strip().lower() or user["email"]
     if "@" not in preferred_email or "." not in preferred_email.split("@")[-1]:
         return jsonify({"error": "Please provide a valid preferred email address"}), 400
@@ -161,7 +163,7 @@ def update_profile():
 @auth_bp.route("/api/auth/register", methods=["POST"])
 @rate_limit(max_requests=15, window_seconds=3600, key_prefix="register")
 def register():
-    """Register a new user via Supabase Admin API (auto-confirmed, no 30/hr signup cap)."""
+    """Register via Supabase signup with email ownership verification."""
     data = request.get_json(silent=True) or {}
     email = str(data.get("email", "")).strip().lower()
     password = str(data.get("password", "")).strip()
@@ -173,55 +175,31 @@ def register():
         return jsonify({"error": "Password must be at least 8 characters"}), 400
 
     svc = get_service_client()
-
     try:
-        # Create user directly via Supabase Service Role with email pre-confirmed
-        res = svc.auth.admin.create_user({
+        # Canonical Supabase signup: sends email-confirmation link when
+        # project confirmation is enabled; never auto-confirm/squat.
+        res = get_anon_client().auth.sign_up({
             "email": email,
             "password": password,
-            "email_confirm": True,
-            "user_metadata": {
-                "display_name": display_name,
-                "avatar_id": "avatar-shield",
-            }
+            "options": {
+                "data": {"display_name": display_name, "avatar_id": "avatar-shield"},
+                "email_redirect_to": "https://denguesense-flax.vercel.app/login",
+            },
         })
-        user_obj = getattr(res, "user", res)
-        uid = getattr(user_obj, "id", None) or (res.get("id") if isinstance(res, dict) else None)
-
-        # Upsert profile in user_profiles table
+        user_obj = getattr(res, "user", None)
+        uid = getattr(user_obj, "id", None)
+        session = getattr(res, "session", None)
         if uid:
             svc.table("user_profiles").upsert({
-                "id": uid,
-                "display_name": display_name,
-                "role": "citizen",
-                "avatar_id": "avatar-shield",
+                "id": uid, "display_name": display_name,
+                "role": "citizen", "avatar_id": "avatar-shield",
             }, on_conflict="id").execute()
-
-        # Send welcome email via our live Resend / SMTP gateway
-        try:
-            welcome_subject = "Welcome to DengueSense — Bangladesh Early Warning Platform"
-            welcome_body = (
-                f"Hello {display_name},\n\n"
-                "Your DengueSense citizen account has been successfully created and verified!\n\n"
-                "You can now:\n"
-                "• Monitor daily meteorological dengue suitability (EDSI) across all 64 districts\n"
-                "• Submit local waterlogging & mosquito breeding reports\n"
-                "• Subscribe to district alert broadcasts via Email and Telegram\n\n"
-                "Access the live platform anytime: https://denguesense-flax.vercel.app\n\n"
-                "— National Dengue Telemetry Directorate"
-            )
-            send_email_message(email, welcome_subject, welcome_body)
-        except Exception:
-            pass
-
+        verification_required = session is None
         return jsonify({
             "status": "success",
-            "message": "Account created successfully! You can sign in immediately.",
-            "user": {
-                "id": str(uid) if uid else None,
-                "email": email,
-                "display_name": display_name,
-            }
+            "verification_required": verification_required,
+            "message": ("Account created. Please confirm your email using the link sent to your inbox, then sign in." if verification_required else "Account created successfully! You can sign in immediately."),
+            "user": {"id": str(uid) if uid else None, "email": email, "display_name": display_name},
         }), 201
     except Exception as exc:
         err_msg = str(exc)

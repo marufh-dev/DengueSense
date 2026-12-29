@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from flask import Blueprint, g, jsonify, request
 from app.auth import get_optional_user, require_auth
 from app.db import get_service_client
-from app.district_lookup import resolve_district
+from app.district_lookup import is_uuid, resolve_district
 from app.rate_limit import rate_limit
 
 reports_bp = Blueprint("reports", __name__)
@@ -19,6 +19,12 @@ VALID_REPORT_TYPES = {
 }
 ALLOWED_MIME_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 MAX_PHOTO_BYTES = 5 * 1024 * 1024  # 5 MB
+
+def _detect_image_mime(raw: bytes) -> str | None:
+    if raw.startswith(b"\xff\xd8\xff"): return "image/jpeg"
+    if raw.startswith(b"\x89PNG\r\n\x1a\n"): return "image/png"
+    if len(raw) >= 12 and raw[:4] == b"RIFF" and raw[8:12] == b"WEBP": return "image/webp"
+    return None
 # C7: a report pin must lie (roughly) inside its selected district. District
 # boundaries are irregular, so the check is centroid distance vs the
 # district's equivalent radius from its area, plus a 30 km buffer for
@@ -106,9 +112,12 @@ def list_reports():
         by_type: dict[str, int] = {}
         for row in rows:
             by_type[row["report_type"]] = by_type.get(row["report_type"], 0) + 1
+        approved_total = svc.table("crowd_reports").select("id", count="exact").eq("status", "APPROVED").limit(1).execute().count or 0
         return jsonify({
             "reports": [],
             "total": len(rows),
+            "active_total": len(rows),
+            "total_approved": approved_total,
             "by_type": by_type,
             "aggregate_only": True,
             "page": 1,
@@ -137,6 +146,8 @@ def list_reports():
         query = query.eq("status", "APPROVED").gt("expires_at", datetime.now(timezone.utc).isoformat())
 
     if district_id:
+        if not is_uuid(district_id):
+            return jsonify({"error": "Invalid district_id"}), 400
         query = query.eq("district_id", district_id)
     if report_type and report_type in VALID_REPORT_TYPES:
         query = query.eq("report_type", report_type)
@@ -267,9 +278,11 @@ def create_report():
         mime = (photo_file.mimetype or "").lower()
         if mime not in ALLOWED_MIME_TYPES:
             return jsonify({"error": "Unsupported image type. Allowed: JPEG, PNG, WebP"}), 400
-        raw_bytes = photo_file.read()
+        raw_bytes = photo_file.read(MAX_PHOTO_BYTES + 1)
         if len(raw_bytes) > MAX_PHOTO_BYTES:
             return jsonify({"error": "Photo exceeds 5 MB limit"}), 400
+        if _detect_image_mime(raw_bytes) != mime:
+            return jsonify({"error": "Photo content does not match its image type"}), 400
         ext = ALLOWED_MIME_TYPES[mime]
         photo_path = f"{user['id']}/{uuid.uuid4()}.{ext}"
         svc.storage.from_("report-photos").upload(
@@ -316,28 +329,24 @@ def create_report():
     else:
         priority = "STANDARD"
 
-    inserted = (
-        svc.table("crowd_reports")
-        .insert({
-            "user_id": user["id"],
-            "district_id": district_id,
-            "report_type": report_type,
-            "latitude": lat,
-            "longitude": lon,
-            "location_geom": f"SRID=4326;POINT({lon} {lat})",
-            "generalized_lat": gen_lat,
-            "generalized_lon": gen_lon,
-            "description": description,
-            "photo_path": photo_path,
-            "is_rain_event": is_rain_event,
-            "congestion_level": congestion_level,
-            "priority": priority,
-            "status": "PENDING",
-            "expires_at": expires_at,
-        })
-        .execute()
-        .data[0]
-    )
+    try:
+        inserted = (
+            svc.table("crowd_reports")
+            .insert({
+                "user_id": user["id"], "district_id": district_id,
+                "report_type": report_type, "latitude": lat, "longitude": lon,
+                "location_geom": f"SRID=4326;POINT({lon} {lat})",
+                "generalized_lat": gen_lat, "generalized_lon": gen_lon,
+                "description": description, "photo_path": photo_path,
+                "is_rain_event": is_rain_event, "congestion_level": congestion_level,
+                "priority": priority, "status": "PENDING", "expires_at": expires_at,
+            }).execute().data[0]
+        )
+    except Exception:
+        if photo_path:
+            try: svc.storage.from_("report-photos").remove([photo_path])
+            except Exception: pass
+        raise
 
     return jsonify({
         "report": {

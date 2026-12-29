@@ -1,10 +1,13 @@
 """User alert subscription and notification history routes."""
 
 import os
+import re
 import requests
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_auth
 from app.db import get_service_client
+from app.rate_limit import rate_limit
+from app.district_lookup import is_uuid
 
 alerts_bp = Blueprint("alerts", __name__)
 VALID_CHANNELS = {"email", "telegram"}
@@ -43,6 +46,8 @@ def upsert_alert():
     body = request.get_json(silent=True) or {}
 
     district_id = str(body.get("district_id", "")).strip()
+    if not is_uuid(district_id):
+        return jsonify({"error": "Invalid district_id"}), 400
     dist = svc.table("districts").select("id").eq("id", district_id).maybe_single().execute()
     if not dist or not dist.data:
         return jsonify({"error": "Invalid district_id"}), 400
@@ -107,6 +112,8 @@ def upsert_alert():
 def delete_alert(sub_id: str):
     svc = get_service_client()
     user = g.current_user
+    if not is_uuid(sub_id):
+        return jsonify({"error": "Alert subscription not found"}), 404
     existing = (
         svc.table("alert_subscriptions")
         .select("id")
@@ -124,11 +131,14 @@ def delete_alert(sub_id: str):
 
 @alerts_bp.route("/api/alerts/test-telegram", methods=["POST"])
 @require_auth
+@rate_limit(max_requests=3, window_seconds=3600, key_prefix="test_telegram")
 def test_telegram():
     body = request.get_json(silent=True) or {}
     chat_id = str(body.get("telegram_chat_id", "")).strip()
     if not chat_id:
         return jsonify({"error": "Telegram Chat ID is required"}), 400
+    if not re.fullmatch(r"-?\d{5,20}", chat_id):
+        return jsonify({"error": "Telegram Chat ID must be numeric"}), 400
 
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:

@@ -4,6 +4,7 @@ import logging
 from flask import Blueprint, g, jsonify, request
 from app.auth import require_role
 from app.db import get_service_client
+from app.district_lookup import is_uuid
 from app.ingestion import recompute_risk_scores
 
 moderation_bp = Blueprint("moderation", __name__)
@@ -39,6 +40,8 @@ def moderate_report(report_id: str):
     if action not in {"APPROVE", "REJECT"}:
         return jsonify({"error": "action must be APPROVE or REJECT"}), 400
 
+    if not is_uuid(report_id):
+        return jsonify({"error": "Report not found"}), 404
     rep = svc.table("crowd_reports").select("id, status, district_id").eq("id", report_id).maybe_single().execute()
     if not rep or not rep.data:
         return jsonify({"error": "Report not found"}), 404
@@ -54,10 +57,11 @@ def moderate_report(report_id: str):
             "error": f"Report has already been decided ({prev_status})."
         }), 409
 
-    svc.table("crowd_reports").update({
-        "status": new_status,
-        "moderator_notes": notes or None,
-    }).eq("id", report_id).execute()
+    updated = svc.table("crowd_reports").update({
+        "status": new_status, "moderator_notes": notes or None,
+    }).eq("id", report_id).eq("status", "PENDING").execute()
+    if not updated.data:
+        return jsonify({"error": "Report has already been decided."}), 409
 
     svc.table("moderation_audit_history").insert({
         "report_id": report_id,
@@ -78,8 +82,8 @@ def moderate_report(report_id: str):
         logger.exception("Risk recompute failed after moderating report %s", report_id)
         risk_warning = (
             "Report status was updated, but risk scores could not be "
-            "refreshed. Please retry the moderation action or trigger "
-            "ingestion again."
+            "refreshed. Do not retry this moderation action (already decided); "
+            "trigger ingestion again from Admin."
         )
 
     response = {

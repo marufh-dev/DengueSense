@@ -141,7 +141,15 @@ def get_impact_counters(svc: Any, today: date | None = None) -> dict[str, Any]:
     today = today or datetime.now(DHAKA_TZ).date()
     notes: list[str] = []
 
-    districts_count = _count(svc, "districts")
+    districts_total = _count(svc, "districts")
+    latest_date = get_latest_score_date(svc)
+    districts_count = 0
+    if latest_date:
+        scored_rows = _paged(
+            svc, "daily_risk_scores", "district_id, environmental_score",
+            lambda q: q.eq("score_date", latest_date),
+        )
+        districts_count = len({r["district_id"] for r in scored_rows if r.get("district_id") and r.get("environmental_score") is not None})
 
     # Distinct active subscribers; user_ids counted then discarded.
     sub_rows = _paged(
@@ -180,6 +188,8 @@ def get_impact_counters(svc: Any, today: date | None = None) -> dict[str, Any]:
         "generated_at": datetime.now(DHAKA_TZ).isoformat(),
         "model_version": Config.MODEL_VERSION,
         "districts_covered": districts_count,
+        "districts_total": districts_total,
+        "latest_score_date": latest_date,
         "alert_subscribers": alert_subscribers,
         "alert_subscriptions": alert_subscriptions,
         "subscriber_districts": subscriber_districts,
@@ -320,7 +330,8 @@ def build_bulletin(svc: Any, today: date | None = None) -> dict[str, Any]:
         "latest_score_date": latest_date,
         "week_ago_date": week_ago_date,
         "model_version": Config.MODEL_VERSION,
-        "districts_covered": len(districts),
+        "districts_covered": len({did for did,row in latest_risk.items() if did in by_id and row.get("environmental_score") is not None and str(row.get("score_date"))[:10]==str(latest_date)[:10]}),
+        "districts_total": len(districts),
         "tier_counts": tier_counts,
         "top5_risk_districts": top5,
         "biggest_risers_14d": risers,

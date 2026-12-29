@@ -121,6 +121,7 @@ export default function SubmitReportPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError("");
     setSuccess("");
     setSubmitting(true);
@@ -149,7 +150,7 @@ export default function SubmitReportPage() {
       setDescription("");
       setPhoto(null);
     } catch (err) {
-      setError(err.message);
+      setError(err.uncertain ? `${err.message} Check Community Reports / My Reports first.` : err.message);
     } finally {
       setSubmitting(false);
     }

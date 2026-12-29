@@ -36,5 +36,5 @@ jobs:
           cache: "pip"
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
-      - name: Run unit tests (risk engine)
-        run: pytest backend/tests/test_risk_engine_and_api.py -k "test_weights_sum_to_one or test_missing_data_returns_no_data or test_optimal_conditions_high_or_critical or test_community_signal_excludes_suspected_dengue" -v
+      - name: Run all backend tests
+        run: pytest backend/tests -v
