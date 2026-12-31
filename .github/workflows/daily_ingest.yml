@@ -3,8 +3,8 @@ name: Daily Environmental Ingestion
 on:
   schedule:
     # Backup only: cron-job.org is primary at 07:00 Asia/Dhaka.
-    # Run daily at 02:00 UTC (08:00 Asia/Dhaka) if today was not already ingested.
-    - cron: "0 2 * * *"
+    # Run daily at 02:07 UTC (08:07 Asia/Dhaka) if today was not already ingested.
+    - cron: "7 2 * * *"
   workflow_dispatch:
     inputs:
       days_back:
