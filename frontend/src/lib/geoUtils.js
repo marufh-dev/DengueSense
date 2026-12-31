@@ -179,7 +179,12 @@ export async function fetchSubdistrictName(lat, lon) {
 
 /**
  * Request GPS coordinates from hardware device, with automatic low-accuracy
- * fallback if high-accuracy GPS times out or is unavailable on desktop/Wi-Fi.
+ * fallback if high-accuracy GPS fails for any reason. Desktop Chrome can
+ * report PERMISSION_DENIED (code 1) for a high-accuracy request even when
+ * the site permission is Allow and Windows Location is on (no GPS hardware,
+ * network location provider refuses the precise fix), while a low-accuracy
+ * request on the same machine succeeds. So code 1 must fall back too; a
+ * genuine user denial simply fails the retry as well and surfaces as denied.
  */
 export function requestDeviceGps(options = {}) {
   const getPos = (opts) =>
@@ -209,14 +214,15 @@ export function requestDeviceGps(options = {}) {
     maximumAge: 0,
     ...options,
   }).catch((err) => {
-    // Only fall back if not explicitly denied by the user (code 1)
-    if (err && err.code !== 1) {
-      return getPos({
-        enableHighAccuracy: false,
-        timeout: 10000,
-        maximumAge: 60000,
-      });
+    // Fall back on every failure, including code 1 (see note above).
+    // Unsupported geolocation has no code and cannot succeed on retry.
+    if (!err || typeof err.code !== "number") {
+      throw err;
     }
-    throw err;
+    return getPos({
+      enableHighAccuracy: false,
+      timeout: 15000,
+      maximumAge: 60000,
+    });
   });
 }
