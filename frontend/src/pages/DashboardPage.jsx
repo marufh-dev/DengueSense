@@ -159,8 +159,9 @@ export default function DashboardPage() {
       // Desktop PCs have no GPS hardware and Chrome's network location
       // provider can refuse even with permission Allow. Fall back to an
       // approximate IP-based district, clearly labelled as approximate.
-      // Only when the user has no saved manual/GPS location of their own.
-      if (!userLocation || !userLocation.districtId) {
+      // GPS detection only runs on an explicit button click, so the user
+      // asked for detection; a saved manual selection does not block it.
+      {
         const ipLoc = await fetchIpLocation();
         if (
           ipLoc &&
