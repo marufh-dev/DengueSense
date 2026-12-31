@@ -75,7 +75,7 @@ export default function TriagePage() {
     groupBorder = "rgba(220, 38, 38, 0.3)";
   } else if (hasWarning || hasCoexisting) {
     group = "B";
-    groupColor = "var(--risk-high-text, #ea580c)";
+    groupColor = "#9a3412";
     groupBg = "rgba(234, 88, 12, 0.12)";
     groupBorder = "rgba(234, 88, 12, 0.3)";
   }
@@ -179,7 +179,7 @@ export default function TriagePage() {
                 background: "rgba(234, 88, 12, 0.12)",
                 border: "1px solid rgba(234, 88, 12, 0.3)",
                 fontSize: "0.82rem",
-                color: "var(--risk-high-text, #ea580c)",
+                color: "#9a3412",
                 display: "flex",
                 alignItems: "flex-start",
                 gap: 6
@@ -212,7 +212,7 @@ export default function TriagePage() {
           {/* Step 3: Warning signs */}
           <div style={{ marginTop: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-              <h3 style={{ margin: 0, fontSize: "0.95rem", color: "var(--risk-high-text, #ea580c)", display: "flex", alignItems: "center", gap: 6 }}>
+              <h3 style={{ margin: 0, fontSize: "0.95rem", color: "#9a3412", display: "flex", alignItems: "center", gap: 6 }}>
                 <AlertTriangle size={15} /> {t.triage.warningsSection}
               </h3>
               <span className="badge badge-high" style={{ fontSize: "0.72rem" }}>{t.triage.hospitalObservation}</span>
