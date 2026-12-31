@@ -321,7 +321,7 @@ export default function DashboardPage() {
               <span>
                 {t.dashboard.lastIngest}:{" "}
                 <span className="mono tabular-nums">
-                  {(latestLog.completed_at || latestLog.started_at || "").slice(0, 16).replace("T", " ")}
+                  {new Date(latestLog.completed_at || latestLog.started_at).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} Asia/Dhaka
                 </span>
               </span>
             </div>
