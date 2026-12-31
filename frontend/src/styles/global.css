@@ -1204,3 +1204,4 @@ html[lang="bn"] {
     padding: 0 6px;
   }
 }
+@media (max-width: 768px) { table { display: block; max-width: 100%; overflow-x: auto; } }
