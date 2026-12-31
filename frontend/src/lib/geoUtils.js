@@ -226,3 +226,44 @@ export function requestDeviceGps(options = {}) {
     });
   });
 }
+
+/**
+ * Approximate location from the visitor's public IP, used only when device
+ * GPS is unavailable (desktop PCs have no GPS hardware and Chrome's network
+ * location provider can refuse even with permission Allow). City-level
+ * accuracy only -- callers must label it approximate, never as GPS.
+ * Returns null on any failure; never throws.
+ */
+export async function fetchIpLocation() {
+  const providers = [
+    {
+      url: "https://ipapi.co/json/",
+      parse: (d) =>
+        d && typeof d.latitude === "number" && typeof d.longitude === "number"
+          ? { latitude: d.latitude, longitude: d.longitude, city: d.city || null }
+          : null,
+    },
+    {
+      url: "https://ipwho.is/",
+      parse: (d) =>
+        d && d.success !== false && typeof d.latitude === "number" && typeof d.longitude === "number"
+          ? { latitude: d.latitude, longitude: d.longitude, city: d.city || null }
+          : null,
+    },
+  ];
+
+  for (const provider of providers) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      const res = await fetch(provider.url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (!res.ok) continue;
+      const parsed = provider.parse(await res.json());
+      if (parsed) return { ...parsed, source: "ip_approx" };
+    } catch {
+      // Try the next provider.
+    }
+  }
+  return null;
+}

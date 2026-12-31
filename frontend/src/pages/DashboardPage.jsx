@@ -12,6 +12,7 @@ import {
   requestDeviceGps,
   matchDistrictByCoordinates,
   fetchSubdistrictName,
+  fetchIpLocation,
 } from "../lib/geoUtils";
 
 // Lazy-load heavy map and district drawer modules
@@ -154,6 +155,40 @@ export default function DashboardPage() {
       });
     } catch (err) {
       console.info("Hardware GPS position unavailable or denied:", err?.message || err);
+
+      // Desktop PCs have no GPS hardware and Chrome's network location
+      // provider can refuse even with permission Allow. Fall back to an
+      // approximate IP-based district, clearly labelled as approximate.
+      // Only when the user has no saved manual/GPS location of their own.
+      if (!userLocation || !userLocation.districtId) {
+        const ipLoc = await fetchIpLocation();
+        if (
+          ipLoc &&
+          ipLoc.latitude >= 20.5 &&
+          ipLoc.latitude <= 26.8 &&
+          ipLoc.longitude >= 88.0 &&
+          ipLoc.longitude <= 92.8
+        ) {
+          const ipMatch = matchDistrictByCoordinates(ipLoc.latitude, ipLoc.longitude, geojson, list);
+          if (ipMatch && ipMatch.district) {
+            const locObj = {
+              lat: ipLoc.latitude,
+              lon: ipLoc.longitude,
+              districtName: ipMatch.district.name_en,
+              districtId: ipMatch.district.id,
+              subdistrict: ipLoc.city,
+              accuracy: null,
+              source: "ip_approx",
+              matchedBy: ipMatch.method,
+            };
+            setUserLocation(locObj);
+            setLocationStatus("detected");
+            handleSelectDistrict(ipMatch.district);
+            return;
+          }
+        }
+      }
+
       if (err?.code === 1) {
         setLocationStatus("denied");
       } else if (err?.code === 3) {
@@ -366,14 +401,16 @@ export default function DashboardPage() {
             />
             <div>
               <strong>
-                [{userLocation.source === "gps" ? t.dashboard.gpsLocked : t.dashboard.districtSelected}]:{" "}
+                [{userLocation.source === "gps" ? t.dashboard.gpsLocked : userLocation.source === "ip_approx" ? t.dashboard.ipApprox : t.dashboard.districtSelected}]:{" "}
                 {userLocation.districtName.toUpperCase()}
                 {userLocation.subdistrict ? ` (${userLocation.subdistrict})` : ""}
               </strong>
               <span style={{ color: "var(--ink-secondary)", marginLeft: 8 }}>
                 {userLocation.source === "gps"
                   ? `(${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · ${t.dashboard.accuracy} ±${userLocation.accuracy || 10}m · ${t.dashboard.boundaryVerified})`
-                  : `(${t.dashboard.centroid}: ${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · ${t.dashboard.manualActive})`}
+                  : userLocation.source === "ip_approx"
+                    ? `(${t.dashboard.ipApproxNote})`
+                    : `(${t.dashboard.centroid}: ${userLocation.lat.toFixed(4)}° N, ${userLocation.lon.toFixed(4)}° E · ${t.dashboard.manualActive})`}
               </span>
             </div>
           </div>

@@ -99,7 +99,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co https://denguesense-api.onrender.com https://nominatim.openstreetmap.org http://localhost:5001; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co https://denguesense-api.onrender.com https://nominatim.openstreetmap.org https://ipapi.co https://ipwho.is http://localhost:5001; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     }
