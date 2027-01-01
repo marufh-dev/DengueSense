@@ -14,7 +14,7 @@ export default function MethodologyPage() {
 
   return (
     <div className="container">
-      <h1>{t.methodology.title}</h1>
+      <h1 style={{ textTransform: "uppercase", letterSpacing: "-0.03em" }}>{t.methodology.title}</h1>
       <p className="subtitle">{t.methodology.subtitle}</p>
 
       <div className="two-col-grid" style={{ marginTop: 20 }}>

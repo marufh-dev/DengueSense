@@ -19,7 +19,7 @@ import { districtPath, tierForScore } from "../lib/edsi";
 // Phase 1 public proof: this page is fully public and aggregate-only.
 // It never requests or renders individual community reports.
 export default function PublicSummaryPage() {
-  const { lang, setLang } = useLanguage();
+  const { lang } = useLanguage();
   const [districts, setDistricts] = useState([]);
   const [summary, setSummary] = useState({});
   const [status, setStatus] = useState(null);
@@ -117,13 +117,6 @@ export default function PublicSummaryPage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setLang(lang === "en" ? "bn" : "en")}
-          >
-            {lang === "en" ? "বাংলা" : "EN"}
-          </button>
           <Link to="/map" className="btn btn-secondary" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <MapIcon size={15} />
             {bn ? "ঝুঁকি মানচিত্র" : "Risk Map"}
@@ -214,7 +207,7 @@ export default function PublicSummaryPage() {
                         {bn ? d.name_bn || d.name_en : d.name_en}
                       </Link>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                        <span className="meta-label">{d.division}</span>
+                        <span className="meta-label">{bn ? "বিভাগ" : "Division"}: {d.division}</span>
                         <RiskBadge level={d.risk_level} score={d.environmental_score} />
                       </span>
                     </li>
@@ -256,7 +249,7 @@ export default function PublicSummaryPage() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
                     <div>
                       <div className="meta-label">
-                        {selectedDistrict.division} · {selectedDistrict.district_code}
+                        {bn ? "বিভাগ" : "Division"}: {selectedDistrict.division} · {selectedDistrict.district_code}
                       </div>
                       <h2 style={{ margin: "4px 0" }}>
                         {bn ? selectedDistrict.name_bn || selectedDistrict.name_en : selectedDistrict.name_en}

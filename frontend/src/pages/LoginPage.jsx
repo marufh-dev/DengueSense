@@ -92,6 +92,13 @@ export default function LoginPage() {
           </h1>
           <p className="auth02-sub">{mode === "signin" ? t.auth.loginSub : t.auth.resetSub}</p>
 
+          {mode === "signin" && location.state?.from && location.state.from !== "/" && (
+            <div className="alert-banner" role="status" style={{ textAlign: "left", border: "1px solid #14080e", background: "#f4f3f6", color: "#14080e", padding: "10px 12px", marginBottom: 12, fontSize: 13 }}>
+              {lang === "bn"
+                ? `চালিয়ে যেতে সাইন ইন করুন: ${location.state.from}`
+                : `Sign in to continue to ${location.state.from}.`}
+            </div>
+          )}
           {error && (
             <div className="alert-banner alert-error" style={{ textAlign: "left" }}>
               {error}

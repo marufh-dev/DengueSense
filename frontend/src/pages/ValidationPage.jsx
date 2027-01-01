@@ -92,7 +92,7 @@ function ProspectiveScorecard({ bn }) {
                     <th>{bn ? "হরাইজন" : "Horizon"}</th>
                     <th>n</th>
                     <th>MAE</th>
-                    <th>Spearman ρ</th>
+                    <th>Spearman rho</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -182,7 +182,7 @@ export default function ValidationPage() {
 
       <div className="kpi-grid" style={{ marginTop: 20 }}>
         <div className="card">
-          <div className="meta-label">{bn ? "v1.2 · ২৮ দিনের লিডে সম্পর্ক (Spearman ρ)" : "v1.2 · SPEARMAN ρ AT 28-DAY LEAD"}</div>
+          <div className="meta-label">{bn ? "v1.2 · ২৮ দিনের লিডে সম্পর্ক (Spearman rho)" : "v1.2 · SPEARMAN RHO AT 28-DAY LEAD"}</div>
           <div className="kpi-value">{v12Test.test_lead_spearman["28"].spearman_pooled}</div>
           <p style={{ color: "var(--ink-muted)", margin: "6px 0 0" }}>
             {bn

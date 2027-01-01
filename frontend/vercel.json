@@ -62,10 +62,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/404",
-      "destination": "/index.html"
-    },
-    {
       "source": "/500",
       "destination": "/index.html"
     },

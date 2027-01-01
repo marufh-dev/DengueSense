@@ -64,21 +64,42 @@ export default function DistrictDetailPage() {
       .catch(() => setForecastError(true));
   }, [id]);
 
-  if (detailError) {
-    return (
-      <div className="container">
-        <div className="alert-banner alert-error">{detailError}</div>
-      </div>
-    );
-  }
-
   const d = detail?.district;
+  // Title effect must run before any early return: hooks after a
+  // conditional return crash React when the error state flips.
   useEffect(() => {
     if (d) {
       const name = lang === "bn" ? d.name_bn || d.name_en : d.name_en;
       document.title = `${name} — DengueSense Bangladesh`;
+    } else if (detailError) {
+      document.title = lang === "bn"
+        ? "জেলা পাওয়া যায়নি — DengueSense Bangladesh"
+        : "District not found — DengueSense Bangladesh";
     }
-  }, [d, lang]);
+  }, [d, lang, detailError]);
+
+  if (detailError) {
+    return (
+      <div className="container">
+        <div className="card" style={{ maxWidth: 560, margin: "48px auto", textAlign: "left" }}>
+          <span className="meta-label">404</span>
+          <h1 style={{ marginTop: 8, textTransform: "uppercase" }}>
+            {lang === "bn" ? "জেলা পাওয়া যায়নি" : "District not found"}
+          </h1>
+          <p style={{ color: "var(--ink-secondary)" }}>
+            {lang === "bn"
+              ? "এই নামে কোনো জেলা নেই। ঠিকানাটি যাচাই করুন, অথবা ড্যাশবোর্ড থেকে একটি জেলা বেছে নিন।"
+              : "No district matches this address. Check the link, or pick a district from the dashboard."}
+          </p>
+          <p className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>{detailError}</p>
+          <Link to="/" className="btn btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8 }}>
+            <ArrowLeft size={15} /> {t.detail.back}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const rk = detail?.latest_risk;
   const weather = history?.weather_history || [];
   const aq = history?.air_quality_history || [];

@@ -211,14 +211,7 @@ export default function ProfilePage() {
             <label className="meta-label" style={{ display: "block", marginBottom: 8 }}>
               {lang === "bn" ? "একটি পূর্বনির্ধারিত অবতার চয়ন করুন" : "SELECT A PREDEFINED AVATAR"}
             </label>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 10,
-                marginBottom: 16,
-              }}
-            >
+            <div className="profile-avatar-grid">
               {PREDEFINED_AVATARS.map((av) => {
                 const IconComp = av.icon;
                 const isSelected = avatarId === av.id;

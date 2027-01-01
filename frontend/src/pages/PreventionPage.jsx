@@ -124,7 +124,7 @@ export default function PreventionPage() {
             {progressPercent}%
           </span>
         </div>
-        <div style={{ height: 10, borderRadius: 5, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+        <div style={{ height: 10, borderRadius: 5, background: "rgba(0,0,0,0.12)", border: "1px solid var(--border-hairline, #e3e2e8)", overflow: "hidden" }}>
           <div style={{
             height: "100%",
             width: `${progressPercent}%`,
