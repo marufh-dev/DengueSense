@@ -280,7 +280,7 @@ export default function PublicSummaryPage() {
                     <div className="card" style={{ background: "#fafafb" }}>
                       <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
                         <Droplets size={13} />
-                        {bn ? "আর্দ্রতা / ২১ দিনের বৃষ্টি" : "HUMIDITY / 21D RAIN"}
+                        {bn ? "আর্দ্রতা / ২৮ দিনের বৃষ্টি" : "HUMIDITY / 28D RAIN"}
                       </div>
                       <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
                         {selectedDistrict.score_explanation?.inputs?.latest_humidity_pct != null
@@ -295,7 +295,7 @@ export default function PublicSummaryPage() {
                     <div className="card" style={{ background: "#fafafb" }}>
                       <div className="meta-label" style={{ display: "flex", alignItems: "center", gap: 5 }}>
                         <AlertTriangle size={13} />
-                        {bn ? "জেলার অনুমোদিত প্রতিবেদন (মোট)" : "DISTRICT APPROVED REPORTS (TOTAL)"}
+                        {bn ? "জেলার সক্রিয় অনুমোদিত প্রতিবেদন" : "DISTRICT ACTIVE APPROVED REPORTS"}
                       </div>
                       <div style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: 4 }}>
                         {selectedDistrict.approved_reports_count ?? 0}

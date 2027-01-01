@@ -613,7 +613,9 @@ export default function AdminPage() {
                       </td>
                       <td className="tabular-nums">{log.districts_updated}</td>
                       <td className="meta-label mono" style={{ fontSize: 11 }}>
-                        {(log.started_at || "").slice(0, 16).replace("T", " ")}
+                        {log.started_at
+                          ? `${new Date(log.started_at).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} Asia/Dhaka`
+                          : "—"}
                       </td>
                     </tr>
                   ))}

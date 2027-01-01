@@ -18,6 +18,8 @@ from app.routes.admin import admin_bp
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    # /api/health/ must not 404 when /api/health exists.
+    app.url_map.strict_slashes = False
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     app.config["MAX_CONTENT_LENGTH"] = Config.MAX_CONTENT_LENGTH
 
@@ -55,6 +57,13 @@ def create_app() -> Flask:
     @app.errorhandler(404)
     def not_found(_err):
         return jsonify({"error": "Not found"}), 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(err):
+        resp = jsonify({"error": "Method not allowed"})
+        if getattr(err, "valid_methods", None):
+            resp.headers["Allow"] = ", ".join(err.valid_methods)
+        return resp, 405
 
     @app.errorhandler(413)
     def payload_too_large(_err):

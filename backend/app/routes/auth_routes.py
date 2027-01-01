@@ -166,7 +166,10 @@ def register():
     """Register via Supabase signup with email ownership verification."""
     data = request.get_json(silent=True) or {}
     email = str(data.get("email", "")).strip().lower()
-    password = str(data.get("password", "")).strip()
+    # Never strip: login sends the password verbatim, so stripping here
+    # made " pass1234 " register as "pass1234" and then fail sign-in.
+    raw_password = data.get("password", "")
+    password = raw_password if isinstance(raw_password, str) else ""
     display_name = str(data.get("display_name", "")).strip()[:100] or "Citizen"
 
     if not email or "@" not in email or "." not in email.split("@")[-1]:
@@ -190,10 +193,13 @@ def register():
         uid = getattr(user_obj, "id", None)
         session = getattr(res, "session", None)
         if uid:
+            # ignore_duplicates: re-registering an existing email can
+            # return that user's id; a plain upsert would demote an
+            # existing moderator/admin profile back to citizen.
             svc.table("user_profiles").upsert({
                 "id": uid, "display_name": display_name,
                 "role": "citizen", "avatar_id": "avatar-shield",
-            }, on_conflict="id").execute()
+            }, on_conflict="id", ignore_duplicates=True).execute()
         verification_required = session is None
         return jsonify({
             "status": "success",

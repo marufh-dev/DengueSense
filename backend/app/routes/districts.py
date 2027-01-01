@@ -1,6 +1,6 @@
 """Districts, environmental suitability risk, and historical weather routes."""
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from flask import Blueprint, jsonify, request
 from app.auth import get_optional_user
@@ -48,11 +48,13 @@ def list_districts_risk():
     # get_latest_risk_by_district paginates until every district has a row.
     latest_risk = get_latest_risk_by_district(svc)
 
-    # Count active approved reports per district
+    # Count active approved reports per district (expired excluded,
+    # matching /api/reports active_total).
     reports = (
         svc.table("crowd_reports")
         .select("district_id, report_type")
         .eq("status", "APPROVED")
+        .gt("expires_at", datetime.now(timezone.utc).isoformat())
         .execute()
         .data
     )
@@ -129,6 +131,7 @@ def get_district_detail(district_id: str):
             .select("id, report_type, generalized_lat, generalized_lon, description, status, is_rain_event, congestion_level, priority, created_at, expires_at")
             .eq("district_id", district_id)
             .eq("status", "APPROVED")
+            .gt("expires_at", datetime.now(timezone.utc).isoformat())
             .order("created_at", desc=True)
             .limit(20)
             .execute()
@@ -141,6 +144,7 @@ def get_district_detail(district_id: str):
             .select("id", count="exact")
             .eq("district_id", district_id)
             .eq("status", "APPROVED")
+            .gt("expires_at", datetime.now(timezone.utc).isoformat())
             .limit(1)
             .execute()
         )
@@ -190,7 +194,9 @@ def get_district_history(district_id: str):
     except ValueError:
         days = 30
     days = max(7, min(180, days))
-    since = (datetime.now(DHAKA_TZ).date() - timedelta(days=days)).isoformat()
+    # Inclusive gte window: days=30 means today + previous 29 dates,
+    # not 31 dates (today-30 .. today).
+    since = (datetime.now(DHAKA_TZ).date() - timedelta(days=days - 1)).isoformat()
 
     weather = (
         svc.table("daily_weather_metrics")

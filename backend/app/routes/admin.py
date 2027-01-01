@@ -20,6 +20,33 @@ admin_bp = Blueprint("admin", __name__)
 VALID_ROLES = {"citizen", "moderator", "admin"}
 
 
+def _parse_bool(value, default=True):
+    """bool("false") is True in Python; parse JSON-ish flags honestly."""
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        v = value.strip().lower()
+        if v in {"true", "1", "yes", "on"}:
+            return True
+        if v in {"false", "0", "no", "off", ""}:
+            return False
+    return default
+
+
+def _parse_days_back(value, default=1):
+    if isinstance(value, bool):
+        return default
+    try:
+        days = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(1, min(14, days))
+
+
 @admin_bp.route("/api/admin/overview", methods=["GET"])
 @require_role("admin")
 def get_admin_overview():
@@ -148,8 +175,9 @@ def update_user_role(user_id: str):
 @require_role("admin")
 def trigger_ingest():
     body = request.get_json(silent=True) or {}
-    days_back = int(body.get("days_back", 1))
-    days_back = max(1, min(14, days_back))
+    if not isinstance(body, dict):
+        body = {}
+    days_back = _parse_days_back(body.get("days_back", 1), default=1)
 
     try:
         summary = ingest_weather(days_back=days_back, include_air_quality=True)
@@ -163,7 +191,7 @@ def trigger_ingest():
 @require_role("admin")
 def trigger_alert_dispatch():
     body = request.get_json(silent=True) or {}
-    force = bool(body.get("force", True))
+    force = _parse_bool(body.get("force", True), default=True)
     try:
         stats = dispatch_high_risk_alerts(force=force)
         return jsonify({"success": True, "stats": stats}), 200
@@ -205,7 +233,7 @@ def trigger_custom_alert_dispatch():
     risk_level = str(body.get("risk_level", "HIGH")).strip().upper()
     headline = str(body.get("headline", "")).strip()
     custom_message = str(body.get("custom_message", "")).strip()
-    force = bool(body.get("force", True))
+    force = _parse_bool(body.get("force", True), default=True)
 
     if not custom_message:
         return jsonify({"error": "Custom advisory message cannot be empty."}), 400
@@ -242,12 +270,8 @@ def cron_daily_ingest():
         return jsonify({"error": "Unauthorized"}), 401
 
     body = request.get_json(silent=True) or {}
-    try:
-        days_back = int(body.get("days_back", 3))
-    except (TypeError, ValueError):
-        days_back = 3
-    days_back = max(1, min(14, days_back))
-    notify = bool(body.get("notify", True))
+    days_back = _parse_days_back(body.get("days_back", 3), default=3)
+    notify = _parse_bool(body.get("notify", True), default=True)
 
     try:
         summary = ingest_weather(days_back=days_back, include_air_quality=True)

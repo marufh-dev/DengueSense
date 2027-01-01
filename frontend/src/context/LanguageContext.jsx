@@ -384,7 +384,7 @@ const TRANSLATIONS = {
       edsiIntro: "EDSI measures meteorological favorability on a 0–100 scale using normalized weights:",
       rainRule: "Rainfall (0.50): cumulative precipitation over t−28..t (v1.2-recall-calibrated on 2022–24 DGHS admissions; see /validation).",
       tempRule: "Temperature (0.25): Suitability curve peaking at 28°C (favorable 25–32°C).",
-      humidityRule: "Humidity (0.2500): Elevated suitability above 70% relative humidity.",
+      humidityRule: "Humidity (0.25): Elevated suitability above 70% relative humidity.",
       missingRule:
         "Missing Data: Districts missing required weather inputs display NO DATA rather than LOW. Air quality (PM2.5/AQI) is collected for V2 research only and is excluded from the V1 EDSI formula.",
       commTitle: "Community Signal Separation",
@@ -964,7 +964,7 @@ const TRANSLATIONS = {
       edsiIntro: "EDSI স্বাভাবিকীকৃত ওজন ব্যবহার করে ০–১০০ স্কেলে আবহাওয়াগত উপযোগিতা পরিমাপ করে:",
       rainRule: "বৃষ্টিপাত (০.৫০): t−২৮..t সঞ্চিত বৃষ্টিপাত (v1.2-recall-calibrated, ২০২২–২৪ DGHS ভর্তির তথ্যে ক্যালিব্রেট করা; /validation দেখুন)।",
       tempRule: "তাপমাত্রা (০.২৫): ২৮°C-এ সর্বোচ্চ উপযোগিতা (অনুকূল ২৫–৩২°C)।",
-      humidityRule: "আর্দ্রতা (০.২৫০০): ৭০% এর উপরে উচ্চ আপেক্ষিক আর্দ্রতা।",
+      humidityRule: "আর্দ্রতা (০.২৫): ৭০% এর উপরে উচ্চ আপেক্ষিক আর্দ্রতা।",
       missingRule:
         "তথ্য অনুপস্থিতি: প্রয়োজনীয় আবহাওয়া তথ্য না থাকলে জেলায় 'নিম্ন' এর পরিবর্তে 'তথ্য নেই' দেখানো হয়। বায়ুর মান (PM2.5/AQI) কেবল V2 গবেষণার জন্য সংরক্ষিত।",
       commTitle: "কমিউনিটি সংকেত পৃথকীকরণ",

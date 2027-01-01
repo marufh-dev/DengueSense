@@ -56,7 +56,15 @@ export default function TriagePage() {
   const toggleCoexisting = (k) => setCoexisting((p) => ({ ...p, [k]: !p[k] }));
 
   // Evaluate classification
-  const pltNum = platelets ? Number(platelets) : null;
+  const pltRaw = platelets ? Number(platelets) : null;
+  // Raw per-µL counts (e.g. 40000) must not read as 40,000 x10^3/µL and
+  // under-triage a severe count to Group A: normalize to thousands.
+  const pltNum =
+    pltRaw !== null && Number.isFinite(pltRaw) && pltRaw > 0
+      ? pltRaw > 1000
+        ? pltRaw / 1000
+        : pltRaw
+      : null;
   const hasSevere = Object.values(severe).some(Boolean);
   const hasWarning = Object.values(warnings).some(Boolean) || (pltNum !== null && pltNum < 100);
   const hasCoexisting = Object.values(coexisting).some(Boolean);
@@ -147,7 +155,11 @@ export default function TriagePage() {
                   max="21"
                   className="input-field"
                   value={feverDays}
-                  onChange={(e) => setFeverDays(Math.max(0, parseInt(e.target.value) || 0))}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    // Allow clearing the field; clamp to the 0-21 range.
+                    setFeverDays(v === "" ? "" : Math.min(21, Math.max(0, parseInt(v, 10) || 0)));
+                  }}
                   style={{ width: "100%", marginTop: 4 }}
                 />
               </div>
@@ -165,8 +177,8 @@ export default function TriagePage() {
                   style={{ width: "100%", marginTop: 4 }}
                   aria-describedby="platelet-hint"
                 />
-                <small id="platelet-hint" style={{ display: "block", marginTop: 4, fontSize: "0.78rem", lineHeight: 1.4, color: pltNum !== null && pltNum > 1000 ? "#b91c1c" : "var(--ink-secondary)" }}>
-                  {pltNum !== null && pltNum > 1000 ? t.triage.plateletTooHigh : t.triage.plateletHint}
+                <small id="platelet-hint" style={{ display: "block", marginTop: 4, fontSize: "0.78rem", lineHeight: 1.4, color: pltRaw !== null && pltRaw > 1000 ? "#b91c1c" : "var(--ink-secondary)" }}>
+                  {pltRaw !== null && pltRaw > 1000 ? t.triage.plateletTooHigh : t.triage.plateletHint}
                 </small>
               </div>
             </div>

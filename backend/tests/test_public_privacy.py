@@ -50,7 +50,7 @@ TABLES = {
         "expires_at": FUTURE,
     }, {
         # Expired but approved: counts toward the public "(TOTAL)" counter
-        # and per-district totals, not toward active-report aggregates.
+        # only, not toward per-district active counts/aggregates.
         "id": "33333333-3333-3333-3333-333333333333", "district_id": DISTRICT_ID,
         "report_type": "STAGNANT_WATER", "generalized_lat": 23.82,
         "generalized_lon": 90.43, "description": "expired detail",
@@ -234,7 +234,9 @@ def test_anon_district_detail_count_not_reports():
         assert res.status_code == 200
         data = res.get_json()
         assert data["approved_reports"] == []
-        assert data["approved_reports_count"] == 2
+        # Per-district count is active-only (expired excluded); the
+        # public "(TOTAL)" counter above still includes expired.
+        assert data["approved_reports_count"] == 1
         _assert_no_private_keys(data)
     _run(check)
 

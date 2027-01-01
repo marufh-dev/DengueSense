@@ -20,7 +20,13 @@ def list_moderation_reports():
     query = svc.table("crowd_reports").select(
         "id, user_id, district_id, report_type, latitude, longitude, description, photo_path, status, is_rain_event, congestion_level, priority, moderator_notes, expires_at, created_at, districts(name_en, name_bn, division)"
     )
-    if status_filter in {"PENDING", "APPROVED", "REJECTED", "EXPIRED"}:
+    # Invalid filters must not silently drop the filter and return
+    # every report (incl. raw coords) to the moderator queue.
+    if status_filter not in {"PENDING", "APPROVED", "REJECTED", "EXPIRED", "ALL"}:
+        return jsonify({"error": "Invalid status filter"}), 400
+    if priority_filter not in {"", "ALL", "STANDARD", "HIGH_WATERLOGGING_ALERT"}:
+        return jsonify({"error": "Invalid priority filter"}), 400
+    if status_filter != "ALL":
         query = query.eq("status", status_filter)
     if priority_filter in {"STANDARD", "HIGH_WATERLOGGING_ALERT"}:
         query = query.eq("priority", priority_filter)
